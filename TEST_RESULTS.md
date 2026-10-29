@@ -311,3 +311,12 @@ Pełny wynik ponownego przebiegu: evidence/test-results.json.
 
 Pełny przebieg wznowienia:75 testów Pythona PASS, testy obu bibliotek Rust,
 identity źródeł i test protokołu Python–Rust PASS.
+
+## Dell — 2026-10-29
+
+Przypięty snapshot c960702:75 testów Pythona, native C++ i rzeczywistej
+symulacji Migen PASS w85.365s na Dellu, Python3.13.5. Raport:
+evidence/dell-python-results-20261029.json. Log i hashe wejść zapisano
+osobno od historycznych wyników Optiplexa. Ostrzeżenie deprecacji
+Migen bool inversion nie jest usuwane ani wyciszane. Bez ESPHome/Rust
+rebuild, syntezy/P&R, fizycznego programowania i HIL.

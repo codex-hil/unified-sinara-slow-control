@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-29",
+  "host": "codex-hil-Precision-5820-Tower-X-Series",
+  "address_observed": "192.168.2.7",
+  "source_commit": "c9607021603a256a1e842d40ef83723b51a65d81",
+  "job": "/srv/nvme-fast-4/remote-builds/sinara-c960702-20261029",
+  "runtime": "existing Dell CAD container, Python 3.13.5",
+  "result": "PASS",
+  "exit_code": 0,
+  "python_tests": 75,
+  "seconds": 85.365,
+  "log": "evidence/dell-python-tests-20261029.log",
+  "log_sha256": "9c8828d042cdd71f7ada15473bb0ad0e7b8bf9a121d9278d881d60058c916cfd",
+  "inputs": "evidence/dell-python-inputs-20261029.json",
+  "hardware_tested": false,
+  "rust_rebuilt": false,
+  "esphome_built": false,
+  "fpga_synthesis_or_pnr": false,
+  "warning": "Pinned upstream Migen simulator emits Python deprecation warning for bitwise inversion of bool; tests pass. No upstream patch applied."
+}

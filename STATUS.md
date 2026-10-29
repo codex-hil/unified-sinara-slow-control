@@ -337,3 +337,21 @@ urządzeniami laboratoryjnymi. Natywny ESPHome/BSP pozostaje niegotowy;
 nie jest to zakończone MVP sprzętowe. Następny etap programowy to
 integracja natywnego runtime i BSP; kolejne etapy sprzętowe wymagają
 uzgodnionej konfiguracji i własności urządzeń.
+
+## Wznowienie i Dell — 2026-10-29
+
+CI c960702 PASS (run39401557906). Zweryfikowano tożsamość Della i
+stacji debug2, bez odpytywania urządzeń laboratoryjnych. Przygotowano
+unikalny snapshot c960702 na NVMe4 Della i odizolowany offline cache
+zależności. Nie modyfikowano wspólnego Pythona ani projektów innych wątków.
+
+75 testów Python/native C++/Migen PASS na Dellu (85.365s). Pełny log,
+hashe wejść i raport są w evidence/dell-python-*-20261029.*.
+Nie przebudowywano Rust, ESPHome, bitstreamów ani P&R. Migen emituje
+ostrzeżenie deprecacji bool inversion w Python3.13; bez poprawek upstream.
+Procedura: docs/REMOTE_BUILDS.md; reguły maszyn dodano do AGENTS.md.
+
+HIL nadal NOT_RUN: brak potwierdzenia podłączenia/ownership kaset i
+zweryfikowanych profili padów. Native ESPHome/BSP nadal niegotowy,
+Sampler wymaga rozwiązania drugiej magistrali. Te zadania nie są zaliczone
+przez regresję na Dellu. Zachowano cudze niezatwierdzone zmiany Sampler.

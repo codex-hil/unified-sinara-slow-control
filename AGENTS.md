@@ -17,3 +17,16 @@ attenuator readback is intrusive. No RF enable, DDS timing or frequency support.
 Run python3 tools/test_all.py after relevant changes. The Rust library is a core
 requiring RTIC/HAL integration, not a deployable STM firmware image. The Kasli
 UARTbone target is CPU-free bring-up, not final bare-metal autonomous control.
+
+## Build ownership — 2026-10-29
+
+Heavy builds/simulations run on Dell, never locally. Read
+/home/codex-hil/docs/toolchains/heavy-builds-remote-handoff.md first.
+Use its shared build lock via dell-build; do not nest flock. This project
+uses a separate immutable job directory on NVMe4, not a source sync over
+another project's working tree. Reproduction and input hashes:
+docs/REMOTE_BUILDS.md and evidence/dell-python-inputs-20261029.json.
+ESPHome work belongs on debug station2 under its pinned Nix environment;
+read that station's project AGENTS.md before ESPHome work. Do not copy
+venvs, use the historical Optiplex ESPHome environment, or infer physical
+validation from a remote software build. Hardware ownership stays local.
