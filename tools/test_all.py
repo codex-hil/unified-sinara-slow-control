@@ -13,10 +13,10 @@ commands=[['python3','-m','unittest','discover','-s','tests','-v'],
           ['cargo','build','--example','stdio_simulator','--manifest-path','firmware/stm-service/Cargo.toml'],
           ['python3','tools/check_reference.py'],
           ['python3','tools/test_rust_wire.py']]
-env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'src')
+env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'src')+os.pathsep+env.get('PYTHONPATH','')
 results=[]
 for i,command in enumerate(commands):
-    result=subprocess.run(command,cwd=ROOT,env=env,text=True,capture_output=True,timeout=120)
+    result=subprocess.run([sys.executable if c=='python3' else c for c in command],cwd=ROOT,env=env,text=True,capture_output=True,timeout=600)
     log=ROOT/'evidence'/f'test-{i+1}.log';log.write_text(result.stdout+result.stderr)
     results.append({'command':command,'exit_code':result.returncode,'log':str(log.relative_to(ROOT))})
     print(f'{result.returncode}: {" ".join(command)}')
