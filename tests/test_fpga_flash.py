@@ -30,6 +30,25 @@ class FlashTests(unittest.TestCase):
                       'resource_lock':str(self.root/'board.lock'),'timeout_s':2,'reviewed':True,'use':'simulation'}
     def test_plan_no_tool_or_hardware(self):
         s=CommandFixture(self.profile);self.assertFalse(s.plan(self.job)['executed']);self.assertEqual(s.calls,[])
+    def test_runtime_handoff_is_inside_board_lock_before_backup(self):
+        profile=dict(self.profile,controller='stm_sys_board',use='hardware',runtime_protocol='stv2',
+                     programmer={'kind':'serprog-serial','device':'/dev/serial/by-id/TEST_FIXTURE','baud':1000000})
+        class RuntimeFixture(CommandFixture):
+            def _enter_runtime_maintenance(inner):
+                with open(inner.connection['resource_lock'],'a+b') as second:
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(second,fcntl.LOCK_EX|fcntl.LOCK_NB)
+                inner.calls.append('maintenance')
+                if inner.fail=='maintenance':raise ControlError('TRANSPORT','ack lost',uncertain=True)
+        for fail in (None,'maintenance'):
+            service=RuntimeFixture(profile);service.fail=fail
+            if fail:
+                with self.assertRaises(ControlError):service.program(self.job,artifacts=self.root/'runs')
+                self.assertEqual(service.calls,['maintenance'])
+            else:
+                result=service.program(self.job,artifacts=self.root/'runs')
+                self.assertTrue(result['runtime_maintenance_acknowledged'])
+                self.assertEqual(service.calls,['maintenance','backup','write_verify','readback'])
     def test_preserve_outside_image_and_backup(self):
         s=CommandFixture(self.profile);before=s.memory;r=s.program(self.job,artifacts=self.root/'runs')
         self.assertEqual((Path(r['artifacts'])/'backup.bin').read_bytes(),before)

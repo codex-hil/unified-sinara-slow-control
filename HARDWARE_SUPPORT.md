@@ -57,7 +57,7 @@ Automat kierunków STM/Kasli i CSR są zaimplementowane oraz symulowane; integra
 
 ABI4 jest podłączony w izolowanym pełnym target STM: kierunki translatorów48bit dla slotów1–6 i odpowiadające OE FPGA. STM finalny strict P&R100MHz PASS(seed3, timing-weight20/ripup;106.15MHz), bitstream zbudowany, niezaładowany. Mapę fizyczną odziedziczono z upstream, nie uznano jej za gotową do programowania. Kasli fabric8slotów przeszedł OOC P&R62.5MHz; brak fizycznych EEM i SoC. STM read-only RTT probe zbudowany, nieuruchomiony. [HIL](docs/HIL_START.md).
 
-Flash STM v1.1: dedykowane SPI1 (PG11/PG9/PD7 + GPIO CS PG10), mux PE15, PROGRAM_N PG0 i DONE PE1 zweryfikowane na stronach4/17 PDF. Osobny firmware maintenance cross-build PASS, SPI/UART/4066 i ponowny boot NOT_RUN. JTAG adapter przygotowany, brak HIL. API hosta obsługuje też profile Kasli/external, lecz nie jest to walidacja konfiguracji flash konkretnej Kasli. [Audyt i procedura](docs/FPGA_FLASH.md), evidence/flash-source-audit.json.
+Flash STM v1.1: dedykowane SPI1 (PG11/PG9/PD7 + GPIO CS PG10), mux PE15, PROGRAM_N PE0 i DONE PE1 zweryfikowane na stronach4/17 PDF. Osobny firmware maintenance cross-build PASS, SPI/UART/4066 i ponowny boot NOT_RUN. JTAG adapter przygotowany, brak HIL. API hosta obsługuje też profile Kasli/external, lecz nie jest to walidacja konfiguracji flash konkretnej Kasli. [Audyt i procedura](docs/FPGA_FLASH.md), evidence/flash-source-audit.json.
 
 ## Sampler — sterownik i endpoint ESPHome, 2026-10-17
 

@@ -25,7 +25,7 @@ struct Port {
  spi:hal::spi::Spi<hal::device::SPI1,hal::spi::Enabled,u8>,
  cs:hal::gpio::gpiog::PG10<Out>,
  mux:hal::gpio::gpioe::PE15<Out>,
- reset:hal::gpio::gpiog::PG0<Out>,
+ reset:hal::gpio::gpioe::PE0<Out>,
  done:hal::gpio::gpioe::PE1<hal::gpio::Input<hal::gpio::Floating>>,
 }
 impl SpiFlashPort for Port {
@@ -70,7 +70,7 @@ fn main()->! {
  let e=p.GPIOE.split(ccdr.peripheral.GPIOE);
  let g=p.GPIOG.split(ccdr.peripheral.GPIOG);
  // Output defaults are low: mux disconnected, FPGA deliberately held reset.
- let reset=g.pg0.into_push_pull_output();
+ let reset=e.pe0.into_push_pull_output();
  let mut mux=e.pe15.into_push_pull_output();let _=mux.set_low();
  let mut cs=g.pg10.into_push_pull_output();let _=cs.set_high();
  let done=e.pe1.into_floating_input();

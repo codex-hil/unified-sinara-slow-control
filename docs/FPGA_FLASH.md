@@ -1,5 +1,11 @@
 # Programowanie flash FPGA — YAML, API i standardowe programatory
 
+Aktualizacja 2026-12-09: ponowny przegląd schematu v1.1 wykazał, że PROGRAM_N
+to **PE0**, nie PG0. Poprawiono źródło serwisu; stare zamrożone ELF zachowano
+jako historię i nie są dopuszczone do użycia. Nowy runtime C++ oraz potwierdzane
+przejście STV2 → serprog pod blokadą płyty opisuje [STM_RUNTIME](STM_RUNTIME.md).
+Historyczne wyniki poniżej nie walidują tych zmian ani nowego pinoutu.
+
 Stan 2026-10-17: implementacja programowa i test integracyjny PASS,
 firmware STM cross-build PASS. Bez programowania fizycznej pamięci.
 
@@ -29,7 +35,7 @@ strona4 (CPU) i17 (arkusz12 konfiguracji): IC14 W25Q128JVPIQ,
 | SPI1 MOSI | PD7 AF5 | CFG_FLASH_MOSI |
 | CS | PG10 GPIO | CFG_FLASH_SSEL, aktywne nisko |
 | Mux | PE15 GPIO | CFG_FLASH_UP_EN, aktywne wysoko |
-| Reset FPGA | PG0 GPIO | PROGRAM_N, aktywne nisko |
+| Reset FPGA | PE0 GPIO | PROGRAM_N, aktywne nisko |
 | Gotowość FPGA | PE1 input | DONE |
 | Maintenance UART | PD8/PD9 AF7 | USART3 TX/RX, 1Mbaud 8N1 |
 

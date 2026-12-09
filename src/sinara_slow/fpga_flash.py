@@ -15,6 +15,9 @@ import shutil
 import socket
 import subprocess
 import tempfile
+import struct
+import time
+import zlib
 from importlib.resources import files
 import jsonschema
 import yaml
@@ -43,6 +46,10 @@ def validate_flash(document, kind):
     except jsonschema.ValidationError as error:
         raise ValidationError(error.message) from error
     if kind == 'flash-connection':
+        if document.get('runtime_protocol') == 'stv2' and (
+                document['controller'] != 'stm_sys_board' or document['board_revision'] != 'v1.1' or
+                document['programmer']['kind'] != 'serprog-serial'):
+            raise ValidationError('STV2 maintenance requires STM v1.1 and dedicated serial transport')
         if not math.isfinite(document['timeout_s']):
             raise ValidationError('timeout must be finite')
         for region in document.get('protected_regions', []):
@@ -99,7 +106,8 @@ class FPGAFlash:
                 'profile_reviewed': self.connection['reviewed'], 'programmer': self._programmer(),
                 'image_sha256': hashlib.sha256(image).hexdigest(), 'image_bytes': len(image),
                 'offset': job['offset'], 'capacity_bytes': self.connection['capacity_bytes'],
-                'steps': ['full_backup', 'patch_backup', 'flashrom_write_and_verify', 'independent_full_readback'] +
+                'steps': (['runtime_block_drain_disable_reset'] if self.connection.get('runtime_protocol') == 'stv2' else []) +
+                         ['full_backup', 'patch_backup', 'flashrom_write_and_verify', 'independent_full_readback'] +
                          (['explicit_boot'] if job.get('reconfigure') else []),
                 'executed': False, 'hardware_validated': False}
 
@@ -141,6 +149,41 @@ class FPGAFlash:
         if reply != b'\x06':
             raise ControlError('HARDWARE', 'FPGA reconfiguration failed or was not acknowledged', uncertain=True)
 
+    @staticmethod
+    def _stv2_enter(channel):
+        """Enter serprog only after an acknowledged drain/reset; never retry loss."""
+        deadline = time.monotonic() + 3
+        sequence = int.from_bytes(os.urandom(2), 'little')
+        while True:
+            body = struct.pack('<4sHBBII', b'STV2', sequence, 4, 0, 0, 0)
+            packet = body + struct.pack('<I', zlib.crc32(body))
+            if channel.write(packet) != len(packet):
+                raise ControlError('TRANSPORT', 'partial maintenance request; no retry', uncertain=True)
+            channel.flush()
+            reply = channel.read(20)
+            if (len(reply) != 20 or reply[:4] != b'STR2' or
+                    zlib.crc32(reply[:16]) != int.from_bytes(reply[16:], 'little') or
+                    int.from_bytes(reply[4:6], 'little') != sequence):
+                raise ControlError('TRANSPORT', 'maintenance outcome unknown; no retry', uncertain=True)
+            result, state = reply[6], reply[7]
+            if result == 0 and state == 5:
+                return
+            # BUSY + DRAINING is an explicit refusal to acquire SPI1/reset yet.
+            # Poll with a NEW sequence; do not replay a possibly accepted write.
+            if result != 3 or state != 4 or time.monotonic() >= deadline:
+                raise ControlError('HARDWARE', f'maintenance refused: result={result}, state={state}')
+            sequence = (sequence + 1) & 65535
+            time.sleep(0.01)
+
+    def _enter_runtime_maintenance(self):
+        import serial
+        p = self.connection['programmer']
+        try:
+            with serial.Serial(p['device'], p['baud'], timeout=3, write_timeout=3) as channel:
+                self._stv2_enter(channel)
+        except OSError as error:
+            raise ControlError('TRANSPORT', 'maintenance outcome unknown; no retry', uncertain=True) from error
+
     def program(self, job, *, artifacts):
         job = copy.deepcopy(job)
         # Read and hash once. The staged image, not the source pathname, is used.
@@ -166,6 +209,11 @@ class FPGAFlash:
             modifying = False
             pending_error = None
             try:
+                if p.get('runtime_protocol') == 'stv2':
+                    # The canonical board lock is already held for this entire
+                    # runtime transition, backup/write/verify and optional BOOT.
+                    self._enter_runtime_maintenance()
+                    report['runtime_maintenance_acknowledged'] = True
                 backup = directory/'backup.bin'
                 self._run(['-r', str(backup.resolve())], directory, 'backup')
                 before = backup.read_bytes()

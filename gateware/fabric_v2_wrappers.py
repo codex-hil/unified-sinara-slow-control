@@ -38,14 +38,13 @@ class KasliStaticV2(Module):
 
 
 class STMStaticQSPIv2(Module):
-    """Existing QSPI-Wishbone adapter; its sys>=16*SCK constraint still applies."""
+    """QSPI adapter with readable sticky transport errors, independent of SCF6."""
     def __init__(self, **kwargs):
-        from qspi_wishbone import QSPIWishbone
+        from stm_v2_transport import STMTransportV2
         self.submodules.core=self.core=STMStaticV2(**kwargs)
-        self.submodules.qspi=self.qspi=QSPIWishbone()
-        self.comb += self.qspi.bus.connect(self.core.bus)
-        # Transport errors belong to the adapter; expose/clear using its existing
-        # interface. No guessed physical QSPI or module pads are instantiated.
+        self.submodules.transport=self.transport=STMTransportV2(self.core)
+        self.qspi=self.transport.bridge
+        # sys>=16*SCK. No physical QSPI or module pads are instantiated.
 
 
 def attach_kasli_v2(soc, origin=0x81000000, **kwargs):
