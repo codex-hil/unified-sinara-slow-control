@@ -1,7 +1,7 @@
 """Finite worker job; log/account actual failures as well as successes."""
 import argparse, datetime, json, os, resource, subprocess, time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--regression',action='store_true');a=p.parse_args()
 j=a.job.resolve();s=j/'src';d=j/'deps';out=j/'results'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ');out.mkdir(parents=True)
 latest=j/'latest'
 if latest.is_symlink():latest.unlink()
@@ -18,7 +18,8 @@ def run(name,cmd):
   except subprocess.TimeoutExpired:rc=124
  after=resource.getrusage(resource.RUSAGE_CHILDREN)
  results.append(dict(stage=name,command=cmd,start=datetime.datetime.fromtimestamp(start,datetime.timezone.utc).isoformat(),end=datetime.datetime.now(datetime.timezone.utc).isoformat(),wall_seconds=time.time()-start,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,peak_rss_kib=after.ru_maxrss,peak_rss_scope='cumulative child maximum for this attempt',exit_code=rc))
- (out/'accounting.json').write_text(json.dumps(dict(project='unified-sinara-slow-control',activity_category='research',activity_description='Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation',fallback='HP pinned SSH No route to host; S10 inaccessible through authorized controller',results=results),indent=2)+'\n')
+ for entry in results:entry['cpu_hours']=entry['cpu_seconds']/3600
+ (out/'accounting.json').write_text(json.dumps(dict(project='unified-sinara-slow-control',activity_category='research',source_version=json.loads((j/'source-version.json').read_text()) if (j/'source-version.json').exists() else None,activity_description='Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation',fallback='HP pinned SSH No route to host; S10 inaccessible through authorized controller',results=results),indent=2)+'\n')
  print(name,rc,flush=True)
  return rc
 for name,cmd in steps:
@@ -37,4 +38,5 @@ for host in (True,False):
   if host and rc==0:run(name+'-network',[py,'tools/test_kasli_runtime_network.py','--binary',str(out/name/'runtime-host'),'--output',str(out/(name+'-network.json'))])
 run('mac-boundary',[py,'tools/test_kasli_cpu_mac.py','--upstream',str(d/'rng/experiments/upstream'),'--output',str(out/'mac-boundary.json')])
 run('runtime-contract',[py,'-m','unittest','discover','-s','tests','-p','test_kasli_runtime.py','-v'])
+if a.regression:run('project-regression',[py,'tools/test_all.py'])
 raise SystemExit(any(r['exit_code'] for r in results))
