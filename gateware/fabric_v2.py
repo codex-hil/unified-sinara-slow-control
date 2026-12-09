@@ -84,7 +84,7 @@ class StaticFabricV2(Module):
             configs.append(cfg);enables.append(enable);blocked.append(block);faults.append(fault)
             routes.append(roles)
             selected=owned & (owner==i)
-            idle=block & ~selected & (tx.level==0) & self.pad_ready
+            idle=block & ~selected & (tx.level==0) & self.pad_ready & ~s.trigger
             base=(0x100+i*0x100)//4
             accept=fire & ~err & b.we
             commit=accept & (b.adr==base+12)
@@ -163,7 +163,7 @@ class StaticFabricV2(Module):
             self.comb += [s.raw_good[i].eq(either((r==12)&self.inputs[i][j] for j,r in enumerate(roles))),
                 s.raw_ready[i].eq(either((r==13)&self.inputs[i][j] for j,r in enumerate(roles))),
                 s.slot_waiting[i].eq(selected & q.waiting)]
-        self.comb += [self.quiescent.eq(both(blocked) & ~owned & both(tx.level==0 for tx in txs)),
+        self.comb += [self.quiescent.eq(both(blocked) & ~owned & both(tx.level==0 for tx in txs) & ~s.trigger),
             self.direction_apply.eq(0),
             s.trigger_raw.eq(self.trigger_external),s.clear.eq(0),s.software_trigger.eq(0),
             q.enable.eq(owned),q.permit.eq(s.permit & self.pad_ready),

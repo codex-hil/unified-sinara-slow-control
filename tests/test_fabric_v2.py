@@ -181,6 +181,20 @@ class FabricV2Tests(unittest.TestCase):
             # Trigger may already have begun during WB completion.
             self.assertGreater((yield d.safety.trigger_count),0)
             yield from self.idle(d)
+            yield from self.access(d,0x100,3)
+            yield from self.access(d,0x1c,80)
+            yield from self.access(d,0x100,2)
+            yield from self.access(d,0x108,command(WAIT_TRIGGER))
+            for _ in range(30):yield
+            yield from self.access(d,0x20,2)
+            yield from self.access(d,0x100,3)
+            for _ in range(15):yield
+            self.assertFalse((yield d.owned))
+            self.assertTrue((yield d.safety.trigger))
+            yield from self.access(d,0x128,role_word(ADC),error=True)
+            yield from self.access(d,0x18,1,error=True)
+            for _ in range(100):yield
+            yield from self.access(d,0x128,role_word(ADC))
         run_simulation(d,bench())
     def test_595_boot_apply_and_directions(self):
         w=STMStaticV2(depth=4,direction_half_period=1)

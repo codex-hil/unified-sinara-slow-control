@@ -25,7 +25,6 @@ task access;
  input [31:0] value;
  input integer expect_error;
  begin
-  $display("access %t %h %d",$time,address,writing);$fflush();
   @(negedge sys_clk);bus_adr=address/4;bus_we=writing;bus_dat_w=value;bus_cyc=1;bus_stb=1;
   #1;
   if(bus_err!==expect_error || bus_ack!==!expect_error)
@@ -42,12 +41,16 @@ integer m,r,k,base_line,phase,polarity;
 integer sampled=0;
 reg [7:0] observed=0;
 reg trace=0,previous_clk=0;
+reg [7:0] slave_byte=0;
 always @(posedge sys_clk) begin
  #2;
  if(trace)begin
   if(!slot1_output[base_line+3] && slot1_output[base_line]!=previous_clk)begin
    if((slot1_output[base_line]!=polarity)!=phase)begin
     observed={observed[6:0],slot1_output[base_line+1]};sampled=sampled+1;
+   end else begin
+    // Peripheral changes MISO on launch edges, stable across sample edges.
+    slot1_input[base_line+2]=slave_byte[7-(sampled%8)];
    end
   end
   previous_clk=slot1_output[base_line];
@@ -64,7 +67,8 @@ initial begin
    wr('h128,r==0?'h4321:'h43210000);
    wr('h12c,0);wr('h144,10000);wr('h130,1);
    base_line=r*4;phase=m&1;polarity=m>>1;
-   slot1_input=r==0?16'h4:16'h0;
+   slave_byte=r==0?8'h69:8'h96;
+   slot1_input=0;slot1_input[base_line+2]=slave_byte[7];
    sampled=0;observed=0;previous_clk=polarity;trace=1;
    wr('h100,2);wr('h108,'h305a0001);wr('h108,'ha5);
    wr('h100,3);
@@ -74,7 +78,7 @@ initial begin
    while(!(result&2) && k<1000)begin rd('h104);k=k+1;end
    if(k==1000)$fatal(1,"transfer timeout");
    rd('h10c);
-   if(result!==(r==0?32'h15aff:32'h15a00))$fatal(1,"RX route/mode %d/%d value %h",r,m,result);
+   if(result!==(r==0?32'h15a69:32'h15a96))$fatal(1,"RX route/mode %d/%d value %h",r,m,result);
    repeat(10)@(posedge sys_clk);
    trace=0;
    if(sampled!=8 || observed!==8'ha5)$fatal(1,"MOSI mode %d route %d edges %d value %h",m,r,sampled,observed);

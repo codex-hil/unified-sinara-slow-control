@@ -55,7 +55,8 @@ all routes GPIO, all OE=0, output=0, fault=0, divider=4, timeout=100000000.
 | 0x50,0x54 | R | effective logical output / OE |
 
 Every shadow/config write and commit requires block=1, external TX empty and
-no master ownership (including staged command/payload, session, RX drain).
+no master ownership (including staged command/payload, session, RX drain),
+and no common trigger pulse in progress.
 No partial update on rejection. GPIO output alone is live writable. Execution
 must be disabled before flush; CTRL cannot disable an owner (use interlock or
 reset for emergency abort). RX may be retained across a route change; tags
