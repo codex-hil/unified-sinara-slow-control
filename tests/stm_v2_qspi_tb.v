@@ -31,8 +31,9 @@ module tb;
    for(n=0;n<8;n=n+1)nibble(0,ignored);
    value=0;
    for(n=0;n<8;n=n+1)begin
-    nibble(0,part);value=(value<<4)|part;
+    qspi_sck=0;qspi_dq_i=0;wait8();part=qspi_dq_o;
     if(qspi_dq_oe!==15)$fatal(1,"DQ OE missing during read");
+    value=(value<<4)|part;qspi_sck=1;wait8();
    end
    end_frame();
    if(value!==expected)$fatal(1,"read %h: got %h expected %h",address,value,expected);

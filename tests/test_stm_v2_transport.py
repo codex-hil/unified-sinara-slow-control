@@ -39,8 +39,10 @@ class STMTransportTests(unittest.TestCase):
         source.write_text(str(verilog.convert(dut,ios=set(ports),name='stm_v2_qspi')))
         tool = os.environ.get('IVERILOG') or shutil.which('iverilog') or '/srv/codex-hil-data/toolchains/gatemate/oss-cad-suite/bin/iverilog'
         vvp = str(Path(tool).with_name('vvp'))
-        subprocess.run([tool,'-g2012','-s','tb','-o',str(out/'simulation'),str(source),
-                        str(ROOT/'tests/stm_v2_qspi_tb.v')],check=True,capture_output=True,timeout=60)
+        compiled = subprocess.run([tool,'-g2012','-s','tb','-o',str(out/'simulation'),str(source),
+                        str(ROOT/'tests/stm_v2_qspi_tb.v')],text=True,capture_output=True,timeout=60)
+        (out/'compile.log').write_text(compiled.stdout+compiled.stderr)
+        self.assertEqual(compiled.returncode,0,compiled.stdout+compiled.stderr)
         result = subprocess.run([vvp,str(out/'simulation')],text=True,capture_output=True,timeout=30)
         (out/'simulation.log').write_text(result.stdout+result.stderr)
         self.assertEqual(result.returncode,0,result.stdout+result.stderr)
