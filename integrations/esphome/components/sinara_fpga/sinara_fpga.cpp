@@ -22,6 +22,7 @@ static uint32_t get(const uint8_t *p) {return uint32_t(p[0])<<24|uint32_t(p[1])<
 bool FPGAComponent::error() {if(!is_failed()){ESP_LOGE("sinara_fpga","SCF5 client error=%u",unsigned(client_.error()));status_set_error(LOG_STR("SCF5 operation failed; no automatic retry"));mark_failed();}return false;}
 FPGAComponent::~FPGAComponent() {on_shutdown();}
 void FPGAComponent::on_shutdown() {
+ ready_=false;
 #ifdef USE_HOST
  if(fd_>=0){close(fd_);fd_=-1;}if(lock_fd_>=0){close(lock_fd_);lock_fd_=-1;}
 #endif
@@ -46,6 +47,7 @@ bool FPGAComponent::io(bool sending,uint8_t *data,size_t size) {
 #endif
 }
 void FPGAComponent::setup() {
+ if(!external_bus_) {
 #ifdef USE_HOST
  lock_fd_=open(lock_path_.c_str(),O_CREAT|O_RDWR,0600);
  if(lock_fd_<0||flock(lock_fd_,LOCK_EX|LOCK_NB)<0){error();return;}
@@ -71,7 +73,15 @@ void FPGAComponent::setup() {
   }
   if(!total){error();return;}
  }
+#else
+ error();return;
+#endif
+ }
+ // Verify fabric and population BEFORE any initialization, OE or SPI writes.
  if(!client_.identify(build_id_)){error();return;}
+ if(!sinara::inventory::verify(inventory_reader_,expected_,active_slots_)){ESP_LOGE("sinara_fpga","Live module inventory mismatch or reader unavailable");error();return;}
+ uint32_t enabled_slots=0;
+ if(!client_.read(12,enabled_slots) || (enabled_slots&~uint32_t(active_slots_))){error();return;}
  if(initialize_) {
   uint32_t enabled=0;if(!client_.read(12,enabled)||enabled){error();return;}
   if(!client_.write(16,interlocks_)||!client_.write(20,active_low_)||!client_.write(24,triggers_)||!client_.write(28,width_)||!client_.write(68,ready_mask_)||!client_.write(72,ready_low_)||!client_.write(36,stm_trigger_)){error();return;}
@@ -81,9 +91,7 @@ void FPGAComponent::setup() {
   if(!client_.write(32,4)){error();return;}
   do {if(!client_.read(8,status)){error();return;}if(uint32_t(millis()-start)>=timeout_){error();return;}idle();}while(status&16);
  }
-#else
- error();
-#endif
+ ready_=true;
 }
 bool FPGAComponent::exchange(uint8_t op,uint32_t address,uint32_t value,uint32_t &reply) {
  if(is_failed()||(address&3))return false;
@@ -104,10 +112,10 @@ bool FPGAComponent::exchange(uint8_t op,uint32_t address,uint32_t value,uint32_t
  // Fence at the side-effect-free global transport-status register, never RX/FIFO.
  return exchange(1,44,0,reply)&&reply==0;
 }
-bool FPGAComponent::read(uint32_t address,uint32_t &value) {return exchange(1,address,0,value);}
-bool FPGAComponent::write(uint32_t address,uint32_t value) {uint32_t ignored;return exchange(2,address,value,ignored);}
+bool FPGAComponent::read(uint32_t address,uint32_t &value) {return external_bus_?external_bus_->read(address,value):exchange(1,address,0,value);}
+bool FPGAComponent::write(uint32_t address,uint32_t value) {if(external_bus_)return external_bus_->write(address,value);uint32_t ignored;return exchange(2,address,value,ignored);}
 bool FPGAComponent::begin(uint8_t slot,uint8_t selector,uint32_t rate,spi::SPIMode mode) {
- if(locked_||!healthy()||rate==0)return error();locked_=true;selector_=selector;
+ if(slot>=8 || !(active_slots_&(1u<<slot)) || locked_||!healthy()||rate==0)return error();locked_=true;selector_=selector;
  uint32_t divisor=(hz_+rate-1)/rate;
  if(divisor<4)divisor=4;if(divisor>257){locked_=false;return error();}
  if(!client_.configure(slot,divisor-2,mode)||!client_.execute(slot,CS_ASSERT,selector,0,nullptr,nullptr))return error();
@@ -123,7 +131,7 @@ bool FPGAComponent::transfer(uint8_t slot,uint8_t selector,const uint8_t *tx,uin
  if(!client_.execute(slot,rx?(tx?XFER:READ):WRITE,selector,length,tx,rx))return error();return true;
 }
 bool FPGAComponent::gpio(uint8_t slot,uint8_t line,bool output,bool value) {
- if(locked_||!healthy()||slot>=8||line>=16)return error();
+ if(slot>=8 || !(active_slots_&(1u<<slot)) || locked_||!healthy()||line>=16)return error();
  uint32_t b=Client::slot_base(slot),old=0,oe=0,control=0,status=0;
  if(!client_.read(b+24,old)||!client_.read(b+28,oe)||!client_.read(b,control)||!client_.read(b+4,status))return error();
  uint32_t desired=output?oe|(1u<<line):oe&~(1u<<line);
@@ -138,14 +146,14 @@ bool FPGAComponent::gpio(uint8_t slot,uint8_t line,bool output,bool value) {
  }
  return true;
 }
-bool FPGAComponent::gpio_read(uint8_t slot,uint8_t line) {uint32_t value=0;if(!healthy()||!client_.read(Client::slot_base(slot)+56,value)){error();return false;}return (value>>line)&1;}
+bool FPGAComponent::gpio_read(uint8_t slot,uint8_t line) {uint32_t value=0;if(slot>=8 || line>=16 || !(active_slots_&(1u<<slot)) || !healthy()||!client_.read(Client::slot_base(slot)+56,value)){error();return false;}return (value>>line)&1;}
 static uint8_t reverse(uint8_t v) {uint8_t r=0;for(int i=0;i<8;i++){r=(r<<1)|(v&1);v>>=1;}return r;}
 class Delegate : public spi::SPIDelegate {
  public:
   Delegate(FPGAComponent &root,uint8_t slot,uint8_t selector,uint32_t rate,spi::SPIBitOrder order,spi::SPIMode mode):root_(root),slot_(slot),selector_(selector) {data_rate_=rate;bit_order_=order;mode_=mode;}
   void begin_transaction() override {active_=root_.begin(slot_,selector_,data_rate_,mode_);}
   void end_transaction() override {if(active_)root_.end(slot_);active_=false;}
-  uint8_t transfer(uint8_t value) override {uint8_t rx;transfer(&value,&rx,1);return rx;}
+  uint8_t transfer(uint8_t value) override {uint8_t rx=0xff;transfer(&value,&rx,1);return rx;}
   void transfer(const uint8_t *tx,uint8_t *rx,size_t n) override {
    // Finite chunks fit the RX FIFO; hardware CS remains held across chunks.
    for(size_t i=0;i<n;i+=root_.chunk_limit()) {

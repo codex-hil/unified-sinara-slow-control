@@ -1,0 +1,415 @@
+{
+  "date": "2026-12-09",
+  "project": "Unified Sinara Slow Control",
+  "task": 4,
+  "branch": "feature/esphome-shared-adapters",
+  "base_commit": "ae97965dc1cd1edc0c367422dc36efdbc2bd0a10",
+  "implementation": "SCF5 GPIO/SPI shared Bus injection, strict resource ownership, explicit FRU package discovery, live startup inventory guard, concrete SC18IS600 I2CBus",
+  "evidence_levels": {
+    "implementation": "AVAILABLE_SCF5",
+    "host_esphome_compile": "PASS",
+    "python_cpp_migen_regression": "PASS",
+    "rust_cores_and_wire": "PASS",
+    "new_fabric_synthesis": "NOT_RUN",
+    "new_fabric_place_route": "NOT_RUN",
+    "native_kasli_stm_runtime_integration": "NOT_VALIDATED",
+    "SCF6_adapter_integration": "NOT_IMPLEMENTED",
+    "HIL": "NOT_RUN"
+  },
+  "esphome": {
+    "version": "2026.9.0",
+    "python": "3.12.14",
+    "compiler": "GCC 15.3.0",
+    "nix_closure": "/nix/store/acgxwnwvbxr9kb0n9dyj0v5wp46kn61n-esphome-hil-python-2026-09-24",
+    "flake_lock_sha256": "3635ad71d5aaf6e6129eb701947f55c8bc8dfcc5b7d8092d401eb98f89793bf5",
+    "checks": {
+      "actual_esphome": true,
+      "synthetic_fixtures": true,
+      "rtl_tested": false,
+      "hardware_tested": false,
+      "results": [
+        {
+          "name": "bridge-config",
+          "exit_code": 0,
+          "expected_valid": true
+        },
+        {
+          "name": "package-merge",
+          "exit_code": 0,
+          "expected_valid": true
+        },
+        {
+          "name": "bridge-compile",
+          "exit_code": 0,
+          "expected_valid": true
+        },
+        {
+          "name": "gpio-spi-conflict",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "duplicate-selector",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "unknown-slot",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "mode0",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "too-fast",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "duplicate-module",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "duplicate-gpio",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "invalid-coordinate",
+          "exit_code": 2,
+          "expected_valid": false
+        },
+        {
+          "name": "startup-compile",
+          "exit_code": 0,
+          "expected_valid": true
+        },
+        {
+          "name": "runtime-matching",
+          "ready": true,
+          "writes": 0
+        },
+        {
+          "name": "runtime-mismatch",
+          "ready": false,
+          "writes": 0
+        },
+        {
+          "name": "runtime-no-reader",
+          "ready": false,
+          "writes": 0
+        },
+        {
+          "name": "runtime-wrong-abi",
+          "ready": false,
+          "writes": 0
+        },
+        {
+          "name": "runtime-gpio",
+          "ready": true,
+          "writes": 4
+        },
+        {
+          "name": "runtime-inactive-slot",
+          "ready": false,
+          "writes": 0
+        }
+      ]
+    },
+    "accounting": {
+      "project": "unified-sinara-slow-control",
+      "job_id": "task4-20261209",
+      "activity_description": "Task4 shared ESPHome adapters offline software regression",
+      "activity_category": "research",
+      "host": "codex-hil-debug-station2",
+      "command": [
+        "python3",
+        "tools/test_task4_esphome.py"
+      ],
+      "start": "2026-12-09T20:20:59.187141+00:00",
+      "end": "2026-12-09T20:23:19.726636+00:00",
+      "wall_seconds": 140.53953428508248,
+      "cpu_hours": 0.09021533861111111,
+      "peak_child_ram_kib": 208292,
+      "exit_code": 0,
+      "error": null,
+      "hardware_tested": false,
+      "inputs_sha256": "519936ac0d4d0eafd0d55950cc7e39cd1aaf4ca73671902ff6ae6a288568260f"
+    },
+    "runtime_inputs_match_worktree": true,
+    "scope": "Real ESPHome host codegen/compiler/scheduler; synthetic register and identity fixtures. Bridge and stock LM75B compiled; bridge protocol unit-tested, no physical peripheral."
+  },
+  "regression": {
+    "python_cpp_migen_tests": 79,
+    "rust_core_tests": 10,
+    "full_runner": "tools/test_all.py",
+    "all_six_steps_pass": true,
+    "steps": [
+      {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-1.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "firmware/stm-service/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-2.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "firmware/flash-serprog/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-3.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--example",
+          "stdio_simulator",
+          "--manifest-path",
+          "firmware/stm-service/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-4.log"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/check_reference.py"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-5.log"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/test_rust_wire.py"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-6.log"
+      }
+    ],
+    "accounting": {
+      "project": "unified-sinara-slow-control",
+      "job_id": "task4-20261209",
+      "activity_description": "Task4 shared ESPHome adapters offline software regression",
+      "activity_category": "research",
+      "host": "ed1fa7c871b5",
+      "command": [
+        "python3",
+        "tools/test_all.py"
+      ],
+      "start": "2026-12-09T20:28:46.957627+00:00",
+      "end": "2026-12-09T20:30:04.544923+00:00",
+      "wall_seconds": 77.58727535199796,
+      "cpu_hours": 0.021468722222222222,
+      "peak_child_ram_kib": 102840,
+      "exit_code": 0,
+      "error": null,
+      "hardware_tested": false,
+      "inputs_sha256": "79ab77487efd3c966badd192ca03398f0133b97eac14c654cef511c19312e1de"
+    },
+    "extra_reference_input": {
+      "file": "evidence/tpr-stm_sys_board_hdl.py",
+      "sha256": "abaa4fae38fd186cf8a39e533c5d89aad71c1aa60cd9673dc0a720ee7e3206ff"
+    }
+  },
+  "compute_routing": {
+    "preferred": "S10 via pinned HP controller",
+    "live_hp_probe": "ssh hp-z2: No route to host",
+    "fallback": "ESPHome on owning station2 pinned Nix; full offline regression on identity-verified Dell through canonical dell-build-slot, isolated NVMe4 snapshot",
+    "no_jobs_moved": true,
+    "hp_result_copy": "NOT_POSSIBLE: HP unreachable"
+  },
+  "failed_attempts": [
+    {
+      "reason": "Used generic Nix interpreter without ESPHome closure packages; corrected interpreter/PATH. No package installation.",
+      "accounting": null
+    },
+    {
+      "reason": "Host SPI frequency validator lacked HOST clock handling; fixed and revalidated.",
+      "accounting": null
+    },
+    {
+      "reason": "Bridge mode enum comparison corrected and revalidated.",
+      "accounting": null
+    },
+    {
+      "reason": "ESPHome list packages appended roots rather than merging; changed generated/application declaration to mapping form.",
+      "accounting": {
+        "project": "unified-sinara-slow-control",
+        "job_id": "task4-20261209",
+        "activity_description": "Task4 shared ESPHome adapters offline software regression",
+        "activity_category": "research",
+        "host": "codex-hil-debug-station2",
+        "command": [
+          "python3",
+          "tools/test_task4_esphome.py"
+        ],
+        "start": "2026-12-09T20:19:31.432051+00:00",
+        "end": "2026-12-09T20:19:36.829011+00:00",
+        "wall_seconds": 5.396965452004224,
+        "cpu_hours": 0.001492455,
+        "peak_child_ram_kib": 43788,
+        "exit_code": 1,
+        "error": null,
+        "hardware_tested": false,
+        "inputs_sha256": "b464a57fe469165392108f5eab06b8eec99c5e47995992e0a936341508ae85f8"
+      }
+    },
+    {
+      "reason": "Host copying old container-owned reference files hit permission errors; reused verified input archive, preserving original permissions/source.",
+      "accounting": null
+    },
+    {
+      "reason": "Full runner discarded explicitly supplied job-local dependency path; preserve it without changing shared Python.",
+      "accounting": {
+        "project": "unified-sinara-slow-control",
+        "job_id": "task4-20261209",
+        "activity_description": "Task4 shared ESPHome adapters offline software regression",
+        "activity_category": "research",
+        "host": "9c747db07a16",
+        "command": [
+          "python3",
+          "tools/test_all.py"
+        ],
+        "start": "2026-12-09T20:23:00.850521+00:00",
+        "end": "2026-12-09T20:23:44.243184+00:00",
+        "wall_seconds": 43.39266177399986,
+        "cpu_hours": 0.012313254999999999,
+        "peak_child_ram_kib": 133308,
+        "exit_code": 1,
+        "error": null,
+        "hardware_tested": false,
+        "inputs_sha256": "fd6b5d58c7efdbe2b94c42f084643978d7395882171e08b7718581e9cfdaf7e0"
+      }
+    },
+    {
+      "reason": "All 79 tests and Rust/wire passed but reference audit input was absent from isolated snapshot; copied exact existing audited file and reran full runner.",
+      "accounting": {
+        "project": "unified-sinara-slow-control",
+        "job_id": "task4-20261209",
+        "activity_description": "Task4 shared ESPHome adapters offline software regression",
+        "activity_category": "research",
+        "host": "80b8f515b43a",
+        "command": [
+          "python3",
+          "tools/test_all.py"
+        ],
+        "start": "2026-12-09T20:24:26.218476+00:00",
+        "end": "2026-12-09T20:25:56.589720+00:00",
+        "wall_seconds": 90.37124555800256,
+        "cpu_hours": 0.025041276388888888,
+        "peak_child_ram_kib": 103140,
+        "exit_code": 1,
+        "error": null,
+        "hardware_tested": false,
+        "inputs_sha256": "79ab77487efd3c966badd192ca03398f0133b97eac14c654cef511c19312e1de"
+      }
+    },
+    {
+      "reason": "Canonical Dell slots busy (exit75); waited without bypass, cancellation or hardware access.",
+      "accounting": null
+    }
+  ],
+  "limitations": [
+    "SCF5 only. SCF6 has a distinct register map and is rejected before writes; native BSP/platform and SCF6 integration are separate runtime/fabric dependencies.",
+    "No live hardware FRU reader supplied. Runtime must implement a documented reviewed identity path; missing reader fails closed. FRU availability on Sinara modules is not assumed.",
+    "Explicit type assignment only; no guessed product-name catalogue or SPI probing. Unknown/unassigned slots stay inactive.",
+    "SCF5 pinmux remains build-profile-fixed; declarations reserve resources but do not implement SCF6 runtime route commits.",
+    "No physical bridge, analog values, independent bus timing or broad ESPHome component compatibility qualification.",
+    "Legacy SCF5 YAML now needs modules and a live reader. The existing all-model SCF5 integration script was migrated but not rerun in this task.",
+    "GPIO boolean error propagation cannot invalidate every stock component automatically; endpoint failure must be monitored.",
+    "External runtime Bus access is single-context and exclusive; no parallel Client/network/ISR register access."
+  ],
+  "hardware_state": {
+    "operations_by_this_task": "NONE: no UART/JTAG/reset/programming/power/RF/measurement operations",
+    "physical_final_state": "NOT_INSPECTED; no claim about other threads' hardware activity",
+    "leases_acquired": []
+  },
+  "reproduction": "docs/TASK4_ADAPTERS.md",
+  "raw_evidence_local_directory": "/srv/codex-hil-nvme/unified-sinara-task4-evidence-20261209",
+  "raw_evidence_sha256": {
+    "dell/attempt-deps/inputs.json": "fd6b5d58c7efdbe2b94c42f084643978d7395882171e08b7718581e9cfdaf7e0",
+    "dell/attempt-deps/result.json": "0bead99e2730709bfc2cc531fe2246bb84dcbc2ea13e3434495ddddb28f1caf5",
+    "dell/attempt-deps/run.log": "6d995cfcfbf7185a1f341906414cc6fb3aff0acdf628daffb261a94a639cbf6e",
+    "dell/attempt-deps/test-1.log": "e28ccd6a6d0ccf7c878b90da2b61223109d34324fd1ef88e67f3847de83812dd",
+    "dell/attempt-deps/test-2.log": "266f740b9fe61b7e62c3f2dfd6950784d07b19ca8d8ef4e2c0680156b5283a35",
+    "dell/attempt-deps/test-3.log": "6da7d2d98fb34d68d695ab3b8d34a7b4e84af958f691c12e44b1af2c1813cf58",
+    "dell/attempt-deps/test-4.log": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e",
+    "dell/attempt-deps/test-5.log": "4494cf0b32153e596e5203f03f30ce94d13f60d1ed08ef3f9844d728fd5ea2c7",
+    "dell/attempt-deps/test-6.log": "4a44119e9a0771c2c0587d7230591859f1a0b22f64e6a4e7369adf93c8971cc5",
+    "dell/attempt-deps/test-results.json": "59863f1c803fc13ebfa55135432fc04b8f9e02521adab79bf33e7388e4ecf9a4",
+    "dell/attempt-reference/inputs.json": "79ab77487efd3c966badd192ca03398f0133b97eac14c654cef511c19312e1de",
+    "dell/attempt-reference/result.json": "5e35ecd059fca00118b00a0881fd082a460bc4d7ef6ddd2a995516b96011ec73",
+    "dell/attempt-reference/run.log": "f52a35e864855258a5c4fc5254f8e03dc384fc9b2ef600046f04e909aaf0b89f",
+    "dell/attempt-reference/test-1.log": "a5a8232a2d26a9bd3332d8dc1b0161361e111f82c82887e9fec42cdbaf582cc3",
+    "dell/attempt-reference/test-2.log": "36a9c7e69b9af08bffd7ca3aea2dfbf9a9bc557372b256fa719e77719cf25706",
+    "dell/attempt-reference/test-3.log": "80d51770450790614750f5f5c0dcba008d9dc56acb0ba322dacff06fe4e0f173",
+    "dell/attempt-reference/test-4.log": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e",
+    "dell/attempt-reference/test-5.log": "4494cf0b32153e596e5203f03f30ce94d13f60d1ed08ef3f9844d728fd5ea2c7",
+    "dell/attempt-reference/test-6.log": "4a44119e9a0771c2c0587d7230591859f1a0b22f64e6a4e7369adf93c8971cc5",
+    "dell/attempt-reference/test-results.json": "f29812e64f0d3b186e55acb5625187fca13b802a13ae6f20f8c7eb1f6d4f6db5",
+    "dell/final/inputs.json": "79ab77487efd3c966badd192ca03398f0133b97eac14c654cef511c19312e1de",
+    "dell/final/result.json": "55fd32ae16a318870e61d3608085924744559d54fb38db660f9f2ced0ab20fe2",
+    "dell/final/run.log": "0024ab9df9a481ec82fb14a3cac11e4a50fac11a0294a6a3dc37b2c82ed884c0",
+    "dell/suite/test-1.log": "6b6575124ea502912f6142ea95471e3a84ced97e306e4a2b1000c790ddc16695",
+    "dell/suite/test-2.log": "4e3c8cfcb76b37fcc0db0a0c95c254bb82f889a68ef46efbeb1c665bf224394f",
+    "dell/suite/test-3.log": "f5ed8c880807221aaef0b85b1ca3a1ebe8540c8de877ee3187f4ed4eeb7a0023",
+    "dell/suite/test-4.log": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e",
+    "dell/suite/test-5.log": "61f0208521cbeaf32308dfe2e91dc5a2995c2a1eb3c6eb563d6c2b078a44bda9",
+    "dell/suite/test-6.log": "4a44119e9a0771c2c0587d7230591859f1a0b22f64e6a4e7369adf93c8971cc5",
+    "dell/suite/test-results.json": "39fbcf7c94c6edc126f3514653dacf5cba45d84062dcdaadb3da44e27c4b7b55",
+    "station2/esphome/bridge-compile.log": "c090d6039c8f301035bfb95596bb2fc549fea472987fe07da91aacb5845a22ca",
+    "station2/esphome/bridge-config.log": "b52ae1ce8481be1531b296cd356d13caf0e68d283746cd65369c3c0455e810dc",
+    "station2/esphome/duplicate-gpio.log": "d5f5b825a670ecb795ff221d7d0facc2c5730aaac581ef5cca54515c2f2440c6",
+    "station2/esphome/duplicate-module.log": "6e426b1e3c677f1e0c88b3899f9f58e20184c85f5515c83e9995053a73c83446",
+    "station2/esphome/duplicate-selector.log": "175a35ce0d3328677758a305e1c9bb990bd44f52224b7fbeeac9472b89b197e5",
+    "station2/esphome/gpio-spi-conflict.log": "f057bf42ffe008d53b284311440133b3c2d4f73e31061fdc24f445b82bd0f71e",
+    "station2/esphome/invalid-coordinate.log": "4fa92a447436c57ea795e43a39335876f6b68a45b817b768d09d3625c6a20965",
+    "station2/esphome/mode0.log": "6f09c8dceb71717e10e0f6714b2f875748dcd279260a8cf5caf0a1a0d3514f53",
+    "station2/esphome/package-merge.log": "d8e9753fa2b87f09e941108f843372b9f5c8435eea7a54ddc5d967ca2d61d2f0",
+    "station2/esphome/report.json": "1c7ed16bba9bae3acbaabedc5761930a462ec3f90bd5ccb6a5140721ebf99034",
+    "station2/esphome/runtime-gpio.log": "95be3d795ab8334190f409eaacaf14b6cf7d366b8f46dd51a1188af3b593672a",
+    "station2/esphome/runtime-inactive-slot.log": "d296cc3ff9f229260c4becee3aa08c97527c669ff03bdae6119de316e60edafe",
+    "station2/esphome/runtime-matching.log": "0c453826caf531b8f55a1d0660a8a207775ac5e8afbee0102b8af0ca07410e02",
+    "station2/esphome/runtime-mismatch.log": "3cb22190c366361c60fac27c104d5320e6c3303a36f7eeec89cff1f8b71689fe",
+    "station2/esphome/runtime-no-reader.log": "2b094485119b2ed5d84e92ecdda804cfc94ed826b63d3139d907e55f792fcd59",
+    "station2/esphome/runtime-wrong-abi.log": "67eec03f82cb6307a10884e65a808c9c942f2570624bce8f4608f8544271a31c",
+    "station2/esphome/startup-compile.log": "6b1fd356aebb74bf4c6de2069e8f84762649361034ceab49900ef5a26f8995ad",
+    "station2/esphome/startup-matching.log": "deaa102ff800998191be2292ef222a2bb558e5441b637df7e8294ce6745d4b02",
+    "station2/esphome/startup-mismatch.log": "e14c3aa9ccdf15d74536cbf63449739440fd3e7d8784c3a55a341effc6632bfe",
+    "station2/esphome/startup-no-reader.log": "bd7490341bacbbe2cb155908197f211e85a7cfd6f56a5c7766e9f87079a42ff0",
+    "station2/esphome/startup-wrong-abi.log": "1834b24df76f93c6133c2279993f7744ceb83d24d26a5ee126d992f72fe97a64",
+    "station2/esphome/too-fast.log": "93bc15875e3c188ba2518ec617e32da3d6528075609336fa88a99d4bafbcf809",
+    "station2/esphome/unknown-slot.log": "64765e79f7d3925ed1473201bcad21b6c685b896437140b36d2e2bdf5246d071",
+    "station2/evidence/task4-attempt-package-merge/inputs.json": "b464a57fe469165392108f5eab06b8eec99c5e47995992e0a936341508ae85f8",
+    "station2/evidence/task4-attempt-package-merge/result.json": "95b2d5d9bac5808640486a4a95e801eebbbf49db8b8a68780919ec83b5acca8a",
+    "station2/evidence/task4-attempt-package-merge/run.log": "0942b3eb59be966948cbeb9312b5cc95c93e96c9e884e41cd172350077094ff2",
+    "station2/evidence/task4-job/inputs.json": "519936ac0d4d0eafd0d55950cc7e39cd1aaf4ca73671902ff6ae6a288568260f",
+    "station2/evidence/task4-job/result.json": "34628cb90a8b50b60bbaf879eef545bd27f428505f11e27de50138fb10766116",
+    "station2/evidence/task4-job/run.log": "1c7ed16bba9bae3acbaabedc5761930a462ec3f90bd5ccb6a5140721ebf99034"
+  }
+}

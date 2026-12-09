@@ -152,3 +152,11 @@ Opis ABI, przykłady ESPHome i ograniczenia: [docs/SCF5.md](docs/SCF5.md).
 Test dwóch równoległych instancji RTL: `python3 -m unittest discover -s tests -p test_dual_fabric.py -v`.
 To implementacja i symulacja programowa; natywny runtime ESPHome oraz HIL obu
 kontrolerów pozostają do wykonania.
+
+## Task 4 — shared ESPHome adapters and discovery
+
+[Integration contract and reproduction](docs/TASK4_ADAPTERS.md): standard ESPHome
+YAML packages, strict slot/pin ownership, offline documented FRU identification,
+startup population guard and a concrete SC18IS600 SPI–I2C adapter.
+These changes use SCF5 and expose runtime hooks; native BSP/SCF6 integration
+and HIL are not established by the host software checks.

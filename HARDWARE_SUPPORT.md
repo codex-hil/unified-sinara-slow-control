@@ -122,3 +122,14 @@ rzeczywistej karty. Szczegóły: [ESPHOME_GPIO_SPI](docs/ESPHOME_GPIO_SPI.md).
 Nowy konserwatywny mostek wymaga sys_clk >=16×QSPI_SCK: przy100MHz
 maksymalnie6.25MHz. Nie deklaruje100MHz QSPI. Profile logical build ID
 nie zastępują audytu fizycznego pinoutu.
+
+## Task 4 — 2026-12-09
+
+Warstwa SCF5 ma hook wyłącznego runtime Bus i żywego czytnika FRU oraz
+blokadę obsady przed pierwszym zapisem. SC18IS600 ma konkretny adapter
+SPI–I2C, standardowy I2CBus i testy protokołu na syntetycznym peryferium.
+Kompilacja standardowego LM75B nie oznacza walidacji fizycznego mostka.
+IPMI FRU to obsługiwany format danych, nie potwierdzenie obecności EEPROM
+na dowolnym module Sinara; brak udokumentowanej ścieżki oznacza brak startu.
+SCF6/native Kasli/STM: integracja nieukończona. Brak nowej syntezy/P&R i HIL.
+Szczegóły: [handoff](docs/TASK4_ADAPTERS.md), `evidence/task4-results.json`.

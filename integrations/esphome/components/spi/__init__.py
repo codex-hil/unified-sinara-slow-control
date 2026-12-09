@@ -86,8 +86,12 @@ def _render_hz(value: float) -> str:
 
 def _frequency_validator(value: Any) -> float:
     platform = get_target_platform()
-    frequency = PLATFORM_SPI_CLOCKS[platform]
     value = cv.frequency(value)
+    if CORE.is_host:
+        # Virtual buses use the fabric profile clock, not a host GPIO clock.
+        # Per-device/profile limits are checked by sinara_fpga final validation.
+        return cv.All(cv.positive_float,cv.Range(min=1000,max=200000000))(value)
+    frequency = PLATFORM_SPI_CLOCKS[platform]
     if value > frequency:
         raise cv.Invalid(
             f"The configured SPI data rate ({_render_hz(value)}) exceeds the maximum for this platform ({_render_hz(frequency)})"

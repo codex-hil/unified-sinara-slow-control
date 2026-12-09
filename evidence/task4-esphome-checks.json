@@ -1,0 +1,98 @@
+{
+  "actual_esphome": true,
+  "synthetic_fixtures": true,
+  "rtl_tested": false,
+  "hardware_tested": false,
+  "results": [
+    {
+      "name": "bridge-config",
+      "exit_code": 0,
+      "expected_valid": true
+    },
+    {
+      "name": "package-merge",
+      "exit_code": 0,
+      "expected_valid": true
+    },
+    {
+      "name": "bridge-compile",
+      "exit_code": 0,
+      "expected_valid": true
+    },
+    {
+      "name": "gpio-spi-conflict",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "duplicate-selector",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "unknown-slot",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "mode0",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "too-fast",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "duplicate-module",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "duplicate-gpio",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "invalid-coordinate",
+      "exit_code": 2,
+      "expected_valid": false
+    },
+    {
+      "name": "startup-compile",
+      "exit_code": 0,
+      "expected_valid": true
+    },
+    {
+      "name": "runtime-matching",
+      "ready": true,
+      "writes": 0
+    },
+    {
+      "name": "runtime-mismatch",
+      "ready": false,
+      "writes": 0
+    },
+    {
+      "name": "runtime-no-reader",
+      "ready": false,
+      "writes": 0
+    },
+    {
+      "name": "runtime-wrong-abi",
+      "ready": false,
+      "writes": 0
+    },
+    {
+      "name": "runtime-gpio",
+      "ready": true,
+      "writes": 4
+    },
+    {
+      "name": "runtime-inactive-slot",
+      "ready": false,
+      "writes": 0
+    }
+  ]
+}

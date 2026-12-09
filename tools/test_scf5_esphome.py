@@ -36,14 +36,28 @@ class Fixture:
 
 def config(profile,controller,fixture):
     profile_path=WORK/f'{controller}-profile.yaml';profile_path.write_text(yaml.safe_dump(profile,sort_keys=False))
+    # Synthetic identity provider for this existing all-model regression only.
+    # Never install a saved/synthetic reader in a real runtime.
+    identity=dict(manufacturer='Synthetic',model='MAX31855-8',revision='1.0',serial='RTL-ONLY')
+    reader=WORK/'synthetic_inventory.h'
+    reader.write_text('''#include "esphome/components/sinara_fpga/sinara_fpga.h"
+namespace scf5_fixture {
+class Identity:public sinara::inventory::Reader {
+ public:bool product(uint8_t slot,sinara::inventory::Product &p) override {
+ if(slot!=7)return false;p={"Synthetic","MAX31855-8","1.0","RTL-ONLY"};return true;}
+};
+inline Identity identity;
+}''')
     c={'esphome':{'name':'scf5-max31855','build_path':str(ROOT/'work/builds/scf5-max31855')},'host':{},'logger':{'level':'DEBUG'},
        'external_components':[{'source':{'type':'local','path':str(ROOT/'integrations/esphome/components')},'components':['spi','sinara_fpga']}],
-       'sinara_fpga':{'id':'fabric','profile':str(profile_path),'controller':controller,'lock_path':str(WORK/f'{controller}.lock'),'initialize':True,'timeout_ms':10000,'interlock_slots':[1,7]},
+       'sinara_fpga':{'id':'fabric','profile':str(profile_path),'controller':controller,'lock_path':str(WORK/f'{controller}.lock'),'initialize':True,'modules':[{'slot':7,'type':'max31855_parallel_8','identity':identity}],'timeout_ms':10000,'interlock_slots':[1,7]},
        'spi':[{'id':f'tc{i}','fpga_id':'fabric','slot':7,'selector':i,'interface':'hardware'} for i in range(8)],
        'sensor':[{'platform':'max31855','id':f'thermo{i}','name':f'Thermocouple {i}','spi_id':f'tc{i}','cs_pin':{'sinara_fpga':'fabric','number':'7_3','allow_other_uses':True},'update_interval':'never','on_value':{'then':[{'lambda':f'ESP_LOGI("scf5_result","CH{i}=%.2f",x);'}]}} for i in range(8)]}
     # Deterministic first sweep: random polling offsets can starve the final
     # channel in this slow, interpreted RTL simulation (not hardware timing).
-    c['esphome']['on_boot']={'priority':-100,'then':[{'component.update':f'thermo{i}'} for i in range(8)]}
+    c['esphome']['includes']=[str(reader)]
+    c['mdns']={'disabled':True}
+    c['esphome']['on_boot']=[{'priority':2000,'then':[{'lambda':'id(fabric).set_inventory_reader(&scf5_fixture::identity);'}]}, {'priority':-100,'then':[{'component.update':f'thermo{i}'} for i in range(8)]}]
     c['interval']=[{'interval':'5s','then':[{'component.update':'thermo0'}]}]
     if controller=='stm_sys_board':c['sinara_fpga']['serial_path']=fixture.path
     else:c['sinara_fpga'].update(host_address='127.0.0.1',tcp_port=fixture.port)
