@@ -123,11 +123,18 @@ ma akceptacji. Użyto Della `.20`, z przypiętym aliasem klucza hosta `.7` oraz
 zweryfikowaną nazwą/MAC `e4:54:e8:65:f9:fa`, w świeżym katalogu NVMe4.
 Nie użyto local-test, nie ruszano cudzych jobów, GPU ani usług.
 
-Potrzebne publiczne wejścia i piny: `firmware/kasli-runtime/sources.lock.json`,
+Potrzebne źródła i piny: `firmware/kasli-runtime/sources.lock.json`,
 źródło targetu SMP4 o SHA-256 `c7cc88b07a7e26948b954162d7df785a8523894575e8a4bbab1d2792470ad360`,
 jego vendor pythondata CPU/software, kwalifikowany katalog RNG-RPI/Kasli
 z referencyjnym `kasli.py`, Migen/MiSoC/LiteX/LiteDRAM/LiteICLink/LiteEth,
 ESPHome core i oficjalny lwIP. Nie kopiować venv, sekretów ani całych home.
+
+Dokładny lokalny snapshot wejść jest w `work/runtime-inputs.tar` (133406720 B),
+SHA-256 `58cf677eab05c249ab5fd3844ef64ecde9d92a1fb6030f20cd24bb4a1930c107`;
+na Dellu w `JOB_DIR/deps/runtime-inputs.tar`. Publiczny checkout nie zawiera
+tego archiwum ani referencyjnego targetu Kasli. Odtworzenie wymaga wskazanych
+wejść; nie zadeklarowano clean-build wyłącznie z publicznego checkoutu.
+ESPHome pochodzi z `https://github.com/esphome/esphome.git` i commita w locku.
 
 Przykład w izolowanym workspace workera ze skonfigurowanymi zależnościami:
 
@@ -157,7 +164,7 @@ odrzuca niezgodność ABI firmware/SoC przy kompilacji.
 Przy obecnym fallbacku polecenia wykonuje
 `~/.local/bin/dell-build-slot -- ~/.local/bin/dell-cad-env openfpga ...`,
 bez dodatkowego flock. Exit 75 oznacza zajęte zasoby. Pełny finitywny recipe
-z parametrami dla tego joba: `tools/run_kasli_runtime_job.py --job JOB_DIR`;
+z parametrami dla tego joba: `tools/run_kasli_runtime_job.py --job JOB_DIR --regression`;
 każda próba ma osobny katalog, log, exit code i rzeczywiste accounting.
 Wyniki pobrać na kontroler. Kopia HP pozostaje oczekująca przy braku łączności;
 wyniki lokalne nie są dowodem odbioru na HP.
