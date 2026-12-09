@@ -14,7 +14,7 @@ class STMStaticV2(Module):
         # Request must come from the owning wrapper/adapter, never a queue word.
         self.comb += [d.requested.eq(Cat(*[v[8:] for v in f.requested_oe[:6]])),
             d.quiescent.eq(f.quiescent),d.apply.eq((self.apply & d.ready) | f.direction_apply),
-            self.apply_error.eq(self.apply & ~d.ready),f.pad_ready.eq(d.valid & ~d.busy),
+            self.apply_error.eq(self.apply & ~d.ready),f.pad_ready.eq(d.valid & ~d.busy & ~d.apply),
             f.direction_ready.eq(d.ready),f.direction_busy.eq(d.busy),
             f.direction_valid.eq(d.valid),f.direction_active.eq(d.active)]
         # The core already gates all OE while the chain shifts. Mask high pads

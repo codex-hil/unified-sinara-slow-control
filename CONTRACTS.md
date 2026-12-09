@@ -89,7 +89,7 @@ per-grant watchdog. Fault3 aborts on timeout, fault1 malformed, fault2 permit
 loss; accepted unfinished words are not replayed. A continuous producer can
 hold a grant until watchdog; this is bounded service, not per-command fairness.
 Common ready is the AND of configured synchronized hardware-ready inputs,
-permit and idle trigger timer, with a nonzero trigger mask. It does not depend
+permit, wrapper pad-ready and idle trigger timer, with a nonzero trigger mask. It does not depend
 on queue wait states: software or an external edge can fan out a common pulse
 to all eight configured slots concurrently, including when no SPI grant exists.
 WAIT_TRIGGER waits for a future common pulse when it reaches the master; it

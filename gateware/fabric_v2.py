@@ -163,7 +163,7 @@ class StaticFabricV2(Module):
             self.comb += [s.raw_good[i].eq(either((r==12)&self.inputs[i][j] for j,r in enumerate(roles))),
                 s.raw_ready[i].eq(either((r==13)&self.inputs[i][j] for j,r in enumerate(roles))),
                 # SCF6 ready is the external-input AND, independent of FIFO wait states.
-                s.slot_waiting[i].eq(1)]
+                s.slot_waiting[i].eq(self.pad_ready)]
         self.comb += [self.quiescent.eq(both(blocked) & ~owned & both(tx.level==0 for tx in txs) & ~s.trigger),
             self.direction_apply.eq(0),
             s.trigger_raw.eq(self.trigger_external),s.clear.eq(0),s.software_trigger.eq(0),
