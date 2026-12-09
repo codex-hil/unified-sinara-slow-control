@@ -213,6 +213,10 @@ wall time, CPU-hours, peak child RSS and exit code. Peak child RSS is not an
 aggregate simultaneous memory measurement. Logs/artifacts are fetched to the
 Optiplex NVMe; delivery to HP remains pending while HP is unreachable.
 
+The compiled RTL test requires `iverilog` and `vvp`; the existing Dell OSS CAD
+Suite supplies them. The GitHub workflow installs Ubuntu's Icarus package in
+its disposable runner. Override the compiler path with `IVERILOG` if needed.
+
 ## HIL gate and handoff
 
 No board/programmer/UART was opened, no FPGA/MCU was programmed or reset, and
