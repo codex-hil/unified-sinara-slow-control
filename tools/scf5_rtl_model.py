@@ -13,7 +13,7 @@ from sinara_slow.fabric import build_id
 class RTLModel:
     def __init__(self,profile):
         self.profile=profile;self.requests=queue.Queue();self.stop=False;self.failure=None
-        self.operations=[];self.good_mask=255;self.samples=[];self.frames=[];self.active={};self.indices={}
+        self.operations=[];self.good_mask=255;self.samples=[];self.frames=[];self.active={};self.indices={};self.cycles=0
         self.temperatures=[-40.25,0.25,25.0,123.75,-1.0,99.75,200.0,750.0]
         self.fabric=QueuedFabric(routes=[s['route'] for s in profile['slots']],
             output_capable=[s['output_capable'] for s in profile['slots']],
@@ -91,4 +91,5 @@ class RTLModel:
                 pending[2].put((not (yield b.err),(yield b.dat_r)))
                 yield b.cyc.eq(0);yield b.stb.eq(0);pending=None;wait_release=2
             cycles+=1
+            self.cycles=cycles
             yield

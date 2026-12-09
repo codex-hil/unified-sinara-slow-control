@@ -1,7 +1,7 @@
 """Finite worker job; log/account actual failures as well as successes."""
 import argparse, datetime, json, os, resource, subprocess, time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--regression',action='store_true');p.add_argument('--gateware-only',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--regression',action='store_true');p.add_argument('--gateware-only',action='store_true');p.add_argument('--regression-only',action='store_true');a=p.parse_args()
 j=a.job.resolve();s=j/'src';d=j/'deps';out=j/'results'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ');out.mkdir(parents=True)
 latest=j/'latest'
 if latest.is_symlink():latest.unlink()
@@ -22,6 +22,9 @@ def run(name,cmd):
  (out/'accounting.json').write_text(json.dumps(dict(project='unified-sinara-slow-control',activity_category='research',source_version=json.loads((j/'source-version.json').read_text()) if (j/'source-version.json').exists() else None,activity_description='Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation',fallback='HP pinned SSH No route to host; S10 inaccessible through authorized controller',results=results),indent=2)+'\n')
  print(name,rc,flush=True)
  return rc
+if a.regression_only:
+ run('project-regression',[py,'tools/test_all.py'])
+ raise SystemExit(any(r['exit_code'] for r in results))
 for name,cmd in steps:
  if run(name,cmd):raise SystemExit(1)
 profile='0x'+json.loads((out/'soc/runtime-soc.json').read_text())['fabric_profile']
