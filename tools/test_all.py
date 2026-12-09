@@ -13,7 +13,9 @@ commands=[['python3','-m','unittest','discover','-s','tests','-v'],
           ['cargo','build','--example','stdio_simulator','--manifest-path','firmware/stm-service/Cargo.toml'],
           ['python3','tools/check_reference.py'],
           ['python3','tools/test_rust_wire.py']]
-env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'src')
+# Preserve explicitly supplied, job-local dependency paths (remote offline wheels).
+# Never install into or modify the shared interpreter.
+env=os.environ.copy();env['PYTHONPATH']=os.pathsep.join(filter(None,(str(ROOT/'src'),env.get('PYTHONPATH',''))))
 results=[]
 for i,command in enumerate(commands):
     result=subprocess.run(command,cwd=ROOT,env=env,text=True,capture_output=True,timeout=120)

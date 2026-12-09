@@ -1,9 +1,33 @@
-# Status — 2026-10-15
+# Status — 2026-12-09
 
 **Częściowy demonstrator programowy. Pełne software MVP i hardware MVP nie są
 zakończone.** Projekt znajduje się na drugim dysku w
 `/srv/codex-hil-data/unified-sinara-slow-control`.
 
+
+## Task 4 — adaptery ESPHome i discovery, 2026-12-09
+
+Osobna gałąź `feature/esphome-shared-adapters`, worktree na NVMe Optiplexa.
+Dodano przekazanie wyłącznego Bus do adaptera SCF5 z runtime, identyfikację
+obsady przed zapisami, parser IPMI FRU Product Area i generator standardowego
+pakietu YAML ESPHome z jawnym przypisaniem typu. Nie ma sondowania SPI.
+Rezerwacje odrzucają konflikty GPIO/SPI, podwójne selektory i nieznane sloty.
+Mostek `sinara_sc18is600` udostępnia standardowy I2CBus, z błędami i bez replay.
+Nie zmieniono standardowych sterowników sensorów ani addrspi/addrspi2.
+
+Kontrakt SCF6 zadania1 jest niezgodny z SCF5: adapter odrzuca ten ABI.
+Nie wdrożono portu natywnego, BSP, czytnika fizycznej FRU ani integracji
+klienta SCF6. Task4 nie jest końcową walidacją całego nowego fabricu/runtime.
+Bieżące testy: 79 Python/C++/Migen, 10 Rust, wire i wszystkie sześć kroków
+`tools/test_all.py` PASS na Dellu. Station2/pinned Nix: 18 sprawdzeń ESPHome
+PASS, w tym kompilacja mostka/stock LM75B oraz startup z syntetycznym Bus
+i czytnikiem. Nie jest to integracja fizyczna. Wyniki, rzeczywiste accounting,
+nieudane próby i ograniczenia: `evidence/task4-results.json`.
+Procedura, migracja starych przykładów i interfejs runtime:
+[Task4 handoff](docs/TASK4_ADAPTERS.md). HIL i nowa synteza/P&R: NOT_RUN.
+HP/S10 sprawdzono: przypięty HP niedostępny (`No route to host`). ESPHome:
+station2/pinned Nix; regresja: Dell przez kanoniczne sloty, osobny snapshot.
+Pozostałe sekcje poniżej dokumentują wcześniejsze prace i ich historyczne wyniki.
 
 ## Aktualny wynik — przygotowanie do HIL
 
