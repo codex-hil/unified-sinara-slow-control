@@ -57,7 +57,7 @@ def bench():
    yield
    if (yield writer.stat_fifo.source.valid):break
   else:raise AssertionError('RX descriptor missing')
-  assert (yield writer._length.status)==n
+  assert (yield writer._length.status)==n,(n,(yield writer._length.status))
   slot=(yield writer._slot.status);found=bytearray()
   for offset in range(0,n,4):
    word=yield from access(d.mac.bus_rx,slot*2048+offset)

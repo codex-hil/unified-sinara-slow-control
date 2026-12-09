@@ -31,6 +31,9 @@ class SwitchCPUMAC(LiteXModule):
         self.mac = ClockDomainsRenamer({"eth_tx": "sys", "eth_rx": "sys"})(
             LiteEthMAC(self.phy, dw=32, interface="wishbone", endianness="little",
                        nrxslots=4, ntxslots=2, with_preamble_crc=False))
+        # Pinned LiteEth uses an explicit byte-valid mask even for an 8-bit PHY.
+        # Every accepted switch byte is valid. Without this, RX lengths are zero.
+        self.mac.comb += self.phy.source.be.eq(1)
 
     def switch_ports(self):
         """Migen Instance kwargs for switch_system. No guessed MMIO address."""
