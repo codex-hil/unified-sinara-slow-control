@@ -1,0 +1,6 @@
+test_queue_fault_and_watchdog_progress (test_kasli_runtime.KasliRuntime.test_queue_fault_and_watchdog_progress) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.175s
+
+OK

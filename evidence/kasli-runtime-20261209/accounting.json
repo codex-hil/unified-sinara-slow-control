@@ -1,0 +1,1200 @@
+{
+  "scope": "Real child-process computation only; includes failures. Transfer, waiting, monitoring and personal work hours excluded.",
+  "attempts": [
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "early-unnumbered",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/soc"
+          ],
+          "start": "2026-12-09T20:12:40.787577+00:00",
+          "end": "2026-12-09T20:12:41.609837+00:00",
+          "wall_seconds": 0.8222694396972656,
+          "cpu_seconds": 0.769019,
+          "peak_rss_kib": 49136,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T201332.401027Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201332.401027Z/soc"
+          ],
+          "start": "2026-12-09T20:13:32.401250+00:00",
+          "end": "2026-12-09T20:13:33.020837+00:00",
+          "wall_seconds": 0.6195969581604004,
+          "cpu_seconds": 0.54315,
+          "peak_rss_kib": 54484,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T201519.265041Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201519.265041Z/soc"
+          ],
+          "start": "2026-12-09T20:15:19.265314+00:00",
+          "end": "2026-12-09T20:15:19.932667+00:00",
+          "wall_seconds": 0.667363166809082,
+          "cpu_seconds": 0.608267,
+          "peak_rss_kib": 53820,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T201715.208390Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/soc"
+          ],
+          "start": "2026-12-09T20:17:15.208867+00:00",
+          "end": "2026-12-09T20:17:19.698604+00:00",
+          "wall_seconds": 4.489746809005737,
+          "cpu_seconds": 4.417604,
+          "peak_rss_kib": 73860,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:17:19.699345+00:00",
+          "end": "2026-12-09T20:17:20.166742+00:00",
+          "wall_seconds": 0.467404842376709,
+          "cpu_seconds": 0.3906839999999999,
+          "peak_rss_kib": 73860,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:17:20.167314+00:00",
+          "end": "2026-12-09T20:17:20.634157+00:00",
+          "wall_seconds": 0.46685075759887695,
+          "cpu_seconds": 0.41212399999999927,
+          "peak_rss_kib": 73860,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:17:20.634793+00:00",
+          "end": "2026-12-09T20:17:21.101994+00:00",
+          "wall_seconds": 0.467207670211792,
+          "cpu_seconds": 0.43307900000000005,
+          "peak_rss_kib": 73860,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T201715.208390Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:17:21.102642+00:00",
+          "end": "2026-12-09T20:17:21.570195+00:00",
+          "wall_seconds": 0.4675612449645996,
+          "cpu_seconds": 0.45696600000000037,
+          "peak_rss_kib": 73860,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T202136.793085Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/soc"
+          ],
+          "start": "2026-12-09T20:21:36.793343+00:00",
+          "end": "2026-12-09T20:21:41.989611+00:00",
+          "wall_seconds": 5.196277379989624,
+          "cpu_seconds": 5.154515,
+          "peak_rss_kib": 83284,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:21:41.990407+00:00",
+          "end": "2026-12-09T20:21:46.540772+00:00",
+          "wall_seconds": 4.550372838973999,
+          "cpu_seconds": 4.445148,
+          "peak_rss_kib": 179592,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:21:46.541313+00:00",
+          "end": "2026-12-09T20:21:50.577614+00:00",
+          "wall_seconds": 4.036308288574219,
+          "cpu_seconds": 4.006867,
+          "peak_rss_kib": 179592,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:21:50.578219+00:00",
+          "end": "2026-12-09T20:21:54.615995+00:00",
+          "wall_seconds": 4.0377843379974365,
+          "cpu_seconds": 4.015161000000003,
+          "peak_rss_kib": 179592,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202136.793085Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:21:54.616637+00:00",
+          "end": "2026-12-09T20:21:59.204017+00:00",
+          "wall_seconds": 4.587387800216675,
+          "cpu_seconds": 4.539582000000001,
+          "peak_rss_kib": 179592,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T202311.296286Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/soc"
+          ],
+          "start": "2026-12-09T20:23:11.296563+00:00",
+          "end": "2026-12-09T20:23:16.293095+00:00",
+          "wall_seconds": 4.996539831161499,
+          "cpu_seconds": 4.9724639999999996,
+          "peak_rss_kib": 84464,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:23:16.293835+00:00",
+          "end": "2026-12-09T20:23:20.738583+00:00",
+          "wall_seconds": 4.444752216339111,
+          "cpu_seconds": 4.438423000000001,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/host-cpp/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/host-cpp-network.json"
+          ],
+          "start": "2026-12-09T20:23:20.738882+00:00",
+          "end": "2026-12-09T20:23:27.036324+00:00",
+          "wall_seconds": 6.2974512577056885,
+          "cpu_seconds": 6.303400999999999,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:23:27.036913+00:00",
+          "end": "2026-12-09T20:23:43.570292+00:00",
+          "wall_seconds": 16.533387422561646,
+          "cpu_seconds": 16.470981,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:23:43.570938+00:00",
+          "end": "2026-12-09T20:23:47.662761+00:00",
+          "wall_seconds": 4.091830492019653,
+          "cpu_seconds": 4.074550000000002,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:23:47.663452+00:00",
+          "end": "2026-12-09T20:24:05.054254+00:00",
+          "wall_seconds": 17.39081048965454,
+          "cpu_seconds": 17.360326999999995,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "mac-boundary",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_cpu_mac.py",
+            "--upstream",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202311.296286Z/mac-boundary.json"
+          ],
+          "start": "2026-12-09T20:24:05.054924+00:00",
+          "end": "2026-12-09T20:24:05.219716+00:00",
+          "wall_seconds": 0.16480135917663574,
+          "cpu_seconds": 0.14590799999999682,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "runtime-contract",
+          "command": [
+            "/work/build/python/bin/python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_kasli_runtime.py",
+            "-v"
+          ],
+          "start": "2026-12-09T20:24:05.220291+00:00",
+          "end": "2026-12-09T20:24:05.487624+00:00",
+          "wall_seconds": 0.26734066009521484,
+          "cpu_seconds": 0.2629300000000052,
+          "peak_rss_kib": 180008,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T202557.069450Z",
+      "source_commit": null,
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/soc"
+          ],
+          "start": "2026-12-09T20:25:57.069731+00:00",
+          "end": "2026-12-09T20:26:02.214819+00:00",
+          "wall_seconds": 5.14509654045105,
+          "cpu_seconds": 5.130876,
+          "peak_rss_kib": 84852,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:26:02.215561+00:00",
+          "end": "2026-12-09T20:26:06.955079+00:00",
+          "wall_seconds": 4.7395265102386475,
+          "cpu_seconds": 4.704127000000001,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-cpp-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-cpp/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-cpp-network.json"
+          ],
+          "start": "2026-12-09T20:26:06.955677+00:00",
+          "end": "2026-12-09T20:26:38.395626+00:00",
+          "wall_seconds": 31.43995690345764,
+          "cpu_seconds": 32.759127,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:26:38.396226+00:00",
+          "end": "2026-12-09T20:26:55.239891+00:00",
+          "wall_seconds": 16.843671798706055,
+          "cpu_seconds": 16.795657,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "host-esphome-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-esphome/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/host-esphome-network.json"
+          ],
+          "start": "2026-12-09T20:26:55.240516+00:00",
+          "end": "2026-12-09T20:27:26.666775+00:00",
+          "wall_seconds": 31.426264762878418,
+          "cpu_seconds": 32.653735999999995,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:27:26.667202+00:00",
+          "end": "2026-12-09T20:27:30.844917+00:00",
+          "wall_seconds": 4.177723407745361,
+          "cpu_seconds": 4.148446000000007,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:27:30.845623+00:00",
+          "end": "2026-12-09T20:27:48.408155+00:00",
+          "wall_seconds": 17.562539100646973,
+          "cpu_seconds": 17.544131000000004,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        },
+        {
+          "stage": "mac-boundary",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_cpu_mac.py",
+            "--upstream",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T202557.069450Z/mac-boundary.json"
+          ],
+          "start": "2026-12-09T20:27:48.408759+00:00",
+          "end": "2026-12-09T20:27:50.126726+00:00",
+          "wall_seconds": 1.71797513961792,
+          "cpu_seconds": 1.7032719999999895,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1
+        },
+        {
+          "stage": "runtime-contract",
+          "command": [
+            "/work/build/python/bin/python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_kasli_runtime.py",
+            "-v"
+          ],
+          "start": "2026-12-09T20:27:50.127309+00:00",
+          "end": "2026-12-09T20:27:50.392246+00:00",
+          "wall_seconds": 0.26494479179382324,
+          "cpu_seconds": 0.2511110000000034,
+          "peak_rss_kib": 180272,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T203015.277400Z",
+      "source_commit": "98dab1de24d3cab7b9d9de78fed4a34c706a0127",
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/soc"
+          ],
+          "start": "2026-12-09T20:30:15.277676+00:00",
+          "end": "2026-12-09T20:30:20.121592+00:00",
+          "wall_seconds": 4.843924522399902,
+          "cpu_seconds": 4.821534,
+          "peak_rss_kib": 83808,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.001339315
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:30:20.123825+00:00",
+          "end": "2026-12-09T20:30:24.620066+00:00",
+          "wall_seconds": 4.496248722076416,
+          "cpu_seconds": 4.470046,
+          "peak_rss_kib": 179560,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.0012416794444444444
+        },
+        {
+          "stage": "host-cpp-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-cpp/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-cpp-network.json"
+          ],
+          "start": "2026-12-09T20:30:24.621898+00:00",
+          "end": "2026-12-09T20:30:56.015823+00:00",
+          "wall_seconds": 31.393932580947876,
+          "cpu_seconds": 32.850944000000005,
+          "peak_rss_kib": 179560,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.009125262222222224
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:30:56.017702+00:00",
+          "end": "2026-12-09T20:31:12.380144+00:00",
+          "wall_seconds": 16.36245107650757,
+          "cpu_seconds": 16.328049999999998,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.004535569444444444
+        },
+        {
+          "stage": "host-esphome-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-esphome/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/host-esphome-network.json"
+          ],
+          "start": "2026-12-09T20:31:12.382054+00:00",
+          "end": "2026-12-09T20:31:43.765029+00:00",
+          "wall_seconds": 31.382983207702637,
+          "cpu_seconds": 32.790744000000004,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.009108540000000002
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:31:43.766886+00:00",
+          "end": "2026-12-09T20:31:47.809153+00:00",
+          "wall_seconds": 4.0422749519348145,
+          "cpu_seconds": 4.003903999999993,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.0011121955555555537
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:31:47.811077+00:00",
+          "end": "2026-12-09T20:32:05.185043+00:00",
+          "wall_seconds": 17.37397313117981,
+          "cpu_seconds": 17.36723,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.004824230555555555
+        },
+        {
+          "stage": "mac-boundary",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_cpu_mac.py",
+            "--upstream",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T203015.277400Z/mac-boundary.json"
+          ],
+          "start": "2026-12-09T20:32:05.186968+00:00",
+          "end": "2026-12-09T20:32:08.014238+00:00",
+          "wall_seconds": 2.8272786140441895,
+          "cpu_seconds": 2.813518999999995,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1,
+          "cpu_hours": 0.0007815330555555541
+        },
+        {
+          "stage": "runtime-contract",
+          "command": [
+            "/work/build/python/bin/python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_kasli_runtime.py",
+            "-v"
+          ],
+          "start": "2026-12-09T20:32:08.016043+00:00",
+          "end": "2026-12-09T20:32:08.281612+00:00",
+          "wall_seconds": 0.2655766010284424,
+          "cpu_seconds": 0.24743499999999052,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 6.873194444444182e-05
+        },
+        {
+          "stage": "project-regression",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_all.py"
+          ],
+          "start": "2026-12-09T20:32:08.283394+00:00",
+          "end": "2026-12-09T20:37:08.286538+00:00",
+          "wall_seconds": 300.00314950942993,
+          "cpu_seconds": 0.04731800000000064,
+          "peak_rss_kib": 180156,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 124,
+          "cpu_hours": 1.3143888888889065e-05
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T204159.579982Z",
+      "source_commit": "595090cda3097495bf3b375cf8f940474a0f413d",
+      "results": [
+        {
+          "stage": "soc",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime_soc.py",
+            "--source",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/reference-target/target.py",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/soc"
+          ],
+          "start": "2026-12-09T20:41:59.580232+00:00",
+          "end": "2026-12-09T20:42:04.431050+00:00",
+          "wall_seconds": 4.850825786590576,
+          "cpu_seconds": 4.808737,
+          "peak_rss_kib": 83588,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.0013357602777777776
+        },
+        {
+          "stage": "host-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-cpp",
+            "--host"
+          ],
+          "start": "2026-12-09T20:42:04.433241+00:00",
+          "end": "2026-12-09T20:42:08.978690+00:00",
+          "wall_seconds": 4.545457601547241,
+          "cpu_seconds": 4.500958,
+          "peak_rss_kib": 180180,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.001250266111111111
+        },
+        {
+          "stage": "host-cpp-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-cpp/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-cpp-network.json"
+          ],
+          "start": "2026-12-09T20:42:08.980507+00:00",
+          "end": "2026-12-09T20:42:40.327028+00:00",
+          "wall_seconds": 31.34652876853943,
+          "cpu_seconds": 32.842143,
+          "peak_rss_kib": 180180,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.0091228175
+        },
+        {
+          "stage": "host-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-esphome",
+            "--host",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:42:40.328854+00:00",
+          "end": "2026-12-09T20:42:56.557885+00:00",
+          "wall_seconds": 16.22903823852539,
+          "cpu_seconds": 16.182638000000004,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.004495177222222224
+        },
+        {
+          "stage": "host-esphome-network",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_runtime_network.py",
+            "--binary",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-esphome/runtime-host",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/host-esphome-network.json"
+          ],
+          "start": "2026-12-09T20:42:56.559633+00:00",
+          "end": "2026-12-09T20:43:27.954506+00:00",
+          "wall_seconds": 31.394881010055542,
+          "cpu_seconds": 32.54896299999999,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.009041378611111109
+        },
+        {
+          "stage": "rv32-cpp",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/rv32-cpp",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-"
+          ],
+          "start": "2026-12-09T20:43:27.956404+00:00",
+          "end": "2026-12-09T20:43:31.902793+00:00",
+          "wall_seconds": 3.946396589279175,
+          "cpu_seconds": 3.9306970000000074,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.0010918602777777798
+        },
+        {
+          "stage": "rv32-esphome",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/build_kasli_runtime.py",
+            "--lwip",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/lwip",
+            "--profile-id",
+            "0x1df041975dc4d890",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/rv32-esphome",
+            "--sdk",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/soc",
+            "--litex",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream/litex",
+            "--tool-prefix",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-",
+            "--esphome",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/esphome"
+          ],
+          "start": "2026-12-09T20:43:31.904713+00:00",
+          "end": "2026-12-09T20:43:48.992452+00:00",
+          "wall_seconds": 17.08774733543396,
+          "cpu_seconds": 17.047168,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.004735324444444444
+        },
+        {
+          "stage": "mac-boundary",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_kasli_cpu_mac.py",
+            "--upstream",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/deps/rng/experiments/upstream",
+            "--output",
+            "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/results/20261209T204159.579982Z/mac-boundary.json"
+          ],
+          "start": "2026-12-09T20:43:48.994455+00:00",
+          "end": "2026-12-09T20:45:08.147746+00:00",
+          "wall_seconds": 79.15329885482788,
+          "cpu_seconds": 79.095602,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.021971000555555554
+        },
+        {
+          "stage": "runtime-contract",
+          "command": [
+            "/work/build/python/bin/python",
+            "-m",
+            "unittest",
+            "discover",
+            "-s",
+            "tests",
+            "-p",
+            "test_kasli_runtime.py",
+            "-v"
+          ],
+          "start": "2026-12-09T20:45:08.149524+00:00",
+          "end": "2026-12-09T20:45:08.414507+00:00",
+          "wall_seconds": 0.26499128341674805,
+          "cpu_seconds": 0.24053000000000413,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 6.681388888889004e-05
+        },
+        {
+          "stage": "project-regression",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_all.py"
+          ],
+          "start": "2026-12-09T20:45:08.416343+00:00",
+          "end": "2026-12-09T20:50:28.147869+00:00",
+          "wall_seconds": 319.73153424263,
+          "cpu_seconds": 320.85895999999997,
+          "peak_rss_kib": 180420,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 1,
+          "cpu_hours": 0.08912748888888888
+        }
+      ]
+    },
+    {
+      "project": "unified-sinara-slow-control",
+      "activity_category": "research",
+      "activity_description": "Task2 one-hart bare-metal Kasli runtime, linked C++/ESPHome and network/fabric simulation",
+      "fallback": "HP pinned SSH No route to host; S10 inaccessible through authorized controller",
+      "attempt": "20261209T205343.970174Z",
+      "source_commit": "ae912b45ca5122bfac4f047d799141a266fddfe5",
+      "results": [
+        {
+          "stage": "project-regression",
+          "command": [
+            "/work/build/python/bin/python",
+            "tools/test_all.py"
+          ],
+          "start": "2026-12-09T20:53:43.970426+00:00",
+          "end": "2026-12-09T20:59:20.956613+00:00",
+          "wall_seconds": 336.9861960411072,
+          "cpu_seconds": 337.212701,
+          "peak_rss_kib": 149988,
+          "peak_rss_scope": "cumulative child maximum for this attempt",
+          "exit_code": 0,
+          "cpu_hours": 0.09367019472222221
+        }
+      ]
+    }
+  ]
+}

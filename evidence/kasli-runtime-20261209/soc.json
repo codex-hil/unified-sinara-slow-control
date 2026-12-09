@@ -1,0 +1,14 @@
+{
+  "source_sha256": "c7cc88b07a7e26948b954162d7df785a8523894575e8a4bbab1d2792470ad360",
+  "cpu_count": 1,
+  "cache_width": 32,
+  "cache_bytes_each": 4096,
+  "fabric_abi": 131072,
+  "fabric_profile": "1df041975dc4d890",
+  "linux": false,
+  "switch_integrated": false,
+  "switch_boundary": "CPU packet streams only",
+  "physical_pads_reviewed": false,
+  "programming_ready": false,
+  "hil": "NOT_RUN"
+}

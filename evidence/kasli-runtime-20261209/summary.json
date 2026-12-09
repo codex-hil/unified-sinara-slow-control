@@ -1,0 +1,133 @@
+{
+  "project": "Unified Sinara Slow Control",
+  "task": 2,
+  "cpu_count": 1,
+  "linux_required": false,
+  "fabric_pin": "3d0e9d9449207cb6e735548c693337237ad1520e",
+  "fabric_abi": "0x00020000",
+  "compiled_and_network_tested_source": "595090cda3097495bf3b375cf8f940474a0f413d",
+  "regression_source": "ae912b45ca5122bfac4f047d799141a266fddfe5",
+  "compiled_runtime_files_still_identical": [
+    "firmware/hal/README.md",
+    "firmware/hal/compile_riscv.cpp",
+    "firmware/hal/compile_stm32.cpp",
+    "firmware/hal/fabric_buses.h",
+    "firmware/hal/stm32_qspi_hal.h",
+    "firmware/kasli-runtime/esphome/kasli.cpp",
+    "firmware/kasli-runtime/esphome/kasli_hal.h",
+    "firmware/kasli-runtime/esphome/kasli_wake.h",
+    "firmware/kasli-runtime/include/arch/cc.h",
+    "firmware/kasli-runtime/include/fabric_access.h",
+    "firmware/kasli-runtime/include/lwipopts.h",
+    "firmware/kasli-runtime/include/platform.h",
+    "firmware/kasli-runtime/include/runtime.h",
+    "firmware/kasli-runtime/linker.ld",
+    "firmware/kasli-runtime/sources.lock.json",
+    "firmware/kasli-runtime/src/application.cpp",
+    "firmware/kasli-runtime/src/main.cpp",
+    "firmware/kasli-runtime/src/network.cpp",
+    "firmware/kasli-runtime/src/platform_host.cpp",
+    "firmware/kasli-runtime/src/platform_litex.cpp",
+    "firmware/kasli-runtime/src/runtime.cpp",
+    "integrations/esphome/components/sinara_fpga/__init__.py",
+    "integrations/esphome/components/sinara_fpga/fabric_client.h",
+    "integrations/esphome/components/sinara_fpga/sinara_fpga.cpp",
+    "integrations/esphome/components/sinara_fpga/sinara_fpga.h"
+  ],
+  "results": {
+    "rv32_cpp_link": "PASS",
+    "rv32_esphome_link": "PASS",
+    "cpp_host_lwip_scf6_rtl": "PASS",
+    "esphome_host_lwip_scf6_rtl": "PASS",
+    "liteeth_cpu_mac_rtl": "PASS",
+    "soc_elaboration": "PASS",
+    "python_native_rtl_regression": "81 PASS",
+    "rust_regression": "10 PASS",
+    "rust_python_wire": "PASS",
+    "reference_audit": "PASS",
+    "rv32_execution": "NOT_RUN",
+    "switch_soc_integration": "NOT_DONE",
+    "synthesis_and_place_route": "NOT_RUN",
+    "hil": "NOT_RUN",
+    "hardware_acceptance": "NOT_PASSED"
+  },
+  "images": {
+    "rv32-cpp": {
+      "text_bytes": 65152,
+      "data_bytes": 128,
+      "bss_including_256KiB_reserved_heap_bytes": 322848,
+      "stack_reserved_bytes": 32768,
+      "hardware_executed": false,
+      "elf_sha256": "793d8b7630dfb58e9bd23f4523355b6c42d88f741bbe57732638f5bec3973d42",
+      "elf_size_bytes": 424780,
+      "bin_sha256": "0127d76ebb31d6f962d7d56d7b2c669b63a8c7e7a09e7c0543705132dd650352",
+      "bin_size_bytes": 65280
+    },
+    "rv32-esphome": {
+      "text_bytes": 73016,
+      "data_bytes": 144,
+      "bss_including_256KiB_reserved_heap_bytes": 322968,
+      "stack_reserved_bytes": 32768,
+      "hardware_executed": false,
+      "elf_sha256": "da6ec3b3a54098747ae3f250f57f6f40c5ec29c6acee34130363441ae7c4cb3b",
+      "elf_size_bytes": 1001288,
+      "bin_sha256": "640e6faccfac9ba715959497fbdb1ea34c5d6e950e9f487f9a79de40887a9d57",
+      "bin_size_bytes": 73160
+    }
+  },
+  "host_simulation_metrics": {
+    "cpp": {
+      "loops": 133019,
+      "fabric": 33,
+      "rx": 40,
+      "tx": 33,
+      "drops": 0,
+      "max_us": 271482,
+      "overruns": 33,
+      "feeds": 132986,
+      "heartbeat": 0
+    },
+    "esphome": {
+      "loops": 135891,
+      "fabric": 33,
+      "rx": 40,
+      "tx": 33,
+      "drops": 0,
+      "max_us": 261607,
+      "overruns": 33,
+      "feeds": 135858,
+      "heartbeat": 30
+    }
+  },
+  "metrics_scope": "Host Linux plus interpreted RTL, NOT RV32/FPGA latency or throughput; finite 32-request bursts only. MAC simulation is separate from network/switch.",
+  "accounting": {
+    "attempt_count": 10,
+    "stage_count": 51,
+    "failed_stage_count": 19,
+    "cpu_hours_including_failed_attempts": 0.3235892927777778,
+    "summed_stage_wall_seconds": 1456.909432888031,
+    "peak_child_rss_kib": 180420,
+    "personal_work_hours": null
+  },
+  "fallback": "Pinned HP/S10 controller unreachable (No route to host), rechecked; authenticated Dell .20 canonical build slots used. No local heavy builds.",
+  "result_locations": {
+    "dell": "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209",
+    "optiplex": "/srv/codex-hil-nvme/unified-sinara-kasli-runtime/work/kasli-runtime-results",
+    "hp": "PENDING: unreachable; no copy claimed"
+  },
+  "input_archive_sha256": "58cf677eab05c249ab5fd3844ef64ecde9d92a1fb6030f20cd24bb4a1930c107",
+  "extra_audit_input": {
+    "upstream_commit": "46f14f81d6a29c664f72d8c7373f4d346b43970d",
+    "file": "evidence/tpr-stm_sys_board_hdl.py",
+    "sha256": "abaa4fae38fd186cf8a39e533c5d89aad71c1aa60cd9673dc0a720ee7e3206ff"
+  },
+  "limitations": [
+    "No board access, loading, reset, flash, RF, or instruments; actual live board state not inspected.",
+    "DDR/CPU reference is Kasli v1.1 XC7A100T, switch target is DIOT XC7A200T; no common reviewed physical top.",
+    "Existing matching BIOS must initialize DDR; no BIOS/gateware boot demonstrated.",
+    "Minimal ESPHome core/Heartbeat only; no native HA API, OTA, TLS, durable preferences or device drivers.",
+    "No decision to enable a second core without actual target measurements.",
+    "Early uncommitted failed probes have logs/commands but no complete source-tree manifest; final compilation and regression snapshots are fully identified.",
+    "Not a clean build from public checkout alone: pinned external inputs/archive required."
+  ]
+}

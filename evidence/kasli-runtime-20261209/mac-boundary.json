@@ -1,0 +1,35 @@
+{
+  "result": "PASS",
+  "hardware_tested": false,
+  "switch_tested": false,
+  "unused_read_ports_for_simulator": 4,
+  "checks": [
+    {
+      "direction": "TX SRAM to switch CPU ingress",
+      "bytes": 60,
+      "random_stalls": true
+    },
+    {
+      "direction": "switch CPU egress to RX SRAM",
+      "bytes": 60
+    },
+    {
+      "direction": "TX SRAM to switch CPU ingress",
+      "bytes": 61,
+      "random_stalls": true
+    },
+    {
+      "direction": "switch CPU egress to RX SRAM",
+      "bytes": 61
+    },
+    {
+      "direction": "TX SRAM to switch CPU ingress",
+      "bytes": 1514,
+      "random_stalls": true
+    },
+    {
+      "direction": "switch CPU egress to RX SRAM",
+      "bytes": 1514
+    }
+  ]
+}

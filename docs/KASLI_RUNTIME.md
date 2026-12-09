@@ -31,6 +31,10 @@ komponenty ESPHome nigdy nie pracują równolegle. Testy hostowe używają tego
 samego kodu stosu i aplikacji; systemowy UDP przenosi jedynie ramki Ethernet
 między testerem a netif, a Etherbone prowadzi do rzeczywistej symulacji RTL.
 Nie jest to wykonanie na emulowanym ani fizycznym procesorze RV32.
+Wspólny starszy test dwóch fabriców sprawdza zakończenie w limicie 4096
+symulowanych cykli (plus 180 s ochrony harnessu); dawny limit 25 s czasu
+hosta nie był pomiarem timingu FPGA. Porównanie liczników zakończenia, tagów i statusów błędów wszystkich ośmiu
+slotów pozostaje obowiązkowe.
 
 ## Start, czas, pamięć i watchdog
 
@@ -153,6 +157,10 @@ python3 tools/test_kasli_runtime_network.py \
   --binary work/runtime-host/runtime-host --output work/runtime-network.json
 python3 tools/test_kasli_cpu_mac.py --upstream /path/to/upstream \
   --output work/mac-boundary.json
+# Wymagany fragment audytu legacy STM (publiczne źródło, bez zmian upstream):
+git -C references/stm-gateware show \
+  46f14f81d6a29c664f72d8c7373f4d346b43970d:stm_sys_board_hdl.py \
+  > evidence/tpr-stm_sys_board_hdl.py
 python3 tools/test_all.py
 ```
 

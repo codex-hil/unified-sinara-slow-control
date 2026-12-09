@@ -1,0 +1,35 @@
+tcp port: 0
+Connected with 127.0.0.1:34210
+Disconnect
+Exception in thread Thread-2 (_serve_thread):
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/threading.py", line 1043, in _bootstrap_inner
+    self.run()
+    ~~~~~~~~^^
+  File "/usr/lib/python3.13/threading.py", line 994, in run
+    self._target(*self._args, **self._kwargs)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/srv/nvme-fast-4/remote-builds/sinara-kasli-runtime-20261209/src/references/litex/litex/tools/litex_server.py", line 133, in _serve_thread
+    client_socket, addr = self.socket.accept()
+                          ^^^^^^^^^^^
+AttributeError: 'RemoteServer' object has no attribute 'socket'
+{
+  "hardware_tested": false,
+  "cpu": "host, not RV32",
+  "switch_tested": false,
+  "mac_rtl_tested": false,
+  "arp": "PASS",
+  "udp_fabric_status": "PASS",
+  "invalid_udp_and_checksum_rejected": "PASS",
+  "tcp_handshake_and_echo": "PASS",
+  "finite_burst": {
+    "offered": 32,
+    "received_unique": 32,
+    "result": "PASS"
+  },
+  "result": "PASS",
+  "fabric_rtl_transactions": 37,
+  "fabric_writes": 0,
+  "wall_seconds": 30.989804229000583,
+  "stdout": "C++ application started\nFRAME_PORT=45141\nMETRICS loops=133019 fabric=33 rx=40 tx=33 drops=0 max_us=271482 overruns=33 feeds=132986 heartbeat=0\n"
+}

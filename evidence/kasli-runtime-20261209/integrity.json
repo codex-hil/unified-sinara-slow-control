@@ -1,0 +1,7 @@
+{
+  "source_commit": "ae912b45ca5122bfac4f047d799141a266fddfe5",
+  "code_and_input_files_checked": 148,
+  "mismatches": [],
+  "result": "PASS",
+  "scope": "Read-only post-job verification of agreed code/input files; output logs excluded"
+}

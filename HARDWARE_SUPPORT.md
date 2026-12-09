@@ -122,3 +122,13 @@ rzeczywistej karty. Szczegóły: [ESPHOME_GPIO_SPI](docs/ESPHOME_GPIO_SPI.md).
 Nowy konserwatywny mostek wymaga sys_clk >=16×QSPI_SCK: przy100MHz
 maksymalnie6.25MHz. Nie deklaruje100MHz QSPI. Profile logical build ID
 nie zastępują audytu fizycznego pinoutu.
+
+## Kasli runtime — Task 2, 2026-12-09
+
+Jednordzeniowy port C++/lwIP/ESPHome ma link RV32 i testy hostowe/RTL.
+LiteEth SRAM MAC ma oddzielny test TX/RX/stalls. Żaden wynik nie kwalifikuje
+startu na Kasli, DDR nowego SoC, fizycznej sieci, switcha ani HIL. Referencja
+Kasli v1.1/100T i switch DIOT/200T nie stanowią jeszcze wspólnego targetu.
+Nie wygenerowano nowego zakwalifikowanego bitstreamu ani nie programowano
+sprzętu. Wyjścia pozostają własnością zabezpieczeń fabricu i zweryfikowanej
+elektryki, nie pętli runtime'u. [Zakres dowodów](evidence/kasli-runtime-20261209/README.md).

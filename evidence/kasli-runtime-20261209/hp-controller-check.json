@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-09T20:51:17.319000+00:00",
+  "command": [
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "hp-z2",
+    "hostname"
+  ],
+  "exit_code": 255,
+  "stdout": "",
+  "stderr": "ssh: connect to host 192.168.2.26 port 22: No route to host\n",
+  "purpose": "Recheck authorized S10 controller availability and result collection route; do not move running Dell jobs"
+}

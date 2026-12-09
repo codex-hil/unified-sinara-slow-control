@@ -1,0 +1,20 @@
+{
+  "hardware_tested": false,
+  "cpu": "host, not RV32",
+  "switch_tested": false,
+  "mac_rtl_tested": false,
+  "arp": "PASS",
+  "udp_fabric_status": "PASS",
+  "invalid_udp_and_checksum_rejected": "PASS",
+  "tcp_handshake_and_echo": "PASS",
+  "finite_burst": {
+    "offered": 32,
+    "received_unique": 32,
+    "result": "PASS"
+  },
+  "result": "PASS",
+  "fabric_rtl_transactions": 37,
+  "fabric_writes": 0,
+  "wall_seconds": 31.027471129000332,
+  "stdout": "ESPHome App.setup complete\nFRAME_PORT=48761\nMETRICS loops=135891 fabric=33 rx=40 tx=33 drops=0 max_us=261607 overruns=33 feeds=135858 heartbeat=30\n"
+}

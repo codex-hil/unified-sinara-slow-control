@@ -1,9 +1,29 @@
-# Status — 2026-10-15
+# Status — 2026-12-09
 
 **Częściowy demonstrator programowy. Pełne software MVP i hardware MVP nie są
 zakończone.** Projekt znajduje się na drugim dysku w
 `/srv/codex-hil-data/unified-sinara-slow-control`.
 
+
+## Kasli runtime bez obowiązkowego Linuxa — Task 2, 2026-12-09
+
+Oddzielna gałąź/worktree: `feature/kasli-runtime-single-core`. Dodano jeden
+hart VexRiscv, startup/linker C++, ograniczoną pamięć, monotoniczny uptime,
+watchdog LiteX, lwIP NO_SYS i minimalny core ESPHome. Konsument używa
+opublikowanego SCF6/ABI0x00020000, bez nowego ABI i bez RTIO.
+
+Link obu aplikacji RV32 PASS; osobno host C++/ESPHome + rzeczywisty lwIP i
+RTL SCF6 PASS, 32/32 odpowiedzi i zero zapisów do fabricu. Osobny test
+rzeczywistego LiteEth SRAM MAC TX/RX/stalls PASS. Końcowa regresja:
+81 Python/native/RTL, 10 Rust, wire i audyt PASS. Nie są to testy Kasli.
+
+**Odbiór sprzętowy NOT_PASSED.** Wykonanie na RV32/BIOS, fizyczny switch/SoC,
+synteza/P&R i HIL NOT_RUN. Źródło DDR jest dla Kasli v1.1/100T, switch dla
+DIOT/200T; target wystawia wyłącznie logiczną granicę CPU MAC. Nie dotykano
+płyt. Brak podstaw do uruchomienia dwóch rdzeni. Ciężkie próby wykonano pod
+slotami Della z powodu niedostępnego przypiętego HP/S10; odbiór HP PENDING.
+[Wyniki, nieudane próby i accounting](evidence/kasli-runtime-20261209/README.md),
+[odtworzenie i ograniczenia](docs/KASLI_RUNTIME.md).
 
 ## Aktualny wynik — przygotowanie do HIL
 

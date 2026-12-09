@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-12-09T21:04:22.526183+00:00",
+  "host": "192.168.2.20",
+  "pinned_host_key_alias": "192.168.2.7",
+  "strict_host_key_checking": true,
+  "hostname": "codex-hil-Precision-5820-Tower-X-Series",
+  "eno1_mac": "e4:54:e8:65:f9:fa",
+  "board_or_instrument_access": false
+}
