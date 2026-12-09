@@ -14,7 +14,7 @@ without changing configuration or accepting a queue word. Reads do not retry.
 |---|---|---|
 | 0x00 | R | magic 0x53434636 (SCF6) |
 | 0x04 | R | ABI 0x00020000 |
-| 0x08 | R | capabilities: bit0 runtime routes,1 shared SPI,2 sessions,3 auxiliary,4 safety,5 wrapper direction service; 8 slots at bits15:8,16 lines at23:16 |
+| 0x08 | R | capabilities: bit0 runtime routes,1 shared SPI,2 sessions,3 auxiliary,4 safety,5 wrapper direction service,6 GPIO-only; 8 slots at bits15:8,16 lines at23:16 |
 | 0x0c | R | bit0 permit,1 ready,2 trip; owner-valid8,owner11:9 |
 | 0x10,0x14 | RW | interlock enable mask / active-low mask |
 | 0x18,0x1c | RW | trigger mask / pulse width (1..65535 sys cycles) |
@@ -42,7 +42,7 @@ all routes GPIO, all OE=0, output=0, fault=0, divider=4, timeout=100000000.
 | 0x04 | R | bit0 TX credit,1 RX available,2 owns master,3 CS session; fault at7:4 |
 | 0x08,0x0c | W/R | TX push / RX pop (empty pop returns ERR) |
 | 0x10 | R | external TX level15:0 / RX level31:16; status owner also covers staged engine words |
-| 0x14 | RW | shadow SPI divider7:0 (>=2),CPOL8,CPHA9, mode11:10 (0 direct,1 parallel,2 encoded), selector count14:12 (1..4) |
+| 0x14 | RW | shadow SPI divider7:0 (>=2),CPOL8,CPHA9, mode11:10 (0 direct,1 parallel,2 encoded,3 GPIO-only), selector count14:12 (1..4;0 for GPIO-only) |
 | 0x18,0x1c | RW | GPIO output / shadow GPIO OE |
 | 0x20,0x24 | RW | shadow safe output / safe OE |
 | 0x28,0x2c | RW | shadow pin roles lines0..7 /8..15, one nibble per line |
@@ -65,7 +65,7 @@ identify results. CTRL enabling requires a successfully committed route.
 Pin roles:0 GPIO,1 SCK,2 MOSI,3 MISO,4..7 selector0..3,8 separate active-low
 CS,9 pulse,10 common trigger,11 common ready,12 interlock input,13 ready input.
 Roles14/15 invalid. SPI roles1..8 forbidden on lines8..15. Each nonzero role
-occurs at most once. SCK/MOSI/MISO mandatory; exactly N contiguous selector
+occurs at most once. SCK/MOSI/MISO mandatory for SPI, forbidden in GPIO-only mode; exactly N contiguous selector
 roles required. Role8 mandatory only in parallel mode, forbidden otherwise.
 GPIO OE may claim only GPIO roles. All output roles and OE must respect output
 capabilities; input roles and GPIO inputs must respect input capabilities.

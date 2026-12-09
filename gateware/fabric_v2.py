@@ -90,11 +90,11 @@ class StaticFabricV2(Module):
             commit=accept & (b.adr==base+12)
             n=shadow[0][12:15]; mode=shadow[0][10:12]
             # Full shadow validation precedes a single simultaneous commit.
-            checks=[(shadow[0] & 0xffff8000)==0,shadow[0][:8]>=2,n>=1,n<=4,mode<=2,
+            checks=[(shadow[0] & 0xffff8000)==0,shadow[0][:8]>=2,n<=4,(n==0)==(mode==3),
                     shadow[1][16:]==0,shadow[2][16:]==0,shadow[3][16:]==0,shadow[6]>=16]
             for role in range(1,14):
                 count=sum((r==role) for r in sr)
-                if role<=3: checks.append(count==1)
+                if role<=3: checks.append(count==Mux(mode==3,0,1))
                 elif role<=7: checks.append(count==Mux(n>(role-4),1,0))
                 elif role==8: checks.append(count==Mux(mode==1,1,0))
                 else: checks.append(count<=1)
@@ -204,7 +204,7 @@ class StaticFabricV2(Module):
             ).Else(
                 If(b.adr==0,err.eq(0),data.eq(MAGIC))
                 .Elif(b.adr==1,err.eq(0),data.eq(ABI))
-                .Elif(b.adr==2,err.eq(0),data.eq(31|(int(direction_service)<<5)|(8<<8)|(16<<16)))
+                .Elif(b.adr==2,err.eq(0),data.eq(95|(int(direction_service)<<5)|(8<<8)|(16<<16)))
                 .Elif(b.adr==3,err.eq(0),data.eq(Cat(s.permit,s.ready,s.tripped,Constant(0,5),owned,owner)))
                 .Elif(b.adr==11,err.eq(0),data.eq(depth))))
         for addr,reg in global_regs.items():

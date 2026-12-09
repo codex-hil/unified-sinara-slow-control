@@ -41,6 +41,27 @@ class FabricV2Tests(unittest.TestCase):
                 if not (yield d.owned):return
             yield
         self.fail('owner did not finish')
+    def test_gpio_only_capabilities_and_fault_safe_state(self):
+        d=StaticFabricV2(depth=4,output_capable=[0xfffe]+[65535]*7)
+        def bench():
+            # Output-only constraints reject a route before any active update.
+            yield from self.access(d,0x114,0x1004)
+            yield from self.access(d,0x128,role_word(ADC))
+            yield from self.access(d,0x130,1,error=True)
+            self.assertEqual((yield from self.access(d,0x148)),0)
+            yield from self.access(d,0x114,0xc04)  # GPIO-only, zero SPI roles
+            yield from self.access(d,0x128,0)
+            yield from self.access(d,0x11c,0x00fe)
+            yield from self.access(d,0x130,1)
+            yield from self.access(d,0x118,0xaa)
+            self.assertEqual((yield d.outputs[0]),0xaa)
+            self.assertEqual((yield d.oes[0]),0xfe)
+            yield from self.access(d,0x100,2)
+            yield from self.access(d,0x108,command(READ,length=1))
+            for _ in range(40):yield
+            self.assertEqual((yield from self.access(d,0x104))>>4,1)
+            self.assertEqual((yield d.oes[0]),0)  # Explicit safe OE after malformed SPI
+        run_simulation(d,bench())
     def test_routes_modes_and_atomic_rejection(self):
         d=StaticFabricV2(depth=8)
         def bench():
