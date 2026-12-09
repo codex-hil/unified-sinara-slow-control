@@ -12,12 +12,13 @@ const uint64_t platform_profile=0x1234;
 static uint64_t now;
 static unsigned feeds,reads,writes,apps;
 static bool fail_status=false,bad_abi=false;
+static uint32_t capabilities=0x0010085f; // published additive GPIO-only bit
 uint64_t platform_us(){return now;}
 void platform_init(){}
 void platform_watchdog_feed(){++feeds;}
 void platform_sleep_us(uint32_t n){now+=n;}
 [[noreturn]] void platform_panic(const char*){__builtin_trap();}
-bool platform_read(uint32_t a,uint32_t& v){++reads;if(a==0)v=0x53434636;else if(a==4)v=bad_abi?5:0x20000;else if(a==56)v=0x1234;else if(a==60)v=0;else if(a==8)v=0x0010081f;else if(a==0x2c)v=64;else if(a==12){v=0xdead;return !fail_status;}else return false;return true;}
+bool platform_read(uint32_t a,uint32_t& v){++reads;if(a==0)v=0x53434636;else if(a==4)v=bad_abi?5:0x20000;else if(a==56)v=0x1234;else if(a==60)v=0;else if(a==8)v=capabilities;else if(a==0x2c)v=64;else if(a==12){v=0xdead;return !fail_status;}else return false;return true;}
 bool platform_write(uint32_t,uint32_t){++writes;return true;}
 namespace sinara::kasli {
 void network_start(Runtime&){}
@@ -42,6 +43,8 @@ int main(){
  // No implicit re-identify, retry or output writes after a bus error.
  auto before=reads;assert(r.submit({9,0,0}));r.step();assert(reads==before&&feeds==8&&writes==0);
  bad_abi=true;Runtime wrong;assert(!wrong.start());assert(writes==0);
+ bad_abi=false;capabilities=0x0010105f;Runtime slots;assert(!slots.start());
+ capabilities=0x0010085e;Runtime missing;assert(!missing.start());
 }
 '''
   with tempfile.TemporaryDirectory() as d:

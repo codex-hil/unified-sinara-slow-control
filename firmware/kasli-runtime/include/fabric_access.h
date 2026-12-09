@@ -15,7 +15,8 @@ class FabricAccess {
     uint32_t magic = 0, abi = 0, caps = 0, depth = 0;
     healthy_ = bus_.read(0, magic) && bus_.read(4, abi) &&
       magic == 0x53434636 && abi == 0x00020000 &&
-      bus_.read(8, caps) && (caps & 0x00ffffff) == 0x0010081f &&
+      bus_.read(8, caps) && (caps & 0x00ffff00) == 0x00100800 &&
+      (caps & 0x1f) == 0x1f && // allow additive published capabilities, e.g. GPIO-only
       bus_.read(0x2c, depth) && depth >= 2 && depth <= 65535;
 #endif
     return healthy_;
