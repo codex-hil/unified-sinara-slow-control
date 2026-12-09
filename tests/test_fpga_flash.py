@@ -32,7 +32,9 @@ class FlashTests(unittest.TestCase):
         s=CommandFixture(self.profile);self.assertFalse(s.plan(self.job)['executed']);self.assertEqual(s.calls,[])
     def test_runtime_handoff_is_inside_board_lock_before_backup(self):
         profile=dict(self.profile,controller='stm_sys_board',use='hardware',runtime_protocol='stv2',
+                     capacity_bytes=16777216,fpga_part='lfe5u-85f',
                      programmer={'kind':'serprog-serial','device':'/dev/serial/by-id/TEST_FIXTURE','baud':1000000})
+        job=dict(self.job,fpga_part='lfe5u-85f')
         class RuntimeFixture(CommandFixture):
             def _enter_runtime_maintenance(inner):
                 with open(inner.connection['resource_lock'],'a+b') as second:
@@ -43,10 +45,10 @@ class FlashTests(unittest.TestCase):
         for fail in (None,'maintenance'):
             service=RuntimeFixture(profile);service.fail=fail
             if fail:
-                with self.assertRaises(ControlError):service.program(self.job,artifacts=self.root/'runs')
+                with self.assertRaises(ControlError):service.program(job,artifacts=self.root/'runs')
                 self.assertEqual(service.calls,['maintenance'])
             else:
-                result=service.program(self.job,artifacts=self.root/'runs')
+                result=service.program(job,artifacts=self.root/'runs')
                 self.assertTrue(result['runtime_maintenance_acknowledged'])
                 self.assertEqual(service.calls,['maintenance','backup','write_verify','readback'])
     def test_preserve_outside_image_and_backup(self):
