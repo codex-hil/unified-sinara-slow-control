@@ -14,7 +14,7 @@ without changing configuration or accepting a queue word. Reads do not retry.
 |---|---|---|
 | 0x00 | R | magic 0x53434636 (SCF6) |
 | 0x04 | R | ABI 0x00020000 |
-| 0x08 | R | capabilities: bit0 runtime routes,1 shared SPI,2 sessions,3 auxiliary,4 safety,5 wrapper direction service,6 GPIO-only; 8 slots at bits15:8,16 lines at23:16 |
+| 0x08 | R | capabilities: bit0 runtime routes,1 shared SPI,2 sessions,3 auxiliary,4 safety,5 wrapper direction service,6 GPIO-only,7 optional data pins/no-CS; 8 slots at bits15:8,16 lines at23:16 |
 | 0x0c | R | bit0 permit,1 ready,2 trip,3 external trigger rejected; owner-valid8,owner11:9 |
 | 0x10,0x14 | RW | interlock enable mask / active-low mask |
 | 0x18,0x1c | RW | trigger mask / pulse width (1..65535 sys cycles) |
@@ -43,7 +43,7 @@ all routes GPIO, all OE=0, output=0, fault=0, divider=4, timeout=100000000.
 | 0x04 | R | bit0 TX credit,1 RX available,2 owns master,3 CS session; fault at7:4; bit8 waiting for trigger |
 | 0x08,0x0c | W/R | TX push / RX pop (empty pop returns ERR) |
 | 0x10 | R | external TX level15:0 / RX level31:16; status owner also covers staged engine words |
-| 0x14 | RW | shadow SPI divider7:0 (>=2),CPOL8,CPHA9, mode11:10 (0 direct,1 parallel,2 encoded,3 GPIO-only), selector count14:12 (1..4;0 for GPIO-only) |
+| 0x14 | RW | shadow SPI divider7:0 (>=2),CPOL8,CPHA9, mode11:10 (0 direct,1 parallel,2 encoded,3 GPIO-only), selector count14:12 (1..4;0 for GPIO-only or direct without CS) |
 | 0x18,0x1c | RW | GPIO output / shadow GPIO OE |
 | 0x20,0x24 | RW | shadow safe output / safe OE |
 | 0x28,0x2c | RW | shadow pin roles lines0..7 /8..15, one nibble per line |
@@ -66,7 +66,11 @@ identify results. CTRL enabling requires a successfully committed route.
 Pin roles:0 GPIO,1 SCK,2 MOSI,3 MISO,4..7 selector0..3,8 separate active-low
 CS,9 pulse,10 common trigger,11 common ready,12 interlock input,13 ready input.
 Roles14/15 invalid. SPI roles1..8 forbidden on lines8..15. Each nonzero role
-occurs at most once. SCK/MOSI/MISO mandatory for SPI, forbidden in GPIO-only mode; exactly N contiguous selector
+occurs at most once. SCK is mandatory for SPI and forbidden in GPIO-only mode. MOSI and MISO
+are individually optional, at least one must exist for SPI, neither for GPIO-only.
+WRITE/XFER without MOSI and READ/XFER without MISO fault before any frame.
+Direct mode with selector count0 has no physical CS and accepts selector0 only.
+Exactly N contiguous selector
 roles required. Role8 mandatory only in parallel mode, forbidden otherwise.
 GPIO OE may claim only GPIO roles. All output roles and OE must respect output
 capabilities; input roles and GPIO inputs must respect input capabilities.
@@ -88,7 +92,9 @@ encoded drives nonzero address with zero idle. Divider period is divider+2.
 Round robin grants an enabled nonfaulted slot, retains ownership until all
 staged and external TX and master RX are drained and CS is released. Open CS,
 incomplete payload, RX backpressure and WAIT_TRIGGER consume the finite
-per-grant watchdog. Fault3 aborts on timeout, fault1 malformed, fault2 permit
+per-grant watchdog. The reused engine also has a fixed 100000000-cycle
+CS-session limit; the earlier of it and the remaining grant budget wins.
+Fault3 aborts on timeout, fault1 malformed, fault2 permit
 loss; accepted unfinished words are not replayed. A continuous producer can
 hold a grant until watchdog; this is bounded service, not per-command fairness.
 Common ready is the AND of configured synchronized hardware-ready inputs,
@@ -101,7 +107,9 @@ can inspect slot status bit8 before issuing a trigger meant to release WAIT.
 Hardware PULSE requires role9; absent pulse route faults instead of succeeding.
 
 Recovery: block admission; let valid work finish or wait for watchdog; disable
-execution; flush affected slots; repair inputs; clear trip while inputs good;
+execution; set GPIO OUT to reviewed recovery values while the fault is still
+latched; flush affected slots (clearing a slot fault restores its normal GPIO
+outputs immediately if permit is good); repair inputs; clear trip while inputs good;
 commit reviewed routes/safe levels; apply wrapper directions with all slots
 blocked/empty and no owner; wait wrapper ready; enable then unblock. Reconfigure
 Sampler logically ADC -> block/drain/disable -> commit PGIA -> enable/unblock,

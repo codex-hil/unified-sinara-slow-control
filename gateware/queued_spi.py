@@ -80,12 +80,14 @@ class QueuedSPI(Module):
             self.address_mode=Signal(2)
             self.select_count=Signal(3,reset=4)
             self.has_pulse=Signal(reset=1)
+            self.has_mosi=Signal(reset=1)
+            self.has_miso=Signal(reset=1)
             address_latch=Signal(4)
             self.sync += If(fsm.ongoing('PREPARE') & ((op<=XFER)|(op==CS_ASSERT)),address_latch.eq(selector))
             self.comb += self.select_out.eq(Mux(self.address_mode==0,
                 Mux(self.selected,~(1<<self.selector),15),
                 Mux(self.address_mode==1,address_latch,Mux(self.selected,self.selector,0))))
-            valid_selector=Mux(self.address_mode==0,tx.dout[24:28]<self.select_count,
+            valid_selector=Mux(self.address_mode==0,Mux(self.select_count==0,tx.dout[24:28]==0,tx.dout[24:28]<self.select_count),
                 (tx.dout[24:28]<(1<<self.select_count)) &
                 ((self.address_mode==1)|(tx.dout[24:28]!=0)))
         else:
@@ -121,6 +123,8 @@ class QueuedSPI(Module):
                 NextValue(divider,self.divider),NextValue(cpol,self.cpol),NextValue(cpha,self.cpha),
                 If((tx.dout[28:32]<WRITE) | (tx.dout[28:32]>CS_RELEASE) |
                    ((tx.dout[28:32]<=XFER) & ((tx.dout[:16]==0) | ~valid_selector | (self.divider<2))) |
+                   ((((tx.dout[28:32]==WRITE)|(tx.dout[28:32]==XFER)) & ~self.has_mosi) if runtime_select else 0) |
+                   ((((tx.dout[28:32]==READ)|(tx.dout[28:32]==XFER)) & ~self.has_miso) if runtime_select else 0) |
                    (((tx.dout[28:32]==WRITE) | (tx.dout[28:32]==XFER)) & (tx.dout[:16]>(depth-1)*4)) |
                    (((tx.dout[28:32]==READ) | (tx.dout[28:32]==XFER)) & (tx.dout[:16]>depth)) |
                    (((tx.dout[28:32]>=DELAY)&(tx.dout[28:32]<=PULSE)) & (tx.dout[24:28]!=0)) |

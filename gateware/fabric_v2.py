@@ -90,11 +90,13 @@ class StaticFabricV2(Module):
             commit=accept & (b.adr==base+12)
             n=shadow[0][12:15]; mode=shadow[0][10:12]
             # Full shadow validation precedes a single simultaneous commit.
-            checks=[(shadow[0] & 0xffff8000)==0,shadow[0][:8]>=2,n<=4,(n==0)==(mode==3),
+            checks=[(shadow[0] & 0xffff8000)==0,shadow[0][:8]>=2,n<=4,((mode!=3)|(n==0)),
+                    ((mode==0)|(mode==3)|(n!=0)),
                     shadow[1][16:]==0,shadow[2][16:]==0,shadow[3][16:]==0,shadow[6]>=16]
             for role in range(1,14):
                 count=sum((r==role) for r in sr)
-                if role<=3: checks.append(count==Mux(mode==3,0,1))
+                if role==1: checks.append(count==Mux(mode==3,0,1))
+                elif role<=3: checks.append(count<=Mux(mode==3,0,1))
                 elif role<=7: checks.append(count==Mux(n>(role-4),1,0))
                 elif role==8: checks.append(count==Mux(mode==1,1,0))
                 else: checks.append(count<=1)
@@ -108,6 +110,7 @@ class StaticFabricV2(Module):
                 if not ((oc[i]>>j)&1): checks += [~shadow[1][j],~shadow[3][j]]
                 if not ((ic[i]>>j)&1): checks.append((r!=0)|shadow[1][j])
                 if j>=8: checks.append((r==0)|(r>=9))
+            checks += [(mode==3) | either((r==2)|(r==3) for r in sr)]
             checks += [~s.interlock_mask[i] | either(r==12 for r in sr),
                        ~s.ready_mask[i] | either(r==13 for r in sr)]
             config_valid=both(checks)
@@ -177,6 +180,8 @@ class StaticFabricV2(Module):
             q.address_mode.eq(Array([c[0][10:12] for c in configs])[owner]),
             q.select_count.eq(Array([c[0][12:15] for c in configs])[owner]),
             q.has_pulse.eq(Array([either(r==9 for r in rr) for rr in routes])[owner]),
+            q.has_mosi.eq(Array([either(r==2 for r in rr) for rr in routes])[owner]),
+            q.has_miso.eq(Array([either(r==3 for r in rr) for rr in routes])[owner]),
             q.miso.eq(Array([either((r==3)&self.inputs[i][j] for j,r in enumerate(rr)) for i,rr in enumerate(routes)])[owner]),
             abort.eq(owned & ((q.fault!=0)|~s.permit|~self.pad_ready|(age>=Array([c[6] for c in configs])[owner]))),
             release.eq(owned & (started==7) & ~q.busy & (q.tx_level==0) & ~q.rx_ready &
@@ -205,7 +210,7 @@ class StaticFabricV2(Module):
             ).Else(
                 If(b.adr==0,err.eq(0),data.eq(MAGIC))
                 .Elif(b.adr==1,err.eq(0),data.eq(ABI))
-                .Elif(b.adr==2,err.eq(0),data.eq(95|(int(direction_service)<<5)|(8<<8)|(16<<16)))
+                .Elif(b.adr==2,err.eq(0),data.eq(223|(int(direction_service)<<5)|(8<<8)|(16<<16)))
                 .Elif(b.adr==3,err.eq(0),data.eq(Cat(s.permit,s.ready,s.tripped,s.trigger_rejected,Constant(0,4),owned,owner)))
                 .Elif(b.adr==11,err.eq(0),data.eq(depth))
                 .Elif(b.adr==16,err.eq(0),data.eq(s.trigger_count))))

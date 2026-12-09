@@ -16,6 +16,9 @@ subprocess.run([sys.executable,'tools/build_fabric_v2.py'],check=True)
 run([str(BIN/'yosys'),'-Q','-T','-p',f'read_verilog {OUT}/core.v; hierarchy -top fabric_v2_core; proc; opt; check -assert; scc -expect 0; write_verilog -noattr {OUT}/normalized.v'],'normalize.log')
 run([str(BIN/'iverilog'),'-g2012','-s','fabric_v2_tb','-o',str(OUT/'sim'),str(OUT/'normalized.v'),'tests/fabric_v2_tb.v'],'iverilog.log')
 run([str(BIN/'vvp'),'-i',str(OUT/'sim')],'rtl-sim.log')
+run([str(BIN/'iverilog'),'-g2012','-s','sampler_fabric_v2_tb','-o',str(OUT/'sampler-sim'),str(OUT/'normalized.v'),'tests/sampler_fabric_v2_tb.v'],'sampler-iverilog.log')
+run([str(BIN/'vvp'),'-i',str(OUT/'sampler-sim')],'sampler-rtl-sim.log')
+if 'SCF6 SAMPLER RTL PASS' not in (OUT/'sampler-rtl-sim.log').read_text():sys.exit(1)
 if '--rtl-only' in sys.argv:sys.exit(0)
 for family in ['ecp5','xc7']:
     synth='synth_ecp5' if family=='ecp5' else 'synth_xilinx -family xc7'
