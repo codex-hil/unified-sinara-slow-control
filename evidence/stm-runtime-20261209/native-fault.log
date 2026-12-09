@@ -1,0 +1,6 @@
+test_transport_recovery_and_exclusive_maintenance (test_stm_runtime.STMRuntimeTests.test_transport_recovery_and_exclusive_maintenance) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 6.818s
+
+OK

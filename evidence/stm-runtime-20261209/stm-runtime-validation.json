@@ -1,0 +1,11 @@
+{
+  "results": {
+    "sdk": 0,
+    "link": 0,
+    "regression": 0
+  },
+  "hardware_tested": false,
+  "synthesis": "NOT_RUN",
+  "place_and_route": "NOT_RUN",
+  "hil": "NOT_RUN"
+}

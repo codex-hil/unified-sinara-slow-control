@@ -5,7 +5,7 @@ Mock/symulacja nie jest dowodem zgodności sprzętowej.
 
 | Zestaw | Implementacja projektu | Testy | Pozostały warunek |
 |---|---|---|---|
-| STM Sys Board + Urukul CPLD8 | adapter host GPIO/SPI, transport serial, Rust gateway core | symulacja i Rust host | RTIC/HAL, zgodne ECP5, rewizja PCB, DIOT–EEM |
+| STM Sys Board v1.1 + Urukul CPLD8 | host GPIO/SPI i Rust baseline; osobny runtime C++ SCF6/QSPI/ESPHome | link ELF, native fault injection i logiczny RTL; bez HIL | zatwierdzony wsad ECP5/pady/DIOT–EEM, profil, integracja sterowników i HIL |
 | Kasli + Urukul CPLD8 | adapter host GPIO/SPI, LiteX transport, target UARTbone + Migen GPIO CSR/LVDS | symulacja, generacja HDL, synteza/P&R | właściwy pinout/power, firmware/autonomia i HIL |
 | Urukul CPLD9 | niezaimplementowany | walidator odrzuca | osobna logika CPLD9 |
 | Urukul AD9910/AD9912 frequency | niezaimplementowane | walidator odrzuca | pełny init, PLL, IO_UPDATE i readback |
@@ -122,3 +122,11 @@ rzeczywistej karty. Szczegóły: [ESPHOME_GPIO_SPI](docs/ESPHOME_GPIO_SPI.md).
 Nowy konserwatywny mostek wymaga sys_clk >=16×QSPI_SCK: przy100MHz
 maksymalnie6.25MHz. Nie deklaruje100MHz QSPI. Profile logical build ID
 nie zastępują audytu fizycznego pinoutu.
+
+## STM v1.1 runtime — 2026-12-09
+
+Linkowany C++ runtime i ograniczony rdzeń ESPHome mają bieżący cross-build,
+nie uruchomienie na STM. Reset FPGA w schemacie i upstream jest na **PE0**;
+stare maintenance ELF z PG0 nie są dopuszczone do HIL. Domyślna aplikacja
+blokuje dostęp bez zatwierdzonego profilu. Brak nowego P&R i fizycznego HIL.
+[Odtworzenie, accounting i bramka HIL](docs/STM_RUNTIME.md).

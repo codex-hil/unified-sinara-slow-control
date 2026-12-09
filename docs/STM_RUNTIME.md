@@ -152,7 +152,9 @@ failure, session disable or 5 seconds of active-session inactivity disconnects
 4066 and keeps FPGA reset asserted. Each SPI operation has a 100 ms total bound.
 The optional `0x80 BOOT` extension checks WIP, disconnects the switch, releases
 PROGRAM_N, waits for DONE, and rechecks STM2/SCF6 before returning to Running
-with queues blocked/disabled. No failed write is retried or rolled back.
+with queues blocked/disabled. A rejected BOOT/ABI leaves the FPGA in owned
+reset and permits an explicit new maintenance session to restore an approved
+image. No failed write is retried or rolled back.
 The ACK means protocol/ABI compatibility, not analogue hardware qualification.
 
 The runtime must first identify a compatible SCF6 FPGA image. For initial
@@ -229,3 +231,20 @@ control. A free lease or old PASS is not this authorization.
 
 The complete task acceptance remains open until those HIL steps pass. The
 software build and simulated recovery tests do not establish physical readiness.
+
+## Current software result — 2026-12-09
+
+Runtime source `701cb1e`: clean station2/Nix cross-build PASS, real ESPHome
+App/Component/Scheduler linked, no undefined symbols; text94512/data1752/
+bss17240 bytes (bss includes the reserved heap). Regression source `a3157ed`
+has identical firmware files and passed all86 Python/native C++/RTL tests,
+10 Rust tests and the8-slot cross-language wire test on Dell. New wrapper
+synthesis/P&R and all HIL remain NOT_RUN. Report and artifact hashes:
+[evidence/stm-runtime-20261209/report.json](../evidence/stm-runtime-20261209/report.json).
+
+Accounting correction: the early wrapper used cumulative RUSAGE_CHILDREN;
+when a shell execs the wrapper, earlier child accounting can be inherited.
+Those historical station2 CPU/RSS fields are retained raw with a caveat, not
+summed as independent jobs. The corrected wrapper uses wait4 per command.
+Early unmeasured failed attempts remain marked NOT_CAPTURED. No identical
+firmware was rebuilt solely to manufacture accounting. See attempts.json.

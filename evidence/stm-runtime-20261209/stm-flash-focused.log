@@ -1,0 +1,16 @@
+test_busy_lock_no_commands (test_fpga_flash.FlashTests.test_busy_lock_no_commands) ... ok
+test_duplicate_yaml_keys (test_fpga_flash.FlashTests.test_duplicate_yaml_keys) ... ok
+test_final_journal_disk_failure_preserves_error_semantics (test_fpga_flash.FlashTests.test_final_journal_disk_failure_preserves_error_semantics) ... ok
+test_hash_part_bounds_protected_and_review (test_fpga_flash.FlashTests.test_hash_part_bounds_protected_and_review) ... ok
+test_http_auth_and_registered_job (test_fpga_flash.FlashTests.test_http_auth_and_registered_job) ... ok
+test_jtag_serial_dump_verify_and_wrong_id (test_fpga_flash.FlashTests.test_jtag_serial_dump_verify_and_wrong_id) ... ok
+test_no_space_before_board_access (test_fpga_flash.FlashTests.test_no_space_before_board_access) ... ok
+test_plan_no_tool_or_hardware (test_fpga_flash.FlashTests.test_plan_no_tool_or_hardware) ... ok
+test_preserve_outside_image_and_backup (test_fpga_flash.FlashTests.test_preserve_outside_image_and_backup) ... ok
+test_runtime_handoff_is_inside_board_lock_before_backup (test_fpga_flash.FlashTests.test_runtime_handoff_is_inside_board_lock_before_backup) ... ok
+test_write_failure_uncertain_and_backup_retained (test_fpga_flash.FlashTests.test_write_failure_uncertain_and_backup_retained) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.787s
+
+OK
