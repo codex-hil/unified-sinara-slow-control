@@ -42,7 +42,7 @@ class Runtime {
     if(!maintenance())return Result::Busy;
     board.maintenance_release();
     if(board.boot()&&bus.recover()&&client.identify()&&client.has_directions()&&client.quiesce()&&client.disable_and_flush()) {
-      state_=State::Running;comm=board.now();supervised=comm;return Result::OK;
+      reset_owned=false;state_=State::Running;comm=board.now();supervised=comm;return Result::OK;
     }
     board.maintenance_release();client.invalidate();state_=State::Fault;return Result::IO;
   }
@@ -71,13 +71,20 @@ class Runtime {
     else if(r.op==Recover||r.op==Identify) {
       if(state_==State::Maintenance||state_==State::Draining)result=Result::Busy;
       else if(bus.recover()&&client.identify()&&client.has_directions()&&client.quiesce()&&client.disable_and_flush()) {
-        state_=State::Running;comm=now;supervised=now;result=Result::OK;
+        reset_owned=false;state_=State::Running;comm=now;supervised=now;result=Result::OK;
       }else{state_=State::Fault;client.invalidate();result=Result::IO;}
     }else if(r.op==Flash) {
       // Discard unexecuted application work at the maintenance boundary. Never
       // let it run later against a newly booted FPGA image.
       if(application.pending){application.pending=false;application.ready=true;
         application.reply={application.request.seq,Result::Busy,state_,0};}
+      // A failed BOOT/ABI check has already returned the FPGA to our reset.
+      // Permit an explicit new maintenance session to restore a verified image,
+      // without requiring a working fabric or replaying the failed operation.
+      if(state_==State::Fault&&reset_owned) {
+        if(board.maintenance_acquire()){state_=State::Maintenance;result=Result::OK;}
+        else {board.maintenance_release();result=Result::IO;}
+      }
       if(state_==State::Running) {
         if(client.quiesce()){state_=State::Draining;drain_started=now;}
         else {trip();result=Result::IO;}
@@ -85,7 +92,7 @@ class Runtime {
       if(state_==State::Draining) {
         if(client.stopped()&&client.disable_and_flush()) {
           client.invalidate();
-          if(board.maintenance_acquire()){state_=State::Maintenance;result=Result::OK;}
+          if(board.maintenance_acquire()){reset_owned=true;state_=State::Maintenance;result=Result::OK;}
           else{board.maintenance_release();state_=State::Fault;result=Result::IO;}
         }else if(uint32_t(now-drain_started)>2000){trip();result=Result::Timeout;}
         else result=Result::Busy;
@@ -134,7 +141,7 @@ class Runtime {
     r=m.reply;m.ready=false;return true;
   }
   v2::Bus &bus;Board &board;v2::Client client;State state_;const bool reviewed_;
-  Mailbox communication{},application{};bool prefer_local=false;
+  Mailbox communication{},application{};bool prefer_local=false,reset_owned=false;
   uint32_t comm=0,supervised=0,drain_started=0;
   uint8_t device_faults_=0;
 };

@@ -105,6 +105,15 @@ int main() {
    assert(command(r,2,stm::Flash).result==stm::Result::OK);bus.regs[0]=0x53434635;
    assert(command(r,3,stm::Boot).result==stm::Result::IO);assert(b.released>=2);}
   {Bus bus;Board b;stm::Runtime r(bus,b,true);
+   assert(command(r,1,stm::Recover).result==stm::Result::OK);
+   assert(command(r,2,stm::Flash).result==stm::Result::OK);
+   bus.regs[0]=0x53434635;assert(command(r,3,stm::Boot).result==stm::Result::IO);
+   unsigned writes=bus.writes.size();
+   assert(command(r,4,stm::Flash).result==stm::Result::OK);
+   assert(bus.writes.size()==writes); // reset-owned recovery needs no fabric writes
+   bus.regs[0]=v2::MAGIC;assert(command(r,5,stm::Boot).result==stm::Result::OK);
+  }
+  {Bus bus;Board b;stm::Runtime r(bus,b,true);
    bus.regs[8]=0x10081f;assert(command(r,1,stm::Recover).result==stm::Result::IO);
    bus.regs[8]=0x10083f;assert(command(r,2,stm::Recover).result==stm::Result::OK);
    bus.regs[0x34]=6;assert(command(r,3,stm::Directions).result==stm::Result::OK);
