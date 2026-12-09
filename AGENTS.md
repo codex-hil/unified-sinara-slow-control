@@ -18,9 +18,13 @@ Run python3 tools/test_all.py after relevant changes. The Rust library is a core
 requiring RTIC/HAL integration, not a deployable STM firmware image. The Kasli
 UARTbone target is CPU-free bring-up, not final bare-metal autonomous control.
 
-## Build ownership — 2026-10-29
+## Build ownership — 2026-12-09
 
-Heavy builds/simulations run on Dell, never locally. Read
+Current global policy supersedes the older Dell-only rule: heavy builds and
+regressions go to validated S10 through HP; read the current build-worker
+STATUS/README and S10 handoff first. If unavailable, record the reason and use
+the existing isolated Dell fallback. Never use buildctl local-test as heavy
+compute. Read
 /home/codex-hil/docs/toolchains/heavy-builds-remote-handoff.md first.
 Use its shared build lock via dell-build; do not nest flock. This project
 uses a separate immutable job directory on NVMe4, not a source sync over
@@ -30,3 +34,9 @@ ESPHome work belongs on debug station2 under its pinned Nix environment;
 read that station's project AGENTS.md before ESPHome work. Do not copy
 venvs, use the historical Optiplex ESPHome environment, or infer physical
 validation from a remote software build. Hardware ownership stays local.
+
+## Static fabric v2
+
+Read CONTRACTS.md and docs/FABRIC_V2.md for SCF6. Preserve SCF5 as the
+default reference and its optional runtime decoder default=False. No physical
+board action is authorized by logical family synthesis or digital simulation.

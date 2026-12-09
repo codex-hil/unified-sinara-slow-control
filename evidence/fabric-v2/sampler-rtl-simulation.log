@@ -1,0 +1,2 @@
+SCF6 SAMPLER RTL PASS ADC128 -> PGIA16+LATCH -> ADC128; no CS, optional MOSI, busy reject, constant OE
+tests/sampler_fabric_v2_tb.v:130: $finish called at 24200000 (1ps)

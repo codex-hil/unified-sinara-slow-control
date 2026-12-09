@@ -1,0 +1,936 @@
+[
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T200421Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:04:23.604346+00:00",
+    "end": "2026-12-09T20:04:24.220474+00:00",
+    "exit_code": 127,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T200421Z",
+    "input_manifest_sha256": "852469b2c9482144f4b0803b0f5f56ca947e1bd83254639ff864e9598e84752c",
+    "outcome_note": "Failed environment probe: /usr/bin/time absent in container; no fabric executed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T200436Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:04:38.709726+00:00",
+    "end": "2026-12-09T20:08:11.535355+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T200436Z",
+    "computation": {
+      "start": "2026-12-09T20:04:39.351561+00:00",
+      "end": "2026-12-09T20:08:11.478897+00:00",
+      "wall_seconds": 212.12732338999922,
+      "cpu_hours": 0.058905744722222216,
+      "peak_ram_kib": 69112,
+      "exit_code": 1,
+      "command": [
+        "/work/build/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fabric_v2.py",
+        "-v"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "267012c714c7a0962d168e4e99ce8318b02ccf44e327cc48e1b6d346a14e75ea",
+    "outcome_note": "Failed Migen watchdog code assertion; later fixed unmasked Mux inversion"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T200523Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:05:25.688016+00:00",
+    "end": "2026-12-09T20:05:35.512897+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T200523Z",
+    "computation": {
+      "start": "2026-12-09T20:05:26.312672+00:00",
+      "end": "2026-12-09T20:05:35.464384+00:00",
+      "wall_seconds": 9.151703016999818,
+      "cpu_hours": 0.0025415875000000003,
+      "peak_ram_kib": 174744,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/build_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "267012c714c7a0962d168e4e99ce8318b02ccf44e327cc48e1b6d346a14e75ea",
+    "outcome_note": "Earlier source: elaboration only"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T200718Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:07:20.491518+00:00",
+    "end": "2026-12-09T20:13:23.660877+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T200718Z",
+    "computation": {
+      "start": "2026-12-09T20:07:21.070344+00:00",
+      "end": "2026-12-09T20:13:23.597590+00:00",
+      "wall_seconds": 362.52723810300085,
+      "cpu_hours": 0.1124834886111111,
+      "peak_ram_kib": 645032,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "b894ba20407cef6a47f4f6523bd83e1841ac7890afdea95e459faea89d8fc778",
+    "outcome_note": "Simulation explicitly terminated while stalled; vvp returned zero. Disqualified simulation. Earlier-source synthesis logs retained"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T200933Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:09:35.205931+00:00",
+    "end": "2026-12-09T20:11:06.626169+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T200933Z",
+    "computation": {
+      "start": "2026-12-09T20:09:35.841434+00:00",
+      "end": "2026-12-09T20:11:06.565915+00:00",
+      "wall_seconds": 90.72446613600187,
+      "cpu_hours": 0.025226632222222222,
+      "peak_ram_kib": 175660,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py",
+        "--rtl-only"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "ecbbfefc96a14e88bafb4555243280a789c1a102f96d98c4815cc0d178634242",
+    "outcome_note": "Simulation explicitly terminated while stalled; zero exit is not PASS"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201106Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:11:08.446575+00:00",
+    "end": "2026-12-09T20:12:03.543189+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201106Z",
+    "computation": {
+      "start": "2026-12-09T20:11:09.081641+00:00",
+      "end": "2026-12-09T20:12:03.485448+00:00",
+      "wall_seconds": 54.40379367999776,
+      "cpu_hours": 0.015126904444444445,
+      "peak_ram_kib": 175560,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py",
+        "--rtl-only"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "fcfcc42e4b67b52bebac5e18da5e2d6320d35d8939d2bbaaefa493e52554d360",
+    "outcome_note": "Simulation explicitly terminated while stalled; zero exit is not PASS"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201203Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:12:05.517057+00:00",
+    "end": "2026-12-09T20:12:16.533147+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201203Z",
+    "computation": {
+      "start": "2026-12-09T20:12:06.195713+00:00",
+      "end": "2026-12-09T20:12:16.316815+00:00",
+      "wall_seconds": 10.121093656001904,
+      "cpu_hours": 0.002791516111111111,
+      "peak_ram_kib": 227076,
+      "exit_code": 0,
+      "command": [
+        "yosys",
+        "-Q",
+        "-T",
+        "-p",
+        "read_verilog /srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201106Z/work/fabric-v2/core.v; hierarchy -top fabric_v2_core; proc; opt; scc"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "ed1b7ca92d407acb09de15c3b08a0fdc93d4a7602a25192fc0d0c3558533cec1",
+    "outcome_note": "Earlier source: structural SCC check only"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201256Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:12:58.294478+00:00",
+    "end": "2026-12-09T20:13:16.764477+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201256Z",
+    "computation": {
+      "start": "2026-12-09T20:12:58.895087+00:00",
+      "end": "2026-12-09T20:13:16.703995+00:00",
+      "wall_seconds": 17.80889367599957,
+      "cpu_hours": 0.005221485277777779,
+      "peak_ram_kib": 191704,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py",
+        "--rtl-only"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "09dfb02e6e28204f0c14292c75e6a34feb8e64e8f1377de1f120190346e1ab5d",
+    "outcome_note": "Earlier source: normalized generated RTL serial test"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201345Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:13:46.890110+00:00",
+    "end": "2026-12-09T20:15:18.565805+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201345Z",
+    "computation": {
+      "start": "2026-12-09T20:13:47.484525+00:00",
+      "end": "2026-12-09T20:15:17.827994+00:00",
+      "wall_seconds": 90.34343755399823,
+      "cpu_hours": 0.0250876625,
+      "peak_ram_kib": 34000,
+      "exit_code": 1,
+      "command": [
+        "/work/build/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fabric_v2.py",
+        "-k",
+        "sessions",
+        "-v"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "35c8258582d568885fa0a059fb028dba2b48ba44688da2a3853827dda0a07419",
+    "outcome_note": "Failed watchdog diagnostic before Mux condition fix"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201400Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:14:02.326148+00:00",
+    "end": "2026-12-09T20:18:30.674440+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201400Z",
+    "computation": {
+      "start": "2026-12-09T20:14:02.948774+00:00",
+      "end": "2026-12-09T20:18:30.628168+00:00",
+      "wall_seconds": 267.6793857749981,
+      "cpu_hours": 0.08547026305555555,
+      "peak_ram_kib": 669680,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "6b1e619fa714a880c860507cd88e8c02c19ae51ab163f927c01fcd614baf06c5",
+    "outcome_note": "Earlier source: generated RTL and both family synthesis passed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201551Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:15:53.092190+00:00",
+    "end": "2026-12-09T20:17:14.986553+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201551Z",
+    "computation": {
+      "start": "2026-12-09T20:15:53.680622+00:00",
+      "end": "2026-12-09T20:17:14.911226+00:00",
+      "wall_seconds": 81.23058487900198,
+      "cpu_hours": 0.02256198416666667,
+      "peak_ram_kib": 34528,
+      "exit_code": 1,
+      "command": [
+        "/work/build/python/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_fabric_v2.py",
+        "-k",
+        "sessions",
+        "-v"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "eac15a2f0036f050bacf2fd08e7ad856526932ef02ac1603cb3769b2c7d900bb",
+    "outcome_note": "Failed watchdog diagnostic; captured permit=1 and incorrect simulated fault=2"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201751Z",
+    "source_version": "3d0e9d9449207cb6e735548c693337237ad1520e",
+    "start": "2026-12-09T20:17:53.684813+00:00",
+    "end": "2026-12-09T20:23:16.120691+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201751Z",
+    "computation": {
+      "start": "2026-12-09T20:17:54.323195+00:00",
+      "end": "2026-12-09T20:23:16.066405+00:00",
+      "wall_seconds": 321.7432024189984,
+      "cpu_hours": 0.08936564805555557,
+      "peak_ram_kib": 149904,
+      "exit_code": 1,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/test_all.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "df79fc2e778bd80cc770b33a973ddf3884b9b2a7fcb4db4da1091f6406fcac1c",
+    "outcome_note": "80 Python/native/Migen tests and Rust/wire passed; source audit failed because supplemental tpr fixture omitted"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201803Z",
+    "source_version": "aa87a852215e7ff4572727b99c04b8b8877a5659",
+    "start": "2026-12-09T20:18:05.519444+00:00",
+    "end": "2026-12-09T20:18:05.993005+00:00",
+    "exit_code": 75,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201803Z",
+    "input_manifest_sha256": "df79fc2e778bd80cc770b33a973ddf3884b9b2a7fcb4db4da1091f6406fcac1c",
+    "outcome_note": "Admission refused: canonical build slots busy; no compute job"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T201844Z",
+    "source_version": "3d0e9d9449207cb6e735548c693337237ad1520e",
+    "start": "2026-12-09T20:18:45.998837+00:00",
+    "end": "2026-12-09T20:23:06.599116+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T201844Z",
+    "computation": {
+      "start": "2026-12-09T20:18:46.663208+00:00",
+      "end": "2026-12-09T20:23:06.545499+00:00",
+      "wall_seconds": 259.88228371699734,
+      "cpu_hours": 0.08496037055555555,
+      "peak_ram_kib": 659368,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "df79fc2e778bd80cc770b33a973ddf3884b9b2a7fcb4db4da1091f6406fcac1c",
+    "outcome_note": "Earlier source: generated RTL and both family synthesis passed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T202110Z",
+    "source_version": "3d0e9d9449207cb6e735548c693337237ad1520e",
+    "start": "2026-12-09T20:21:12.534164+00:00",
+    "end": "2026-12-09T20:21:12.859874+00:00",
+    "exit_code": 75,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T202110Z",
+    "input_manifest_sha256": "9f6501a1b681c72efc4bb7b4306f675a987c560f96a3830eec0c32e6e7aaa4c7",
+    "outcome_note": "Admission refused: canonical build slots busy; no compute job"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T202327Z",
+    "source_version": "eae3cae2f3e26a156a14c3f14c4132af5c5d1e76",
+    "start": "2026-12-09T20:23:29.228471+00:00",
+    "end": "2026-12-09T20:28:01.677290+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T202327Z",
+    "computation": {
+      "start": "2026-12-09T20:23:29.843885+00:00",
+      "end": "2026-12-09T20:28:01.616873+00:00",
+      "wall_seconds": 271.77298008100115,
+      "cpu_hours": 0.08857276416666668,
+      "peak_ram_kib": 673368,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "input_manifest_sha256": "3741d412eaaee9723a8afeac0986bfb7f0cae9f596c45ef8cb9268a9d3e3506d",
+    "outcome_note": "Earlier source: nonconstant serial RX test and both family synthesis passed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T202402Z",
+    "source_version": "eae3cae2f3e26a156a14c3f14c4132af5c5d1e76",
+    "start": "2026-12-09T20:24:04.084688+00:00",
+    "end": "2026-12-09T20:24:04.507279+00:00",
+    "exit_code": 75,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T202402Z",
+    "input_manifest_sha256": "ad68ce6f23a812a5a27dd25c514b8508138701c3d19bf41009b9ee3018d1d2de",
+    "outcome_note": "Admission refused: canonical build slots busy; no compute job"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T202624Z",
+    "source_version": "b3a8fc1d35544e47ae36e78c8e34de04fc042b86",
+    "start": "2026-12-09T20:26:26.366295+00:00",
+    "end": "2026-12-09T20:32:16.672018+00:00",
+    "exit_code": 255,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T202624Z",
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:26:27.218259+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 2,
+        "start": "2026-12-09T20:26:57.256057+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 3,
+        "start": "2026-12-09T20:27:27.297233+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 4,
+        "start": "2026-12-09T20:27:57.323884+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 5,
+        "start": "2026-12-09T20:28:27.367721+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 6,
+        "start": "2026-12-09T20:28:57.412243+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 7,
+        "start": "2026-12-09T20:29:27.454198+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 8,
+        "start": "2026-12-09T20:29:57.486969+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 9,
+        "start": "2026-12-09T20:30:27.530585+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 10,
+        "start": "2026-12-09T20:30:57.580337+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 11,
+        "start": "2026-12-09T20:31:27.624708+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 12,
+        "start": "2026-12-09T20:31:57.669144+00:00",
+        "exit_code": 75
+      }
+    ],
+    "input_manifest_sha256": "8195e021592e88cbe3f3fd12a06e04a48eba1c94a7e56f8af916aee56e3f02c4",
+    "outcome_note": "Obsolete queued snapshot explicitly cancelled with no running child; no compute job"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T202824Z",
+    "source_version": "43248e5621299e90d4978773db2edf3d552eba57",
+    "start": "2026-12-09T20:28:26.262072+00:00",
+    "end": "2026-12-09T20:35:41.799837+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T202824Z",
+    "computation": {
+      "start": "2026-12-09T20:30:57.498696+00:00",
+      "end": "2026-12-09T20:35:41.741095+00:00",
+      "wall_seconds": 284.2423892900006,
+      "cpu_hours": 0.07913448972222223,
+      "peak_ram_kib": 140708,
+      "exit_code": 1,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:28:27.059117+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 2,
+        "start": "2026-12-09T20:28:57.100509+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 3,
+        "start": "2026-12-09T20:29:27.143185+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 4,
+        "start": "2026-12-09T20:29:57.185498+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 5,
+        "start": "2026-12-09T20:30:27.228472+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 6,
+        "start": "2026-12-09T20:30:57.270785+00:00",
+        "exit_code": 1
+      }
+    ],
+    "input_manifest_sha256": "5fb91b26e2fbc35605a46e627104df1c87796172a4b4174d1b0f2d610dc57bcb",
+    "outcome_note": "Remote admission helper queue.py shadowed stdlib queue; dual-fabric import error; remaining tests/Rust/wire passed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T203216Z",
+    "source_version": "43248e5621299e90d4978773db2edf3d552eba57",
+    "start": "2026-12-09T20:32:18.593744+00:00",
+    "end": "2026-12-09T20:37:03.468699+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T203216Z",
+    "computation": {
+      "start": "2026-12-09T20:32:19.699796+00:00",
+      "end": "2026-12-09T20:37:03.406376+00:00",
+      "wall_seconds": 283.70657378099713,
+      "cpu_hours": 0.07897343222222222,
+      "peak_ram_kib": 140376,
+      "exit_code": 1,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:32:19.445390+00:00",
+        "exit_code": 1
+      }
+    ],
+    "input_manifest_sha256": "195c63abb93cac5a9ab1cdedfb0cfc5cb8a49ebe72ee15c7c807bc69d375bbc3",
+    "outcome_note": "Same admission-helper import collision; not accepted as regression PASS"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T203308Z",
+    "source_version": "43248e5621299e90d4978773db2edf3d552eba57",
+    "start": "2026-12-09T20:33:10.455729+00:00",
+    "end": "2026-12-09T20:41:58.001372+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T203308Z",
+    "computation": {
+      "start": "2026-12-09T20:37:11.846322+00:00",
+      "end": "2026-12-09T20:41:57.935957+00:00",
+      "wall_seconds": 286.08960857499915,
+      "cpu_hours": 0.07964518055555557,
+      "peak_ram_kib": 140684,
+      "exit_code": 1,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:33:11.279001+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 2,
+        "start": "2026-12-09T20:33:41.320774+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 3,
+        "start": "2026-12-09T20:34:11.349962+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 4,
+        "start": "2026-12-09T20:34:41.391591+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 5,
+        "start": "2026-12-09T20:35:11.431556+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 6,
+        "start": "2026-12-09T20:35:41.473918+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 7,
+        "start": "2026-12-09T20:36:11.515185+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 8,
+        "start": "2026-12-09T20:36:41.557271+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 9,
+        "start": "2026-12-09T20:37:11.600711+00:00",
+        "exit_code": 1
+      }
+    ],
+    "input_manifest_sha256": "2a1a7fbe8c68cdfc46c43069bac3b82310eb68e6083916459dc9fdb97badf098",
+    "outcome_note": "Same admission-helper import collision; not accepted as regression PASS"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T203659Z",
+    "source_version": "fc2cc1df277d43a6bfdab7637fa48a1c94511787",
+    "start": "2026-12-09T20:37:01.824144+00:00",
+    "end": "2026-12-09T20:47:50.738730+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T203659Z",
+    "computation": {
+      "start": "2026-12-09T20:38:02.969859+00:00",
+      "end": "2026-12-09T20:47:50.662416+00:00",
+      "wall_seconds": 587.6925481470025,
+      "cpu_hours": 0.17673424166666668,
+      "peak_ram_kib": 672232,
+      "exit_code": 0,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:37:02.636778+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 2,
+        "start": "2026-12-09T20:37:32.679150+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 3,
+        "start": "2026-12-09T20:38:02.721498+00:00",
+        "exit_code": 0
+      }
+    ],
+    "input_manifest_sha256": "2a1a7fbe8c68cdfc46c43069bac3b82310eb68e6083916459dc9fdb97badf098",
+    "outcome_note": "Earlier source before final translator-direction guard; regression and synthesis results retained"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T204235Z",
+    "source_version": "fc2cc1df277d43a6bfdab7637fa48a1c94511787",
+    "start": "2026-12-09T20:42:37.788033+00:00",
+    "end": "2026-12-09T20:53:42.573726+00:00",
+    "exit_code": 1,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T204235Z",
+    "computation": {
+      "start": "2026-12-09T20:48:09.310732+00:00",
+      "end": "2026-12-09T20:53:42.499677+00:00",
+      "wall_seconds": 333.1889368109987,
+      "cpu_hours": 0.09285255361111112,
+      "peak_ram_kib": 159380,
+      "exit_code": 1,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:42:38.614877+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 2,
+        "start": "2026-12-09T20:43:08.641818+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 3,
+        "start": "2026-12-09T20:43:38.684276+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 4,
+        "start": "2026-12-09T20:44:08.727674+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 5,
+        "start": "2026-12-09T20:44:38.770525+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 6,
+        "start": "2026-12-09T20:45:08.811150+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 7,
+        "start": "2026-12-09T20:45:38.854329+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 8,
+        "start": "2026-12-09T20:46:08.895690+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 9,
+        "start": "2026-12-09T20:46:38.937280+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 10,
+        "start": "2026-12-09T20:47:08.980612+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 11,
+        "start": "2026-12-09T20:47:39.022997+00:00",
+        "exit_code": 75
+      },
+      {
+        "attempt": 12,
+        "start": "2026-12-09T20:48:09.064294+00:00",
+        "exit_code": 1
+      }
+    ],
+    "input_manifest_sha256": "57ce07649d58bcb8fc92880ea3154aeeef2b3db4e32a6a5c5fb92829f17f17b6",
+    "outcome_note": "Legacy dual-fabric wall-clock deadline expired under shared load; no acceptance claimed"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T205725Z",
+    "source_version": "a4b7ffc2eba9bd8944c68484db413fb32fd27ebd",
+    "start": "2026-12-09T20:57:27.345938+00:00",
+    "end": "2026-12-09T20:57:49.730505+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T205725Z",
+    "computation": {
+      "start": "2026-12-09T20:57:28.441504+00:00",
+      "end": "2026-12-09T20:57:49.665995+00:00",
+      "wall_seconds": 21.22448528699897,
+      "cpu_hours": 0.006276954444444444,
+      "peak_ram_kib": 218460,
+      "exit_code": 0,
+      "command": [
+        "/work/build/python/bin/python",
+        "tools/validate_fabric_v2.py",
+        "--rtl-only"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T20:57:28.211349+00:00",
+        "exit_code": 0
+      }
+    ],
+    "input_manifest_sha256": "d63e240e74e1e93f11f73d28b2b5a174e6d5d4489539f52fd91c481f67bb66ee",
+    "outcome_note": "Read-only no-CS ADC128 to PGIA16+LATCH to ADC128: generated RTL-only PASS"
+  },
+  {
+    "project": "unified-sinara-slow-control",
+    "job": "sinara-scf6-20261209T210044Z",
+    "source_version": "f054f88ceefc7fadc83c117caaf50183a92633c3",
+    "start": "2026-12-09T21:00:46.462243+00:00",
+    "end": "2026-12-09T21:10:34.976604+00:00",
+    "exit_code": 0,
+    "activity_description": "SCF6 real RTL simulation and family validation",
+    "activity_category": "research",
+    "fallback": "Pinned HP unreachable: No route to host; S10 not accessible through authorized controller",
+    "hp_collection": "pending HP connectivity",
+    "remote_directory": "/srv/nvme-fast-4/remote-builds/sinara-scf6-20261209T210044Z",
+    "computation": {
+      "start": "2026-12-09T21:00:47.555916+00:00",
+      "end": "2026-12-09T21:10:34.907130+00:00",
+      "wall_seconds": 587.3511909009976,
+      "cpu_hours": 0.17911231972222222,
+      "peak_ram_kib": 702076,
+      "exit_code": 0,
+      "command": [
+        "bash",
+        "-c",
+        "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+      ],
+      "activity_description": "SCF6 RTL validation",
+      "activity_category": "research"
+    },
+    "admission_attempts": [
+      {
+        "attempt": 1,
+        "start": "2026-12-09T21:00:47.337044+00:00",
+        "exit_code": 0
+      }
+    ],
+    "input_manifest_sha256": "a25d496be595690865f8cb77e61804cfed7f00cdb28ba6414c778f0d28a8955b",
+    "outcome_note": "Final source: full regression, generic and complete Sampler RTL benches, both family core/wrapper synthesis"
+  }
+]

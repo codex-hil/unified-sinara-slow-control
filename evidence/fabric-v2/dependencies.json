@@ -1,0 +1,34 @@
+{
+  "references/migen/migen/fhdl/structure.py": {
+    "local": "1d90b826d9aa4cee8aaf2d13282b8b20dd14bdc0e0c74e798836c828a39a1e37",
+    "remote": "1d90b826d9aa4cee8aaf2d13282b8b20dd14bdc0e0c74e798836c828a39a1e37"
+  },
+  "references/migen/migen/fhdl/verilog.py": {
+    "local": "b9a89604e2a3bb0575f41d6d90995fe6e472f5a904e8924a88937de701a610e0",
+    "remote": "b9a89604e2a3bb0575f41d6d90995fe6e472f5a904e8924a88937de701a610e0"
+  },
+  "references/migen/migen/genlib/fifo.py": {
+    "local": "0e0f23d8d32635e8aa5dec24d027debfbf684fd88c0ca4a68cbf60cddd8e1e32",
+    "remote": "0e0f23d8d32635e8aa5dec24d027debfbf684fd88c0ca4a68cbf60cddd8e1e32"
+  },
+  "references/migen/migen/genlib/fsm.py": {
+    "local": "1630bb2d81e6f0bd277598a31c070b4fc2cc66a67db711d32984d7bdc82b4395",
+    "remote": "1630bb2d81e6f0bd277598a31c070b4fc2cc66a67db711d32984d7bdc82b4395"
+  },
+  "references/migen/migen/genlib/cdc.py": {
+    "local": "9525c1c66c37c742ba06bb1c111c4387451e3cf21bd6df0afe376b7ad875d6d3",
+    "remote": "9525c1c66c37c742ba06bb1c111c4387451e3cf21bd6df0afe376b7ad875d6d3"
+  },
+  "references/migen/migen/sim/core.py": {
+    "local": "cf15b749715ebee3c4c964c5f679f368e9e10965dfa0349623bba82a00f0c8c9",
+    "remote": "cf15b749715ebee3c4c964c5f679f368e9e10965dfa0349623bba82a00f0c8c9"
+  },
+  "references/misoc/misoc/cores/spi2.py": {
+    "local": "9138da3f4ab2ab2d5f78aa8404fdf95a1ccd7921a1331eab12d048ae29943e66",
+    "remote": "9138da3f4ab2ab2d5f78aa8404fdf95a1ccd7921a1331eab12d048ae29943e66"
+  },
+  "references/litex/litex/soc/interconnect/wishbone.py": {
+    "local": "7c1b41d0f909b5f03890d56d2fdc769a8b3255a8754b3b11dd82654da434efa1",
+    "remote": "7c1b41d0f909b5f03890d56d2fdc769a8b3255a8754b3b11dd82654da434efa1"
+  }
+}

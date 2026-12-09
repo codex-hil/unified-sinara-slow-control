@@ -1,0 +1,130 @@
+ecp5-core-synth.log
+
+=== fabric_v2_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     8593 wires
+    26822 wire bits
+     8593 public wires
+    26822 public wire bits
+       40 ports
+      486 port bits
+    16773 cells
+      398   CCU2C
+       70   L6MUX21
+    11450   LUT4
+      868   PFUMX
+      144   TRELLIS_DPR16X4
+     3843   TRELLIS_FF
+
+5. Executing JSON backend.
+
+Warnings: 2 unique messages, 2 total
+Warnings: 1 experimental features used (not excluded with -x).
+End of script. Logfile hash: 83dc21b162, time: 55.77s, user: 43.74s, system: 0.98s, MEM: 566.71 MB peak
+Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 32% 1x abc9_exe (21 sec), 15% 30x opt_clean (10 sec), ...
+
+ecp5-wrapper-synth.log
+
+=== fabric_v2_ecp5 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     9254 wires
+    27703 wire bits
+     9254 public wires
+    27703 public wire bits
+       43 ports
+      489 port bits
+    17905 cells
+      388   CCU2C
+      118   L6MUX21
+    12133   LUT4
+     1069   PFUMX
+      144   TRELLIS_DPR16X4
+     4053   TRELLIS_FF
+
+5. Executing JSON backend.
+
+Warnings: 2 unique messages, 2 total
+Warnings: 1 experimental features used (not excluded with -x).
+End of script. Logfile hash: 474b27bb60, time: 58.89s, user: 45.20s, system: 1.09s, MEM: 582.49 MB peak
+Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 33% 1x abc9_exe (23 sec), 15% 30x opt_clean (10 sec), ...
+
+xc7-core-synth.log
+
+=== fabric_v2_core ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6643 wires
+    26406 wire bits
+      288 public wires
+     4914 public wire bits
+       40 ports
+      486 port bits
+    13415 cells
+        1   BUFG
+      157   CARRY4
+     3623   FDRE
+      220   FDSE
+      193   IBUF
+      134   INV
+        2   LUT1
+     1164   LUT2
+      600   LUT3
+     2443   LUT4
+     3253   LUT5
+     1199   LUT6
+       17   MUXF7
+        8   MUXF8
+      293   OBUF
+      108   RAM32M
+
+5. Executing JSON backend.
+
+Warnings: 2 unique messages, 2 total
+Warnings: 1 experimental features used (not excluded with -x).
+End of script. Logfile hash: 04c12cfeed, time: 62.92s, user: 62.84s, system: 2.27s, MEM: 685.62 MB peak
+Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 18% 1x abc9_exe (14 sec), 15% 12x techmap (12 sec), ...
+
+xc7-wrapper-synth.log
+
+=== fabric_v2_xc7 ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     6532 wires
+    25974 wire bits
+      285 public wires
+     4904 public wire bits
+       38 ports
+      484 port bits
+    13335 cells
+        1   BUFG
+      156   CARRY4
+     3623   FDRE
+      220   FDSE
+      192   IBUF
+      134   INV
+     1142   LUT2
+      665   LUT3
+     2388   LUT4
+     3168   LUT5
+     1239   LUT6
+        5   MUXF7
+        2   MUXF8
+      292   OBUF
+      108   RAM32M
+
+5. Executing JSON backend.
+
+Warnings: 2 unique messages, 2 total
+Warnings: 1 experimental features used (not excluded with -x).
+End of script. Logfile hash: 61e71b9c99, time: 63.29s, user: 63.28s, system: 2.01s, MEM: 680.90 MB peak
+Yosys 0.69+272 (git sha1 230fb23f8, Release, Clang /usr/bin/clang++ 21.1.8)
+Time spent: 18% 1x abc9_exe (14 sec), 14% 12x techmap (11 sec), ...

@@ -3,6 +3,15 @@
 **Żaden zestaw kontroler + moduł nie ma walidacji fizycznej w tym projekcie.**
 Mock/symulacja nie jest dowodem zgodności sprzętowej.
 
+Fabric v2 / SCF6 (2026-12-09): osiem kolejek i jeden master, runtime pinmux,
+GPIO-only, oba logiczne wrappery i kierunki595 są zaimplementowane.
+81 testów oraz wygenerowany Verilog ADC/PGIA i synteza logiczna ECP5/XC7
+PASS. **Bez nowego P&R, fizycznego pinoutu, obrazu do ładowania i HIL.**
+Logiczne OE=0 nie dowodzi fizycznej wysokiej impedancji stałego/translatorowego
+wyjścia. Maski możliwości padów, poziomy safe i startup595 wymagają przeglądu
+rzeczywistej PCB i kwalifikacji. [Handoff](docs/FABRIC_V2_HANDOFF.md).
+
+
 | Zestaw | Implementacja projektu | Testy | Pozostały warunek |
 |---|---|---|---|
 | STM Sys Board + Urukul CPLD8 | adapter host GPIO/SPI, transport serial, Rust gateway core | symulacja i Rust host | RTIC/HAL, zgodne ECP5, rewizja PCB, DIOT–EEM |

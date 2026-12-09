@@ -1,0 +1,9 @@
+{
+  "core": "c50b60a9fcb77e706cc11c0c1ac6bbf98b987895d94ca4b7de04e513baf61ec0",
+  "ecp5": "c3f9fb3b8a46293d6de1fae1de9d47ff5e6a1c900f5c36c4e8344292097acd51",
+  "xc7": "b881f2257fe3495a9054208f5c81ac39b4f3f41d0d428e632531dbd1dc2a4d50",
+  "abi": "0x00020000",
+  "hardware_tested": false,
+  "physical_pinout": null,
+  "programming_ready": false
+}

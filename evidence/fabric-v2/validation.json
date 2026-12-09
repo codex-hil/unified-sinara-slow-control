@@ -1,0 +1,151 @@
+{
+  "project": "Unified Sinara Slow Control",
+  "abi": "SCF6 / 0x00020000",
+  "implementation_commit": "f054f88ceefc7fadc83c117caaf50183a92633c3",
+  "branch": "feature/fabric-v2",
+  "final_job": "sinara-scf6-20261209T210044Z",
+  "source_inputs": "source-inputs.json",
+  "stages": {
+    "implementation": "complete for documented logical ABI",
+    "elaboration": "PASS core + logical STM/ECP5 and Kasli/XC7 wrappers",
+    "simulation": "PASS 81 Python/native/Migen tests + normalized generated RTL modes0..3, variable MOSI/MISO, queue/CS reject, timeout; real Sampler logical no-CS ADC128 -> write-only PGIA16+LATCH -> ADC128",
+    "compilation": "PASS Rust gateway, serprog and stdio wire helper; no new native controller BSP build",
+    "synthesis": "PASS Yosys synth_ecp5 and synth_xilinx -family xc7: same core.v and both logical family wrappers",
+    "place_and_route": "NOT_RUN",
+    "hil": "NOT_RUN"
+  },
+  "regression": {
+    "timestamp": "2026-12-09T21:06:12.509688+00:00",
+    "hardware_tested": false,
+    "results": [
+      {
+        "command": [
+          "python3",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-v"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-1.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "firmware/stm-service/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-2.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "test",
+          "--manifest-path",
+          "firmware/flash-serprog/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-3.log"
+      },
+      {
+        "command": [
+          "cargo",
+          "build",
+          "--example",
+          "stdio_simulator",
+          "--manifest-path",
+          "firmware/stm-service/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-4.log"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/check_reference.py"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-5.log"
+      },
+      {
+        "command": [
+          "python3",
+          "tools/test_rust_wire.py"
+        ],
+        "exit_code": 0,
+        "log": "evidence/test-6.log"
+      }
+    ]
+  },
+  "final_computation": {
+    "start": "2026-12-09T21:00:47.555916+00:00",
+    "end": "2026-12-09T21:10:34.907130+00:00",
+    "wall_seconds": 587.3511909009976,
+    "cpu_hours": 0.17911231972222222,
+    "peak_ram_kib": 702076,
+    "exit_code": 0,
+    "command": [
+      "bash",
+      "-c",
+      "/work/build/python/bin/python tools/test_all.py && /work/build/python/bin/python tools/validate_fabric_v2.py"
+    ],
+    "activity_description": "SCF6 RTL validation",
+    "activity_category": "research"
+  },
+  "total_recorded_cpu_hours": 1.3110452233333334,
+  "unknown_accounting": "Initial missing-time probe and rejected/cancelled admissions have no computation metrics; not assigned invented CPU hours",
+  "peak_rss_definition": "resource.getrusage(RUSAGE_CHILDREN).ru_maxrss: maximum child process RSS, not sampled aggregate cgroup RAM",
+  "compute_host": {
+    "hostname": "codex-hil-Precision-5820-Tower-X-Series",
+    "destination": "192.168.2.20",
+    "eno1_mac": "e4:54:e8:65:f9:fa",
+    "host_key_alias": "192.168.2.7",
+    "canonical_slots": true
+  },
+  "fallback": "Pinned ssh hp-z2: No route to host; S10 cannot be checked/reached through required HP controller. Existing Dell CAD runtime used, no local-test heavy builds",
+  "hp_collection": "PENDING connectivity; results collected automatically to Optiplex NVMe, no HP copy claimed",
+  "hardware": {
+    "operations_performed": false,
+    "programming_ready": false,
+    "physical_pinout": null,
+    "final_state": "No hardware accessed, reset, programmed or reconfigured by this task"
+  },
+  "rtl": {
+    "core": "c50b60a9fcb77e706cc11c0c1ac6bbf98b987895d94ca4b7de04e513baf61ec0",
+    "ecp5": "c3f9fb3b8a46293d6de1fae1de9d47ff5e6a1c900f5c36c4e8344292097acd51",
+    "xc7": "b881f2257fe3495a9054208f5c81ac39b4f3f41d0d428e632531dbd1dc2a4d50",
+    "abi": "0x00020000",
+    "hardware_tested": false,
+    "physical_pinout": null,
+    "programming_ready": false
+  },
+  "limitations": [
+    "Logical validation only; no physical pad mapping, board bitstream, timing or electrical qualification",
+    "Common ready aggregates external inputs and pad readiness; WAIT_TRIGGER is a wait at the current owner, not a simultaneous queue barrier",
+    "Static electrical capability masks constrain runtime routes; fixed translator/LVDS limitations remain",
+    "External 595 power-up before first latch and physical chain mapping still require reviewed integration/HIL",
+    "No native BSP/runtime or complete hardware Sampler driver validation"
+  ],
+  "evidence_sha256": {
+    "source-inputs.json": "a25d496be595690865f8cb77e61804cfed7f00cdb28ba6414c778f0d28a8955b",
+    "rtl-manifest.json": "7292017ba790a1e61b83c7d28fbe7ce94da8dc073413fe09321e6ac06081a43f",
+    "dependencies.json": "ff26e2b345b55a5913d97cc71828fc37bea6579b500e8ec3b7686ab9ea63a405",
+    "attempt-logs.tar.gz": "b7e46751abf9edf66c495e4f309a5e3aaba04899901acab20491976ca6aab096",
+    "test-results.json": "0be89d76e621476ceed1ee602bfb89f1dd5477acc85844ea17f01c9f7598410a",
+    "attempts.json": "6096be40175eb606207c3b0fb2790bccb86a2c6f0f056450485c4e9b22d24740",
+    "regression-3.log": "16409a51f2daf98674820a2e156298528d86814d687205e2f0c5057d2c6debd1",
+    "synthesis-statistics.txt": "2e6e5dcedba77ec846a4bfc6161f89ff8f52cc290c7c84e3ee43cd690fe3a036",
+    "regression-4.log": "6d77f64dfc8c5325b90fdbe05d8be367bdd578bcccec24f275c5ffee7d03dd6e",
+    "regression-6.log": "4a44119e9a0771c2c0587d7230591859f1a0b22f64e6a4e7369adf93c8971cc5",
+    "regression-1.log": "e2ce6d093d44a9b41b4d1ec684d1a6e149e98706ad72b9c110228f2cb0364978",
+    "regression-2.log": "01078e08b5a62944196a06bf466ef1b046ae1429a09a01cb64fb9136eca76d29",
+    "rtl-simulation.log": "7ac6f46861015a72ff97005c284e6479bc2090bfcd3051741d386edc0721bb37",
+    "regression-5.log": "61f0208521cbeaf32308dfe2e91dc5a2995c2a1eb3c6eb563d6c2b078a44bda9",
+    "sampler-rtl-simulation.log": "a985ffda126c7649b99e8d366d354383ae52d1724a1e04a4a5a166fd00347bb6",
+    "generated-rtl.tar.gz": "c7ee55606da76b8680248ed9a473d27772b1d04dc33b1d2e1ca7ec15bf4e05d9"
+  }
+}

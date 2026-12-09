@@ -1,0 +1,2 @@
+SCF6 GENERATED RTL PASS ADC/PGIA modes0..3, MOSI/RX, queued/CS reject
+tests/fabric_v2_tb.v:102: $finish called at 10340000 (1ps)

@@ -1,5 +1,11 @@
 # Unified Sinara Slow Control
 
+Fabric v2 / SCF6: [kontrakt](CONTRACTS.md),
+[implementacja i odtworzenie](docs/FABRIC_V2.md),
+[aktualny odbiór logiczny i ograniczenia](docs/FABRIC_V2_HANDOFF.md).
+Jeden master/osiem kolejek, runtime trasy bez resyntezy; osobne ABI względem
+zachowanego SCF5. Nie jest to kwalifikacja fizycznych kontrolerów/modułów.
+
 Projekt na drugim dysku: `/srv/codex-hil-data/unified-sinara-slow-control`.
 Stan: **częściowy demonstrator programowy, nie ukończone MVP sprzętowe**.
 

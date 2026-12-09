@@ -1,4 +1,32 @@
-# Status — 2026-10-15
+# Status — 2026-12-09
+
+## Aktualny fabric v2 (SCF6)
+
+Zaimplementowano osobny statyczny rdzeń Wishbone: osiem kolejek slotów,
+jeden współdzielony master MiSoC SPI, atomowy runtime pinmux, GPIO-only,
+direct/parallel/encoded CS, impulsy, wspólny trigger, ready i interlock.
+SCF5 pozostaje działającym punktem odniesienia; nie zmieniono jego ABI.
+
+Finalna wersja kodu `f054f88`: 81 testów Python/native C++/Migen PASS,
+Rust/gateway/serprog/wire i audyt źródeł PASS. Ten sam wygenerowany RTL
+przełącza ADC/PGIA przez rejestry, sprawdza MOSI/MISO w trybach 0..3 i odrzuca
+zmiany przy TX/CS busy. Yosys ECP5 i XC7: synteza tego samego rdzenia oraz
+obu logicznych wrapperów PASS. Osobny test wykonał ADC128 -> PGIA16+LATCH -> ADC128 bez CS i z opcjonalnymi
+pinami danych. Sprawdzono rzeczywisty logiczny 48-bitowy
+shift/latch 595. Nowe wyniki nie opierają się na historycznych PASS.
+
+**P&R/Fmax/bitstream/HIL: NOT_RUN. Brak fizycznej kwalifikacji pinów i kierunków.**
+To odbiór logiki fabric, nie gotowego sprzętowego MVP ani pomiarów Samplera.
+Natywne BSP/runtime i profile fizyczne pozostają osobnymi zadaniami.
+Ciężkie zadania wykonano w kanonicznych slotach Della jako jawny fallback:
+HP był nieosiągalny, więc ścieżka S10 nie mogła zostać zweryfikowana.
+Wyniki/accounting odebrano na NVMe Optiplexa; kopia HP oczekuje połączenia.
+
+Kontrakt: [CONTRACTS](CONTRACTS.md). Wyniki, ograniczenia i odtworzenie:
+[FABRIC_V2_HANDOFF](docs/FABRIC_V2_HANDOFF.md),
+[raport](evidence/fabric-v2/validation.json). Sprzęt pozostawiono nietknięty.
+
+## Historia punktów odniesienia i warstw aplikacyjnych do 2026-10-29
 
 **Częściowy demonstrator programowy. Pełne software MVP i hardware MVP nie są
 zakończone.** Projekt znajduje się na drugim dysku w

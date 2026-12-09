@@ -1,5 +1,10 @@
 # Wyniki testów — 2026-10-11
 
+Aktualny fabric v2: [raport z 2026-12-09](evidence/fabric-v2/validation.json)
+i [handoff/odtworzenie](docs/FABRIC_V2_HANDOFF.md). 81 testów pełnej regresji,
+Rust/wire, symulacja wygenerowanego Veriloga i synteza logiczna ECP5/XC7 PASS;
+P&R i HIL NOT_RUN. Poniższe wyniki pozostają historią starszych warstw.
+
 Wyniki dotyczą źródeł i jawnych symulacji. **HIL obu kontrolerów: NOT_RUN.**
 Nie połączono się z fizycznymi portami UART, JTAG ani urządzeniami sieciowymi.
 
