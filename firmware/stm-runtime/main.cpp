@@ -46,7 +46,10 @@ extern "C" int main() {
       }
     }
     runtime.turn();
-    if(sinara_esphome_loop&&runtime.state()==State::Running)sinara_esphome_loop();
+    // Keep diagnostics alive in Offline/Fault/Unreviewed. Application mailbox
+    // admission remains gated by Runtime, so this cannot issue fabric traffic.
+    if(sinara_esphome_loop&&runtime.state()!=State::Draining&&
+       runtime.state()!=State::Maintenance)sinara_esphome_loop();
     Reply reply{};if(runtime.take(reply)) {
       uint8_t out[20];Framing::encode(reply,out);
       if(!hardware.send(out,20))runtime.trip();
