@@ -1,11 +1,40 @@
-# Status — 2026-10-15
+# Status — 2026-12-09
 
 **Częściowy demonstrator programowy. Pełne software MVP i hardware MVP nie są
 zakończone.** Projekt znajduje się na drugim dysku w
 `/srv/codex-hil-data/unified-sinara-slow-control`.
 
 
-## Aktualny wynik — przygotowanie do HIL
+## Aktualny wynik — STM v1.1 runtime C++
+
+Dodano kompletny, linkowany ELF/BIN STM32H743ZI: startup/CMSIS, zegary,
+IWDG, UART IRQ, rozdzielone mailboxy komunikacji i ograniczonego ESPHome,
+jeden właściciel QSPI/fabricu SCF6 oraz wyłączny tryb serwisowy SPI1/4066.
+Rzeczywisty rdzeń App/Component/Scheduler ESPHome2026.9.0 jest linkowany;
+platforma obejmuje statyczną aplikację diagnostyczną, nie ogólny STM YAML,
+Ethernet, OTA ani dowolne drivery urządzeń. Upstream Rust zachowano.
+
+Ponowny przegląd stron4/17 schematu v1.1 i upstream setup potwierdził
+**PROGRAM_N=PE0**. Stare PG0 w serwisie i dokumentacji flash poprawiono;
+starych zamrożonych ELF serwisowych nie uznano za dopuszczone do użycia.
+
+Czysty cross-build z commita 701cb1e na station2/Nix: link PASS,
+text94512B/data1752B/bss17240B (bss obejmuje rezerwę heap), bez undefined
+symbols. Rzeczywisty RTL QSPI → SCF6 →595 przechodzi test skompilowany Icarus;
+oddzielny mały test adaptera używa fixture Wishbone. Testy C++ błędów,
+mailboxów i serprog nie są HIL. Pełna regresja a3157ed:86 testów pakietu Python (w tym C++ i RTL),
+10 testów Rust i wire8slotów PASS. Bieżące wyniki i accounting:
+[evidence/stm-runtime-20261209](evidence/stm-runtime-20261209).
+
+**HIL NOT_RUN; odbiór Task3 pozostaje otwarty.** Domyślny firmware odrzuca
+operacje fabric/flash jako Unreviewed. Brak zidentyfikowanego egzemplarza,
+uzgodnionego okablowania/leases i zatwierdzonego nowego wsadu FPGA.
+Nie wykonano nowych syntezy/P&R, programowania, resetów ani pomiarów.
+HP/S10 był niedostępny; odnotowano fallback Dell i obowiązkowy station2/Nix
+na potrzeby ESPHome. Źródła i handoff: [STM_RUNTIME](docs/STM_RUNTIME.md).
+
+## Historyczny wynik — przygotowanie do HIL (2026-10)
+
 
 Zintegrowano ABI4: osobny bank kierunków 0x800, automat sześciu 595,
 OE górnych linii slotów1–6, blokada zapisów podczas busy oraz sprawdzenie

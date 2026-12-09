@@ -1,0 +1,29 @@
+{
+  "inspection_date": "2026-12-09",
+  "evidence_type": "source_and_visual_schematic_review",
+  "physical_continuity_tested": false,
+  "target": "STM System Board v1.1 / STM32H743ZIT6",
+  "excluded_revisions": [
+    "v1.0",
+    "ESP32 variant"
+  ],
+  "pdf": {
+    "url": "https://github.com/sinara-hw/STM_Sys_Board/releases/download/v1.1rc1/STM_System_Board_Extended.PDF",
+    "sha256": "4f2c24b04be57d269ccccffdf80844ad4fe4ac39724887b8b68a05a6ad73cecd",
+    "pages": [
+      4,
+      17
+    ]
+  },
+  "reset_correction": {
+    "signal": "PROGRAM_N",
+    "correct_pin": "PE0",
+    "previous_wrong_pin": "PG0",
+    "upstream_firmware_commit": "19bc5913abe66b39f5fce9cf45c9f7126b8782c4",
+    "upstream_source": "src/hardware/setup.rs",
+    "statement": "let mut programn = gpioe.pe0.into_push_pull_output();",
+    "legacy_frozen_maintenance_elf_requalified": false
+  },
+  "fpga_data_pad_map_qualified": false,
+  "hardware_tested": false
+}

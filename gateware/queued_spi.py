@@ -30,7 +30,7 @@ def command(opcode, selector=0, length=0, tag=0):
 
 
 class QueuedSPI(Module):
-    def __init__(self, depth=64, mode='direct', selects=4, address_setup=2, session_timeout=100000000, pulse_available=True):
+    def __init__(self, depth=64, mode='direct', selects=4, address_setup=2, session_timeout=100000000, pulse_available=True, runtime_select=False):
         if session_timeout<1:raise ValueError('invalid session timeout')
         if depth < 4 or depth > 4096 or mode not in ('direct','parallel','encoded','none'):
             raise ValueError('invalid queue configuration')
@@ -75,20 +75,34 @@ class QueuedSPI(Module):
             self.waiting.eq(fsm.ongoing('WAIT') & active)]
         self.sync += [If(spi.reg.sample,sample.eq(self.miso)),
             If(reset | fsm.ongoing("HEADER"),clk.eq(self.cpol),cs.eq(0)).Elif(spi.ce,clk.eq(spi.clk_next ^ cpol),cs.eq(spi.cs_next))]
-        if mode=='direct':
-            self.comb += self.select_out.eq(Mux(self.selected,~(1<<self.selector),15))
-            valid_selector=(tx.dout[24:28] < selects) if selects else 0
-        elif mode=='encoded':
-            self.comb += self.select_out.eq(Mux(self.selected,self.selector,0))
-            valid_selector=(tx.dout[24:28] < (1<<selects)) & (tx.dout[24:28]!=0)
-        elif mode=='parallel':
+        if runtime_select:
+            # Optional ABI6 controls. SCF5 retains its original constant decoder.
+            self.address_mode=Signal(2)
+            self.select_count=Signal(3,reset=4)
+            self.has_pulse=Signal(reset=1)
             address_latch=Signal(4)
             self.sync += If(fsm.ongoing('PREPARE') & ((op<=XFER)|(op==CS_ASSERT)),address_latch.eq(selector))
-            self.comb += self.select_out.eq(address_latch)
-            valid_selector=tx.dout[24:28] < (1<<selects)
+            self.comb += self.select_out.eq(Mux(self.address_mode==0,
+                Mux(self.selected,~(1<<self.selector),15),
+                Mux(self.address_mode==1,address_latch,Mux(self.selected,self.selector,0))))
+            valid_selector=Mux(self.address_mode==0,tx.dout[24:28]<self.select_count,
+                (tx.dout[24:28]<(1<<self.select_count)) &
+                ((self.address_mode==1)|(tx.dout[24:28]!=0)))
         else:
-            self.comb += self.select_out.eq(0)
-            valid_selector=tx.dout[24:28]==0
+            if mode=='direct':
+                self.comb += self.select_out.eq(Mux(self.selected,~(1<<self.selector),15))
+                valid_selector=(tx.dout[24:28] < selects) if selects else 0
+            elif mode=='encoded':
+                self.comb += self.select_out.eq(Mux(self.selected,self.selector,0))
+                valid_selector=(tx.dout[24:28] < (1<<selects)) & (tx.dout[24:28]!=0)
+            elif mode=='parallel':
+                address_latch=Signal(4)
+                self.sync += If(fsm.ongoing('PREPARE') & ((op<=XFER)|(op==CS_ASSERT)),address_latch.eq(selector))
+                self.comb += self.select_out.eq(address_latch)
+                valid_selector=tx.dout[24:28] < (1<<selects)
+            else:
+                self.comb += self.select_out.eq(0)
+                valid_selector=tx.dout[24:28]==0
         fault_set=Signal(4)
         self.sync += If(self.flush,self.fault.eq(0),self.completed.eq(0),self.last_tag.eq(0)).Else(
             If((~self.permit & (self.enable | self.busy)) | (self.busy & ~self.enable),self.fault.eq(2))
@@ -112,7 +126,7 @@ class QueuedSPI(Module):
                    (((tx.dout[28:32]>=DELAY)&(tx.dout[28:32]<=PULSE)) & (tx.dout[24:28]!=0)) |
                    ((tx.dout[28:32]==WAIT_TRIGGER) & (tx.dout[:16]!=0)) |
                    (((tx.dout[28:32]==PULSE) | (tx.dout[28:32]==DELAY)) & (tx.dout[:16]==0)) |
-                   ((tx.dout[28:32]==PULSE) & int(not pulse_available)) |
+                   ((tx.dout[28:32]==PULSE) & (~self.has_pulse if runtime_select else int(not pulse_available))) |
                    ((tx.dout[28:32]==CS_ASSERT) & (self.session | ~valid_selector | (tx.dout[:16]!=0))) |
                    ((tx.dout[28:32]==CS_RELEASE) & (~self.session | (tx.dout[:16]!=0))) |
                    (self.session & (tx.dout[28:32]<=XFER) & (tx.dout[24:28]!=held_selector)) |

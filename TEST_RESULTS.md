@@ -1,4 +1,12 @@
-# Wyniki testów — 2026-10-11
+# Wyniki testów — aktualizacja 2026-12-09
+
+Bieżący STM v1.1: linkowany ELF/BIN z realnym rdzeniem ESPHome PASS;86 testów
+Python/native C++/RTL,10 Rust i wire8slotów PASS. Źródła runtime701cb1e,
+regresji a3157ed (firmware identyczne). **Nowa synteza/P&R i HIL: NOT_RUN.**
+[Raport, ograniczenia i accounting](evidence/stm-runtime-20261209/report.json),
+[odtworzenie i bramka HIL](docs/STM_RUNTIME.md).
+
+Poniższe wyniki z października są historyczne i nie walidują nowych zmian.
 
 Wyniki dotyczą źródeł i jawnych symulacji. **HIL obu kontrolerów: NOT_RUN.**
 Nie połączono się z fizycznymi portami UART, JTAG ani urządzeniami sieciowymi.

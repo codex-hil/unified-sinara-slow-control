@@ -1,4 +1,8 @@
-# Warunki integracji STM (jeszcze niewykonana)
+# Warunki integracji historycznego rdzenia Rust STM
+
+Nowy, osobny runtime C++ i ograniczona platforma ESPHome są opisane w
+[STM_RUNTIME](STM_RUNTIME.md). Poniższe warunki dotyczą zachowanego rdzenia
+Rust; nie deklarują jego integracji RTIC/HAL ani gotowości sprzętu.
 
 Biblioteka firmware/stm-service kompiluje się no_std i nie używa alokatora,
 YAML ani RTIO. Przyjmuje RegisterBus oraz gotową ramkę z RTIC; nie jest ELF

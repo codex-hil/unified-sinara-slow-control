@@ -30,3 +30,11 @@ ESPHome work belongs on debug station2 under its pinned Nix environment;
 read that station's project AGENTS.md before ESPHome work. Do not copy
 venvs, use the historical Optiplex ESPHome environment, or infer physical
 validation from a remote software build. Hardware ownership stays local.
+
+2026-12-09: global S10/HP-first and lab-build-worker migration rules supersede
+the older Dell-only recommendation above. Read current worker STATUS/README;
+local-test acceptance is not S10 acceptance. If HP/S10 is unavailable, record
+the live failure before an appropriate existing fallback. STM v1.1 runtime
+handoff: docs/STM_RUNTIME.md. PROGRAM_N is **PE0**, not PG0; old maintenance
+ELFs with PG0 are not approved. Native ESPHome is a restricted static C++
+application, not a general STM YAML/network platform. HIL is still unauthorized.

@@ -22,6 +22,12 @@ wspólnego API. Procedura: [STM_RECOVERY.md](docs/STM_RECOVERY.md).
 Próba nowego kierunku ESPHome: [działający demonstrator host](integrations/esphome/README.md)
 z oryginalnymi MAX31865/LM75B i jawnie symulowanymi magistralami.
 
+STM v1.1 ma teraz osobny, linkowany runtime C++ z QSPI SCF6, watchdogiem,
+mailboxami komunikacji/sterowania, ograniczonym natywnym ESPHome i trybem flash.
+Domyślny obraz blokuje operacje bez zatwierdzonego profilu. **Nie wykonano HIL**;
+nie jest to ogólna platforma YAML ani gotowa kaseta. Źródła, ograniczenia i
+odtworzenie: [STM_RUNTIME](docs/STM_RUNTIME.md).
+
 ## Publiczny checkout
 
 ```sh

@@ -1,0 +1,94 @@
+{
+  "date": "2026-12-09",
+  "source_commit": "a3157ede34d6fc18bdde50380d955d447c61464a",
+  "firmware_build_commit": "701cb1ed83f3457835a7939b69d5c036f2b71928",
+  "firmware_sources_identical_between_commits": true,
+  "target": "STM System Board v1.1 / STM32H743ZI",
+  "implementation": "C++ native runtime, SCF6 transport/lifecycle, separate mailboxes, limited native ESPHome, exclusive serprog maintenance",
+  "compilation": {
+    "standalone_ELF": "PASS",
+    "native_ESPhome_ELF": "PASS",
+    "undefined_symbols": 0,
+    "text_bytes": 94512,
+    "data_bytes": 1752,
+    "bss_including_heap_bytes": 17240,
+    "default_profile": "Unreviewed; fabric and flash access rejected"
+  },
+  "tests": {
+    "python_native_cpp_rtl_count": 86,
+    "result": "PASS",
+    "rust_tests": 10,
+    "cross_language_wire_slots": 8,
+    "actual_qspi_scf6_direction_rtl": "PASS, compiled Icarus; no board pads",
+    "native_failure_injection": "PASS; synthetic bus/flash ports, not HIL",
+    "host_flash_handoff": "PASS; synthetic serial peer/flash command fixture"
+  },
+  "synthesis": "NOT_RUN for new STM QSPI wrapper",
+  "place_and_route": "NOT_RUN for new STM QSPI wrapper",
+  "hil": "NOT_RUN",
+  "physical_hardware_state": "unchanged; no board identified, opened, reset or programmed",
+  "legacy_rust_maintenance_arm_rebuild": "NOT_RUN after PE0 source correction; old frozen ELFs remain unqualified",
+  "artifacts": {
+    "work/results/station2-701cb1e/stm-v11-runtime.elf": {
+      "bytes": 2855744,
+      "sha256": "eb0d2b9463d10f6f21c0c1cd8deacd01b33f78ab0910e87e846cd82230360283"
+    },
+    "work/results/station2-701cb1e/stm-v11-runtime.bin": {
+      "bytes": 96304,
+      "sha256": "fd54ed1cc0b73bf3dda307b4287d1a5613edbef236662d6cfc6d86de896c4213"
+    },
+    "work/results/station2-701cb1e/runtime.map": {
+      "bytes": 2188364,
+      "sha256": "5afaba60c1aee5321188b929bcbab8f7cbc463439f53059d22e3295de3dd9e21"
+    },
+    "work/results/dell-final/stm-v11-runtime.elf": {
+      "bytes": 2031804,
+      "sha256": "0f1cdf92ad19c3c6456c55eda2b14c10c3829bd235bcfe8d47495719f19f6219"
+    },
+    "work/results/dell-final/stm-v11-runtime.bin": {
+      "bytes": 22144,
+      "sha256": "dcc3cd22b7136eb7c4bb680742243eeabbed7f071a64dc0d08542bcab5fc8a98"
+    },
+    "work/results/dell-final/runtime.map": {
+      "bytes": 405702,
+      "sha256": "2e65278f1e16b6e2af1f6e226e0b747c3eb2733ac6bab80ec8c03a9bf6525138"
+    }
+  },
+  "compute_routing": {
+    "s10": "NOT_USED: pinned HP controller unreachable, No route to host; S10 not inventoried",
+    "dell": "pinned key + hostname + eno1 MAC e4:54:e8:65:f9:fa verified; canonical build slots; standalone link/regression",
+    "station2": "pinned SSH key and hostname verified; existing pinned Nix environment; clean restricted ESPHome cross-build",
+    "local_heavy_builds": false,
+    "hp_delivery": "PENDING: HP unreachable; logs/artifacts fetched to Optiplex NVMe"
+  },
+  "limitations": [
+    "No hardware-qualified ECP5 data-QSPI pad map or approved SCF6+STM2 board bitstream",
+    "Default firmware is deliberately Unreviewed; no on-board execution evidence",
+    "ESPHome static diagnostic application; no general STM YAML platform, network/API/OTA or stock synchronous sensor integration",
+    "No electrical safe-state guarantee after QSPI/MCU/FPGA failure; requires reviewed interlocks and HIL",
+    "No new synthesis/P&R, external I/O timing, actual clock or watchdog timing measurements"
+  ],
+  "reproduce": "docs/STM_RUNTIME.md",
+  "reports": {
+    "stm-runtime-validation.json": "3cd1fe9cbc85cba5b1015b81d984f7b8c639b56a48d0800ac486a55a5b9c44b2",
+    "native-fault.log": "1d8ccd7a83769d71f2ac97980c72194ef22f7ac6ee5031acaae749877249bf96",
+    "attempts.json": "903a316aa6d0e72a723508bbd6b4af520c5a3bf686c80a3e487167aecd939aac",
+    "stm-flash-focused-job.json": "da9efaacde65e0b596c541a0b3f2215bc63118cced0c009488e8cb25c18f9b41",
+    "pin-audit.json": "6e67345f0cdb06c92216a318d629fd246f2e3af790bcee15ad97ee77809e5c70",
+    "stm-runtime-regression-job.json": "f7dd63985f1bd4d1bf7e3a1304875cd5ee46b82846cb5ac0a5cffde98f6f08d3",
+    "test-2.log": "d12a39493c0b0dfb45c0e9495db481b4fb9fcb78d66a382b821b176d7243eac4",
+    "native-fault-job.json": "9f393292032877b92d0d8e04aaed935a19199c492ca322b9362de1df144f76a8",
+    "test-6.log": "4a44119e9a0771c2c0587d7230591859f1a0b22f64e6a4e7369adf93c8971cc5",
+    "rtl-focused-job.json": "ab48bd200c4a8ed5cf16122e14b4b74521f46c8fdd0f0e5e072d0cb6072bf76c",
+    "test-4.log": "a13905646e2aed93ec6ea9ed6ac91490a4e01f91af0215c3965279a910612149",
+    "test-3.log": "42438a895547c836135ee62eb6b864a690bba1a752619a762f0eb3a3edb1bd83",
+    "test-1.log": "d43cac6e611a49f5bc4c59f914e8e6138c3e88cd9b86141ff07bcdcab5bbdc66",
+    "stm-runtime-sdk-job.json": "a65a636c280fcee2cc29ae0062669a6ae335fc8fab7730f300472ea0f32d8d8d",
+    "rtl-focused.log": "40655f8d12059ba0736699d29308f5f4f7b285c32f21bf5e58c18efd7dd28efd",
+    "esphome-clean-job.json": "8b24487c2e80f340c108e5ae4909beefd34ec019dea2f8ca72c4a6471cb272e2",
+    "stm-flash-focused.log": "a71fb6476596e83ca07262c6d609d1d8b5328498d919b52211ff2fdce6c7644e",
+    "stm-runtime-link-job.json": "d1068623f63b385f2d8279f33bcdc00a65e40e836aad51008e6717ce2155f4d1",
+    "test-5.log": "61f0208521cbeaf32308dfe2e91dc5a2995c2a1eb3c6eb563d6c2b078a44bda9"
+  },
+  "accounting_caveat": "Historical station2 clean-build RUSAGE_CHILDREN CPU/RSS values can include earlier shell children. Raw report retained and qualified, not summed as disjoint per-command CPU. Final native failure-injection rerun uses wait4. No duplicate firmware build was made for statistics."
+}

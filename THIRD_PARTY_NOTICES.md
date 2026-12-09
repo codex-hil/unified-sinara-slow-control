@@ -34,3 +34,14 @@ SCF5 portable client/HAL headers and compile probes: MIT, independent of the
 ESPHome runtime adapter (GPLv3). STM32 HAL/CMSIS headers are fetched only into
 ignored work storage; their pinned source manifest is evidence/scf5-stm32-sdk.json.
 They are not relicensed or redistributed by this repository.
+
+STM v1.1 native runtime: original lifecycle/transport/runtime code is MIT;
+`esphome_port.cpp`, `esphome_hal.h` and `esphome_wake.h` are GPL-3.0-only.
+The optional linked ESPHome firmware incorporates upstream GPLv3 code.
+`stm32h7xx_hal_conf.h` is derived from ST's configuration template at
+7e541d92019e18f98d211fc4ab9197ec8e8105f6; its original notice and ST license
+are retained (`licenses/stm32-hal-LICENSE.md`). Other ST HAL/CMSIS source is
+fetched into ignored work storage using `evidence/stm-runtime-sdk.json`.
+ESPHome source is extracted from a pinned official wheel; its complete license
+is retained at `integrations/esphome/UPSTREAM_LICENSE.txt`. The preparation
+script contains the source changes required for this restricted native port.

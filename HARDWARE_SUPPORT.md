@@ -5,7 +5,7 @@ Mock/symulacja nie jest dowodem zgodności sprzętowej.
 
 | Zestaw | Implementacja projektu | Testy | Pozostały warunek |
 |---|---|---|---|
-| STM Sys Board + Urukul CPLD8 | adapter host GPIO/SPI, transport serial, Rust gateway core | symulacja i Rust host | RTIC/HAL, zgodne ECP5, rewizja PCB, DIOT–EEM |
+| STM Sys Board v1.1 + Urukul CPLD8 | host GPIO/SPI i Rust baseline; osobny runtime C++ SCF6/QSPI/ESPHome | link ELF, native fault injection i logiczny RTL; bez HIL | zatwierdzony wsad ECP5/pady/DIOT–EEM, profil, integracja sterowników i HIL |
 | Kasli + Urukul CPLD8 | adapter host GPIO/SPI, LiteX transport, target UARTbone + Migen GPIO CSR/LVDS | symulacja, generacja HDL, synteza/P&R | właściwy pinout/power, firmware/autonomia i HIL |
 | Urukul CPLD9 | niezaimplementowany | walidator odrzuca | osobna logika CPLD9 |
 | Urukul AD9910/AD9912 frequency | niezaimplementowane | walidator odrzuca | pełny init, PLL, IO_UPDATE i readback |
@@ -57,7 +57,7 @@ Automat kierunków STM/Kasli i CSR są zaimplementowane oraz symulowane; integra
 
 ABI4 jest podłączony w izolowanym pełnym target STM: kierunki translatorów48bit dla slotów1–6 i odpowiadające OE FPGA. STM finalny strict P&R100MHz PASS(seed3, timing-weight20/ripup;106.15MHz), bitstream zbudowany, niezaładowany. Mapę fizyczną odziedziczono z upstream, nie uznano jej za gotową do programowania. Kasli fabric8slotów przeszedł OOC P&R62.5MHz; brak fizycznych EEM i SoC. STM read-only RTT probe zbudowany, nieuruchomiony. [HIL](docs/HIL_START.md).
 
-Flash STM v1.1: dedykowane SPI1 (PG11/PG9/PD7 + GPIO CS PG10), mux PE15, PROGRAM_N PG0 i DONE PE1 zweryfikowane na stronach4/17 PDF. Osobny firmware maintenance cross-build PASS, SPI/UART/4066 i ponowny boot NOT_RUN. JTAG adapter przygotowany, brak HIL. API hosta obsługuje też profile Kasli/external, lecz nie jest to walidacja konfiguracji flash konkretnej Kasli. [Audyt i procedura](docs/FPGA_FLASH.md), evidence/flash-source-audit.json.
+Flash STM v1.1: dedykowane SPI1 (PG11/PG9/PD7 + GPIO CS PG10), mux PE15, PROGRAM_N PE0 i DONE PE1 zweryfikowane na stronach4/17 PDF. Osobny firmware maintenance cross-build PASS, SPI/UART/4066 i ponowny boot NOT_RUN. JTAG adapter przygotowany, brak HIL. API hosta obsługuje też profile Kasli/external, lecz nie jest to walidacja konfiguracji flash konkretnej Kasli. [Audyt i procedura](docs/FPGA_FLASH.md), evidence/flash-source-audit.json.
 
 ## Sampler — sterownik i endpoint ESPHome, 2026-10-17
 
@@ -122,3 +122,11 @@ rzeczywistej karty. Szczegóły: [ESPHOME_GPIO_SPI](docs/ESPHOME_GPIO_SPI.md).
 Nowy konserwatywny mostek wymaga sys_clk >=16×QSPI_SCK: przy100MHz
 maksymalnie6.25MHz. Nie deklaruje100MHz QSPI. Profile logical build ID
 nie zastępują audytu fizycznego pinoutu.
+
+## STM v1.1 runtime — 2026-12-09
+
+Linkowany C++ runtime i ograniczony rdzeń ESPHome mają bieżący cross-build,
+nie uruchomienie na STM. Reset FPGA w schemacie i upstream jest na **PE0**;
+stare maintenance ELF z PG0 nie są dopuszczone do HIL. Domyślna aplikacja
+blokuje dostęp bez zatwierdzonego profilu. Brak nowego P&R i fizycznego HIL.
+[Odtworzenie, accounting i bramka HIL](docs/STM_RUNTIME.md).
