@@ -70,7 +70,9 @@ occurs at most once. SCK/MOSI/MISO mandatory for SPI, forbidden in GPIO-only mod
 roles required. Role8 mandatory only in parallel mode, forbidden otherwise.
 GPIO OE may claim only GPIO roles. All output roles and OE must respect output
 capabilities; input roles and GPIO inputs must respect input capabilities.
-Safe OE cannot claim MISO/interlock/ready-input or input-only pads.
+Safe OE cannot claim MISO/interlock/ready-input or input-only pads, or a GPIO
+configured as input. A safe state must not require reversing a translator
+direction on fault. Requested 595 directions reflect normal output roles only.
 Safe levels are explicit logical states; physical fixed-direction drivers and
 translators require reviewed wrappers and safe external circuitry.
 

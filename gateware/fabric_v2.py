@@ -102,7 +102,7 @@ class StaticFabricV2(Module):
                 inp=(r==3)|(r==12)|(r==13)
                 output=(r!=0)&~inp
                 checks += [r<=13,~shadow[1][j] | (r==0),
-                           ~shadow[3][j] | ~inp,
+                           ~shadow[3][j] | (~inp & ((r!=0) | shadow[1][j])),
                            ~output | ((oc[i]>>j)&1),
                            ~inp | ((ic[i]>>j)&1)]
                 if not ((oc[i]>>j)&1): checks += [~shadow[1][j],~shadow[3][j]]
@@ -156,7 +156,7 @@ class StaticFabricV2(Module):
                 inp=(r==3)|(r==12)|(r==13)
                 self.comb += [normal.eq(Array(values)[r]),
                     drive.eq(Mux(r==0,oe[j],~inp) & (~spi_role | enable)),
-                    self.requested_oe[i][j].eq(drive | safe_oe[j]),
+                    self.requested_oe[i][j].eq(drive),
                     self.outputs[i][j].eq(Mux(s.permit & valid & (fault==0),
                         Mux(spi_role & ~selected,Mux(r==1,clock[8],Mux((r>=4)&(r<=7),Mux(clock[10:12]==0,1,0),Mux(r==8,1,0))),normal),safe_out[j])),
                     self.oes[i][j].eq(Mux(self.pad_ready,Mux(s.permit & valid & (fault==0),drive,safe_oe[j]),0) & ((oc[i]>>j)&1))]

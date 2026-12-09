@@ -52,6 +52,9 @@ class FabricV2Tests(unittest.TestCase):
             yield from self.access(d,0x114,0xc04)  # GPIO-only, zero SPI roles
             yield from self.access(d,0x128,0)
             yield from self.access(d,0x11c,0x00fe)
+            yield from self.access(d,0x124,0x0100)  # Cannot turn an input into a safe output via 595.
+            yield from self.access(d,0x130,1,error=True)
+            yield from self.access(d,0x124,0)
             yield from self.access(d,0x130,1)
             yield from self.access(d,0x118,0xaa)
             self.assertEqual((yield d.outputs[0]),0xaa)
