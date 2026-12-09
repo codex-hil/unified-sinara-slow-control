@@ -196,8 +196,8 @@ class StaticFabricV2(Module):
         self.comb += If(b.adr<64,
             If(b.we,
                 If(b.sel==15,
-                    If(b.adr==8,err.eq((b.dat_w!=1)&(b.dat_w!=2)),
-                        s.clear.eq(fire & (b.dat_w==1)),s.software_trigger.eq(fire & (b.dat_w==2)))
+                    If(b.adr==8,err.eq(((b.dat_w!=1)&(b.dat_w!=2)) | ((b.dat_w==2)&~s.ready)),
+                        s.clear.eq(fire & (b.dat_w==1)),s.software_trigger.eq(fire & (b.dat_w==2) & s.ready))
                     .Elif(either(b.adr==k for k in global_regs),err.eq(~self.quiescent |
                         Mux(b.adr==7,(b.dat_w==0)|(b.dat_w>65535),b.dat_w>255) |
                         ((b.adr==4) & either(b.dat_w[i] & ~either(r==12 for r in rr) for i,rr in enumerate(routes))) |
@@ -206,8 +206,9 @@ class StaticFabricV2(Module):
                 If(b.adr==0,err.eq(0),data.eq(MAGIC))
                 .Elif(b.adr==1,err.eq(0),data.eq(ABI))
                 .Elif(b.adr==2,err.eq(0),data.eq(95|(int(direction_service)<<5)|(8<<8)|(16<<16)))
-                .Elif(b.adr==3,err.eq(0),data.eq(Cat(s.permit,s.ready,s.tripped,Constant(0,5),owned,owner)))
-                .Elif(b.adr==11,err.eq(0),data.eq(depth))))
+                .Elif(b.adr==3,err.eq(0),data.eq(Cat(s.permit,s.ready,s.tripped,s.trigger_rejected,Constant(0,4),owned,owner)))
+                .Elif(b.adr==11,err.eq(0),data.eq(depth))
+                .Elif(b.adr==16,err.eq(0),data.eq(s.trigger_count))))
         for addr,reg in global_regs.items():
             self.comb += If(~b.we & (b.adr==addr),err.eq(0),data.eq(reg))
             self.sync += If(fire & b.we & ~err & (b.adr==addr),reg.eq(b.dat_w))

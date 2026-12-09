@@ -15,15 +15,16 @@ without changing configuration or accepting a queue word. Reads do not retry.
 | 0x00 | R | magic 0x53434636 (SCF6) |
 | 0x04 | R | ABI 0x00020000 |
 | 0x08 | R | capabilities: bit0 runtime routes,1 shared SPI,2 sessions,3 auxiliary,4 safety,5 wrapper direction service,6 GPIO-only; 8 slots at bits15:8,16 lines at23:16 |
-| 0x0c | R | bit0 permit,1 ready,2 trip; owner-valid8,owner11:9 |
+| 0x0c | R | bit0 permit,1 ready,2 trip,3 external trigger rejected; owner-valid8,owner11:9 |
 | 0x10,0x14 | RW | interlock enable mask / active-low mask |
 | 0x18,0x1c | RW | trigger mask / pulse width (1..65535 sys cycles) |
-| 0x20 | W | exactly one bit:0 clear safety latch,1 software trigger |
+| 0x20 | W | exactly one bit:0 clear safety/rejection latches,1 software trigger (ERR if not ready) |
 | 0x24,0x28 | RW | external ready mask / active-low mask |
 | 0x2c | R | queue depth |
 | 0x30 | W | STM direction service only: write1 applies requested direction mask; requires global quiescence and wrapper ready |
 | 0x34 | R | STM only: bit0 direction busy,1 valid,2 ready |
 | 0x38,0x3c | R | STM only: latched direction mask47:0, low word first |
+| 0x40 | R | accepted common trigger count |
 
 Global configuration writes require all slots blocked, TX empty and no owner.
 Interlocks and ready use two-flop synchronization. Permit is AND of enabled,

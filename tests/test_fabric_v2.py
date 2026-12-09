@@ -186,6 +186,7 @@ class FabricV2Tests(unittest.TestCase):
             yield from self.access(d,0x18,1)
             yield from self.access(d,0x1c,3)
             yield from self.access(d,0x24,1)
+            yield from self.access(d,0x20,2,error=True)
             yield d.inputs[0].eq(1<<12)
             yield from self.access(d,0x100,2)
             yield from self.access(d,0x108,command(WAIT_TRIGGER))
