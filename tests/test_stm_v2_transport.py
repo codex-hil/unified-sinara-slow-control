@@ -5,43 +5,56 @@ This verifies the adapter, not the SCF6 core or physical PCB.
 import sys
 from pathlib import Path
 import unittest
+import os
+import shutil
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
 for path in ['gateware', 'references/migen', 'references/misoc', 'references/litex']:
     sys.path.insert(0, str(ROOT/path))
-from migen import Module, Signal
+from migen import Module
 from migen.sim import run_simulation
 from litex.soc.interconnect import wishbone
-from direction import DirectionController
 from stm_v2_transport import STMTransportV2
 
 
 class STMTransportTests(unittest.TestCase):
-    def test_namespace_fault_clear_and_direction_handshake(self):
-        self.exercise(False)
+    def test_transport_namespace_and_fault_clear(self):
+        self.exercise_fixture()
 
     def test_real_scf6_core_and_latched_direction_service(self):
-        self.exercise(True)
+        # Serial pin traffic involves tens of thousands of cycles in the full
+        # eight-slot core. Use compiled RTL simulation instead of interpreting
+        # that entire design for every QSPI clock in Migen's Python simulator.
+        from migen.fhdl import verilog
+        from fabric_v2_wrappers import STMStaticQSPIv2
+        dut = STMStaticQSPIv2(depth=16, direction_half_period=1)
+        q = dut.qspi
+        ports = [q.sck,q.cs_n,q.dq_i,q.dq_o,q.dq_oe]
+        for port,name in zip(ports,['qspi_sck','qspi_cs_n','qspi_dq_i','qspi_dq_o','qspi_dq_oe']):
+            port.name_override = name
+        out = ROOT/'work/stm-v2-rtl'
+        out.mkdir(parents=True,exist_ok=True)
+        source = out/'qspi_scf6.v'
+        source.write_text(str(verilog.convert(dut,ios=set(ports),name='stm_v2_qspi')))
+        tool = os.environ.get('IVERILOG') or shutil.which('iverilog') or '/srv/codex-hil-data/toolchains/gatemate/oss-cad-suite/bin/iverilog'
+        vvp = str(Path(tool).with_name('vvp'))
+        subprocess.run([tool,'-g2012','-s','tb','-o',str(out/'simulation'),str(source),
+                        str(ROOT/'tests/stm_v2_qspi_tb.v')],check=True,capture_output=True,timeout=60)
+        result = subprocess.run([vvp,str(out/'simulation')],text=True,capture_output=True,timeout=30)
+        (out/'simulation.log').write_text(result.stdout+result.stderr)
+        self.assertEqual(result.returncode,0,result.stdout+result.stderr)
+        self.assertIn('STM_V2_QSPI_PASS',result.stdout)
 
-    def exercise(self, real):
+    def exercise_fixture(self):
         class Fixture(Module):
             def __init__(self):
                 self.bus = b = wishbone.Interface(data_width=32, adr_width=22)
-                self.submodules.fabric = f = Module()
-                f.quiescent = Signal(reset=1)
-                self.submodules.directions = d = DirectionController(48, half_period=1)
-                self.apply = Signal()
-                self.comb += [d.apply.eq(self.apply), d.requested.eq(0xa55ac33c5aa5),
-                              d.quiescent.eq(f.quiescent),
-                              b.ack.eq(b.cyc & b.stb & (b.adr == 11) & ~b.we),
+                self.comb += [b.ack.eq(b.cyc & b.stb & (b.adr == 11) & ~b.we),
                               b.err.eq(b.cyc & b.stb & ((b.adr != 11) | b.we)),
                               b.dat_r.eq(16)]
         dut = Module()
-        if real:
-            from fabric_v2_wrappers import STMStaticV2
-            wrapper = STMStaticV2(depth=16, direction_half_period=1)
-        else:
-            wrapper = Fixture()
+        wrapper = Fixture()
         dut.submodules.wrapper = wrapper
         dut.submodules.transport = transport = STMTransportV2(wrapper)
 
@@ -93,18 +106,4 @@ class STMTransportTests(unittest.TestCase):
             self.assertEqual((yield from read(0xf00)), 2)
             yield from write(0xf04, 1)
             self.assertEqual((yield from read(0xf00)), 0)
-            if real:
-                self.assertEqual((yield from read(0)), 0x53434636)
-                self.assertEqual((yield from read(4)), 0x20000)
-                self.assertEqual((yield from read(8)), 0x10083f)
-                for address, value in [(0x114,0x1004),(0x11c,1<<8),(0x128,0x4321),
-                                       (0x12c,0),(0x130,1),(0x30,1)]:
-                    yield from write(address,value)
-                self.assertEqual((yield from read(0xf00)), 0)
-                self.assertEqual((yield from read(0x34)), 6)
-                self.assertEqual((yield from read(0x38)), 1)
-                self.assertEqual((yield wrapper.directions.active), 1)
-                yield from write(0x100,0)  # admission unblocked => direction apply forbidden
-                yield from write(0x30,1)
-                self.assertEqual((yield from read(0xf00)), 2)
         run_simulation(dut, bench())
