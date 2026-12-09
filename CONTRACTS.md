@@ -39,7 +39,7 @@ all routes GPIO, all OE=0, output=0, fault=0, divider=4, timeout=100000000.
 | Offset | Access | Meaning |
 |---|---|---|
 | 0x00 | RW | bit0 block new submissions; bit1 execute enable. Blocking does not stop drain. Reserved bits rejected. |
-| 0x04 | R | bit0 TX credit,1 RX available,2 owns master,3 CS session; fault at7:4 |
+| 0x04 | R | bit0 TX credit,1 RX available,2 owns master,3 CS session; fault at7:4; bit8 waiting for trigger |
 | 0x08,0x0c | W/R | TX push / RX pop (empty pop returns ERR) |
 | 0x10 | R | external TX level15:0 / RX level31:16; status owner also covers staged engine words |
 | 0x14 | RW | shadow SPI divider7:0 (>=2),CPOL8,CPHA9, mode11:10 (0 direct,1 parallel,2 encoded,3 GPIO-only), selector count14:12 (1..4;0 for GPIO-only) |
@@ -88,10 +88,13 @@ incomplete payload, RX backpressure and WAIT_TRIGGER consume the finite
 per-grant watchdog. Fault3 aborts on timeout, fault1 malformed, fault2 permit
 loss; accepted unfinished words are not replayed. A continuous producer can
 hold a grant until watchdog; this is bounded service, not per-command fairness.
-A WAIT_TRIGGER queued behind another owner is not yet ready. Common ready is
-the AND of active WAIT states and configured synchronized ready inputs. With
-one master, multi-slot WAIT barriers cannot run simultaneously; use common
-trigger output fanout and externally ready inputs for concurrent hardware.
+Common ready is the AND of configured synchronized hardware-ready inputs,
+permit and idle trigger timer, with a nonzero trigger mask. It does not depend
+on queue wait states: software or an external edge can fan out a common pulse
+to all eight configured slots concurrently, including when no SPI grant exists.
+WAIT_TRIGGER waits for a future common pulse when it reaches the master; it
+is not an eight-queue barrier and does not remember earlier pulses. Software
+can inspect slot status bit8 before issuing a trigger meant to release WAIT.
 Hardware PULSE requires role9; absent pulse route faults instead of succeeding.
 
 Recovery: block admission; let valid work finish or wait for watchdog; disable

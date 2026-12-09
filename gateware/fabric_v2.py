@@ -134,7 +134,7 @@ class StaticFabricV2(Module):
                     .Elif(either(b.adr==base+k for k in [5,7,8,9,10,11,17]),err.eq(~idle))
                 ).Else(
                     If(b.adr==base,err.eq(0),data.eq(Cat(block,enable)))
-                    .Elif(b.adr==base+1,err.eq(0),data.eq(Cat(~block & tx.writable,rx.readable,selected,selected & q.session,fault)))
+                    .Elif(b.adr==base+1,err.eq(0),data.eq(Cat(~block & tx.writable,rx.readable,selected,selected & q.session,fault,selected & q.waiting)))
                     .Elif(b.adr==base+3,err.eq(~rx.readable),data.eq(rx.dout))
                     .Elif(b.adr==base+4,err.eq(0),data.eq(tx.level | (rx.level<<16)))
                     .Elif(b.adr==base+6,err.eq(0),data.eq(out))
@@ -162,7 +162,8 @@ class StaticFabricV2(Module):
                     self.oes[i][j].eq(Mux(self.pad_ready,Mux(s.permit & valid & (fault==0),drive,safe_oe[j]),0) & ((oc[i]>>j)&1))]
             self.comb += [s.raw_good[i].eq(either((r==12)&self.inputs[i][j] for j,r in enumerate(roles))),
                 s.raw_ready[i].eq(either((r==13)&self.inputs[i][j] for j,r in enumerate(roles))),
-                s.slot_waiting[i].eq(selected & q.waiting)]
+                # SCF6 ready is the external-input AND, independent of FIFO wait states.
+                s.slot_waiting[i].eq(1)]
         self.comb += [self.quiescent.eq(both(blocked) & ~owned & both(tx.level==0 for tx in txs) & ~s.trigger),
             self.direction_apply.eq(0),
             s.trigger_raw.eq(self.trigger_external),s.clear.eq(0),s.software_trigger.eq(0),

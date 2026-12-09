@@ -216,6 +216,18 @@ class FabricV2Tests(unittest.TestCase):
             yield from self.access(d,0x18,1,error=True)
             for _ in range(100):yield
             yield from self.access(d,0x128,role_word(ADC))
+            # Common fanout works without any SPI owner or queued WAIT barrier.
+            yield from self.config(d,slot=1)
+            yield from self.access(d,0x18,3)
+            yield from self.access(d,0x1c,8)
+            self.assertTrue((yield d.ready))
+            self.assertFalse((yield d.owned))
+            yield from self.access(d,0x20,2)
+            self.assertEqual(((yield d.outputs[0])>>9)&1,1)
+            self.assertEqual(((yield d.outputs[1])>>9)&1,1)
+            for _ in range(10):yield
+            self.assertEqual(((yield d.outputs[0])>>9)&1,0)
+            self.assertEqual(((yield d.outputs[1])>>9)&1,0)
         run_simulation(d,bench())
     def test_595_boot_apply_and_directions(self):
         w=STMStaticV2(depth=4,direction_half_period=1)
