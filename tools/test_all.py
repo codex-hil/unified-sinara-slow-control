@@ -16,10 +16,18 @@ commands=[['python3','-m','unittest','discover','-s','tests','-v'],
 env=os.environ.copy();env['PYTHONPATH']=str(ROOT/'src')+os.pathsep+env.get('PYTHONPATH','')
 results=[]
 for i,command in enumerate(commands):
-    result=subprocess.run([sys.executable if c=='python3' else c for c in command],cwd=ROOT,env=env,text=True,capture_output=True,timeout=600)
-    log=ROOT/'evidence'/f'test-{i+1}.log';log.write_text(result.stdout+result.stderr)
-    results.append({'command':command,'exit_code':result.returncode,'log':str(log.relative_to(ROOT))})
-    print(f'{result.returncode}: {" ".join(command)}')
+    log=ROOT/'evidence'/f'test-{i+1}.log'
+    with log.open('w') as stream:
+        try:
+            code=subprocess.run([sys.executable if c=='python3' else c for c in command],cwd=ROOT,env=env,text=True,stdout=stream,stderr=subprocess.STDOUT,timeout=600).returncode
+        except subprocess.TimeoutExpired:
+            code=124
+            stream.write('\nTIMEOUT after 600 seconds; partial output retained.\n')
+        except FileNotFoundError as error:
+            code=127
+            stream.write(str(error)+'\n')
+    results.append({'command':command,'exit_code':code,'log':str(log.relative_to(ROOT))})
+    print(f'{code}: {" ".join(command)}',flush=True)
 report={'timestamp':datetime.datetime.now(datetime.timezone.utc).isoformat(),
         'hardware_tested':False,'results':results}
 (ROOT/'evidence/test-results.json').write_text(json.dumps(report,indent=2)+'\n')

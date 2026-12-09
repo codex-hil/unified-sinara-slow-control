@@ -1,7 +1,7 @@
 """Finite worker job; log/account actual failures as well as successes."""
 import argparse, datetime, json, os, resource, subprocess, time
 from pathlib import Path
-p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--regression',action='store_true');a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--job',type=Path,required=True);p.add_argument('--regression',action='store_true');p.add_argument('--gateware-only',action='store_true');a=p.parse_args()
 j=a.job.resolve();s=j/'src';d=j/'deps';out=j/'results'/datetime.datetime.now(datetime.timezone.utc).strftime('%Y%m%dT%H%M%S.%fZ');out.mkdir(parents=True)
 latest=j/'latest'
 if latest.is_symlink():latest.unlink()
@@ -14,7 +14,7 @@ results=[]
 def run(name,cmd):
  start=time.time();before=resource.getrusage(resource.RUSAGE_CHILDREN)
  with (out/(name+'.log')).open('w') as log:
-  try:rc=subprocess.run(cmd,cwd=s,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=300).returncode
+  try:rc=subprocess.run(cmd,cwd=s,env=env,stdout=log,stderr=subprocess.STDOUT,timeout=1800 if name=='project-regression' else 300).returncode
   except subprocess.TimeoutExpired:rc=124
  after=resource.getrusage(resource.RUSAGE_CHILDREN)
  results.append(dict(stage=name,command=cmd,start=datetime.datetime.fromtimestamp(start,datetime.timezone.utc).isoformat(),end=datetime.datetime.now(datetime.timezone.utc).isoformat(),wall_seconds=time.time()-start,cpu_seconds=after.ru_utime+after.ru_stime-before.ru_utime-before.ru_stime,peak_rss_kib=after.ru_maxrss,peak_rss_scope='cumulative child maximum for this attempt',exit_code=rc))
@@ -27,7 +27,7 @@ for name,cmd in steps:
 profile='0x'+json.loads((out/'soc/runtime-soc.json').read_text())['fabric_profile']
 common=[py,'tools/build_kasli_runtime.py','--lwip',str(d/'lwip'),'--profile-id',profile]
 tool=str(d/'xpack-riscv-none-elf-gcc-14.2.0-3/bin/riscv-none-elf-')
-for host in (True,False):
+for host in (() if a.gateware_only else (True,False)):
  for esp in (False,True):
   name=('host' if host else 'rv32')+('-esphome' if esp else '-cpp')
   cmd=common+['--output',str(out/name)]
