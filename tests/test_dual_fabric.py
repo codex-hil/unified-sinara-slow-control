@@ -13,11 +13,13 @@ class DualFabricTests(unittest.TestCase):
             self.assertEqual(model.read(0),0x53434635)
             for word in words:model.write(0x40,word)
             for slot in range(8):model.write(0x100+slot*0x100,1)
-            deadline=time.monotonic()+25
+            # Worker CPU scheduling is not an FPGA clock deadline. Keep the
+            # logical completion/tag checks, with room for shared build load.
+            deadline=time.monotonic()+120
             while time.monotonic()<deadline:
                 done=[model.read(0x128+slot*0x100) for slot in range(8)]
                 if all(d&65535==1 for d in done):break
-            else:self.fail('parallel batch did not complete')
+            else:self.fail(f'parallel batch did not complete; last completion words={done}')
             status=[model.read(0x104+slot*0x100)&0xf0 for slot in range(8)]
             self.assertEqual(status,[0]*8)
             return done,status

@@ -54,7 +54,7 @@ task route;
   wr('h114,4); // no CS, selector0, mode0, divider4
   wr('h11c,adc?'hb4:'h0d);
   wr('h120,4);wr('h124,'hbd); // reviewed logical inactive levels: SDR1, clocks/latches0
-  wr('h128,adc?'h00009031:'h93210000);wr('h12c,0);
+  wr('h128,adc?'h00009031:'h90210000);wr('h12c,0);
   wr('h144,10000);wr('h130,1);
  end
 endtask
@@ -115,8 +115,13 @@ initial begin
  repeat(3)@(posedge sys_clk);@(negedge sys_clk);sys_rst=0;
  wr('h118,4);route(1);monitoring=1;
  acquire;
+ // A read-only ADC route must reject WRITE before producing any clock.
+ wr('h100,0);wr('h108,'h10000001);wr('h108,'h55);wr('h100,2);
+ repeat(50)@(posedge sys_clk);wr('h100,3);rd('h104);
+ if((result&'hf0)!=='h10 || adc_total!=128)$fatal(1,"missing MOSI accepted or generated clocks");
+ wr('h100,1);wr('h134,1);wr('h100,3);
  route(0);wr('h100,2);
- wr('h108,'h10000002);wr('h108,'he41b); // 16-bit PGIA gain control word1be4
+ wr('h108,'h10000002);wr('h108,'he41b); // write-only PGIA route, gain control word1be4
  wr('h108,'h60000064); // independent hardware LATCH after the shift
  wr('h100,3);access('h130,1,1,1);drain;
  if(gains!==16'h1be4 || latches!=1 || pgia_samples!=16)$fatal(1,"PGIA gain/latch %h %d %d",gains,latches,pgia_samples);
